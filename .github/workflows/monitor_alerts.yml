@@ -2,10 +2,10 @@ name: ניטור התרעות מזון בינלאומיות
 
 on:
   schedule:
-    # סריקה שוטפת כל שעתיים (UTC)
-    - cron: '0 */2 * * *'
-    # תקציר בוקר יומי (05:30 UTC ≈ 07:30 שעון חורף / 08:30 שעון קיץ בישראל)
-    - cron: '30 5 * * *'
+    # זמנים לא עגולים למניעת עומסי שרתי גיטהאב (כל שעתיים, UTC)
+    - cron: '17 1,3,5,7,9,11,13,15,17,19,21,23 * * *'
+    # תקציר בוקר יומי (05:23 UTC ≈ 07:23 שעון חורף / 08:23 שעון קיץ בישראל)
+    - cron: '23 5 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,10 +26,36 @@ jobs:
       - name: התקנת תלויות
         run: pip install -r requirements.txt
 
-      - name: איסוף, סיווג ותרגום התרעות
-        run: python scripts/fetch_alerts.py
+      - name: איסוף, סיווג ותרגום התרעות (עם גיבוי אוטומטי)
+        id: fetch
+        run: |
+          for attempt in 1 2 3; do
+            echo "=== ניסיון איסוף $attempt מתוך 3 ==="
+            if python scripts/fetch_alerts.py; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "הניסיון נכשל — ממתין 5 דקות לניסיון חוזר..."
+              sleep 300
+            fi
+          done
+          exit 1
+
+      - name: התרעת תקלה טכנית במקרה כישלון
+        if: failure()
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_RECIPIENTS: ${{ secrets.ALERT_RECIPIENTS }}
+          ADMIN_ALERT_EMAIL: ${{ secrets.ADMIN_ALERT_EMAIL }}
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+          DIGEST_MODE: health_alert
+        run: python scripts/send_digest.py
 
       - name: שליחת התרעות מייל (אם מוגדר ב-Secrets)
+        if: success()
         env:
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
@@ -37,10 +63,11 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           ALERT_RECIPIENTS: ${{ secrets.ALERT_RECIPIENTS }}
           DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
-          DIGEST_MODE: ${{ github.event.schedule == '30 5 * * *' && 'daily' || 'immediate' }}
+          DIGEST_MODE: ${{ github.event.schedule == '23 5 * * *' && 'daily' || 'immediate' }}
         run: python scripts/send_digest.py
 
       - name: שמירת נתונים מעודכנים והפעלת GitHub Pages
+        if: success()
         run: |
           git config user.name "food-alerts-bot"
           git config user.email "bot@users.noreply.github.com"

@@ -1,6 +1,6 @@
 /**
  * סנכרון משותף חי של לוח "מי יודע" + אימות קוד אישי (PIN) + טלמטריה ותצוגת על למנהל טכני.
- * Google Apps Script + Google Sheets (גרסה 3 — חינם לחלוטין).
+ * Google Apps Script + Google Sheets (גרסה 4 — חינם לחלוטין).
  *
  * לשונית 1: "מי יודע"      — עמודות: alert_id | role | status | note | updated_at | confirmed_by
  * לשונית 2: "הרשאות"       — עמודות: role | name | pin
@@ -98,7 +98,9 @@ function buildAdminStats() {
 
   const authVals = authSh.getDataRange().getValues();
   const configuredRoles = [];
-  const byRole = {};
+  const byRole = {
+    "אורח": { visits: 0, read: 0, check: 0, irrel: 0, source_clicks: 0 }
+  };
   for (let i = 1; i < authVals.length; i++) {
     const r = String(authVals[i][0] || "").trim();
     const n = String(authVals[i][1] || "").trim();
@@ -234,6 +236,18 @@ function doPost(e) {
       }
       appendLog(evType, body.role || "", body.alert_id || "", body.detail || "", body.device || "");
       return jsonOut({ ok: true });
+    }
+
+    if (action === "verify_pin") {
+      const role = String(body.role || "").trim();
+      const pin = String(body.pin || "").trim();
+      const auth = verifyPin(role, pin);
+      if (!auth.valid) {
+        appendLog("pin_fail", role, "", "כניסה עם קוד שגוי", body.device || "");
+        return jsonOut({ ok: false, error: "invalid_pin" });
+      }
+      appendLog("page_view", role, "", "כניסה מאומתת ללוח ההתרעות", body.device || "");
+      return jsonOut({ ok: true, role, name: auth.name });
     }
 
     if (action === "admin_stats") {

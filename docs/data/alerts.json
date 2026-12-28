@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T11:25:50Z",
-    "generated_at_il": "28/12/2026 13:25",
+    "generated_at_utc": "2026-12-28T11:55:02Z",
+    "generated_at_il": "28/12/2026 13:55",
     "mode": "phase1_deterministic",
     "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
     "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
@@ -44,6 +44,45 @@
         "status": "ok",
         "count": 20
       }
+    ],
+    "runs_history": [
+      {
+        "run_at_il": "28/12/2026 13:55",
+        "run_at_utc": "2026-12-28T11:55:02Z",
+        "duration_sec": 4.0,
+        "status": "ok",
+        "total_alerts": 114,
+        "ok_sources": 5,
+        "total_sources": 5,
+        "new_translations": 0,
+        "sources": [
+          {
+            "code": "EU_RASFF",
+            "status": "ok",
+            "count": 36
+          },
+          {
+            "code": "FR_RAPPELCONSO",
+            "status": "ok",
+            "count": 30
+          },
+          {
+            "code": "US_OPENFDA",
+            "status": "ok",
+            "count": 25
+          },
+          {
+            "code": "CA_CFIA",
+            "status": "ok",
+            "count": 3
+          },
+          {
+            "code": "UK_FSA",
+            "status": "ok",
+            "count": 20
+          }
+        ]
+      }
     ]
   },
   "alerts": [
@@ -63,7 +102,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$tous les lots$date limite de consommation$2028-05-01$",
+      "lot_info": "כל האצוות | תאריך תפוגה | 2028-05-01",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/95c90533-171d-40b3-91e5-9540e563c42a.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24496/interne",
@@ -393,7 +432,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "4047777138952$9034521$date de durabilité minimale$2028-08-31$",
+      "lot_info": "4047777138952 | 9034521 | עדיף להשתמש לפני | 2028-08-31",
       "gtin": "4047777138952",
       "image_url": "https://rappel.conso.gouv.fr/image/4f979280-5a33-4623-90a3-e3b749bb17bd.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24453/interne",
@@ -423,7 +462,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$tous les lots$date de consommation recommandée$2023-12-23$2026-12-23",
+      "lot_info": "כל האצוות | date de consommation recommandée | 2023-12-23 | 2026-12-23",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/21b4e746-74a9-4e52-a7f9-d483c388845a.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24494/interne",
@@ -453,7 +492,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$tous les lots$date de consommation recommandée$2023-12-23$2026-12-23",
+      "lot_info": "כל האצוות | date de consommation recommandée | 2023-12-23 | 2026-12-23",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/43849668-ec63-40b7-b3ad-5dde7ed1c784.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24493/interne",
@@ -483,7 +522,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$tous les lots$date de consommation recommandée$2023-12-23$2026-12-23",
+      "lot_info": "כל האצוות | date de consommation recommandée | 2023-12-23 | 2026-12-23",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/d52a724b-7525-42f5-9f1c-b63e6da5c45f.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24492/interne",
@@ -513,7 +552,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$tous les lots$date de consommation recommandée$2023-12-23$2026-12-23",
+      "lot_info": "כל האצוות | date de consommation recommandée | 2023-12-23 | 2026-12-23",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/7c5c473a-283c-48ca-9473-1c751a41bb2a.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24491/interne",
@@ -543,7 +582,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$tous les lots$date de consommation recommandée$2023-12-23$2026-12-23",
+      "lot_info": "כל האצוות | date de consommation recommandée | 2023-12-23 | 2026-12-23",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/9383d22a-0d68-49c6-91f0-23e197f9404b.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24490/interne",
@@ -573,7 +612,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$tous les lots$date de consommation recommandée$2023-12-23$2026-12-23",
+      "lot_info": "כל האצוות | date de consommation recommandée | 2023-12-23 | 2026-12-23",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/886f7d92-e4af-494f-81a0-6ab8eda5aaad.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24489/interne",
@@ -603,7 +642,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$26349$date limite de consommation$2026-12-23$2026-12-24",
+      "lot_info": "26349 | תאריך תפוגה | 2026-12-23 | 2026-12-24",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/a88195cc-3c5b-42ad-b553-edaef0db5c15.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24468/interne",
@@ -633,7 +672,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "2661450000002$$non concerné$$",
+      "lot_info": "2661450000002 | non concerné",
       "gtin": "2661450000002",
       "image_url": "https://rappel.conso.gouv.fr/image/8114852f-daca-4be6-8e17-ad5203aca72b.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24486/interne",
@@ -663,7 +702,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "2677299000004$$non concerné$$, 2000000325576$$non concerné$$, 2677302000007$$non concerné$$",
+      "lot_info": "2677299000004 | non concerné | , 2000000325576 | non concerné | , 2677302000007 | non concerné",
       "gtin": "2677299000004",
       "image_url": "https://rappel.conso.gouv.fr/image/40aea48b-4c08-4e24-bfb7-c2064dbfac65.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24488/interne",
@@ -1142,7 +1181,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$47612040050001$date de durabilité minimale$2027-08-31$",
+      "lot_info": "47612040050001 | עדיף להשתמש לפני | 2027-08-31",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/75c395fe-062c-4bf3-bf5d-7a01d901e074.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24479/interne",
@@ -1172,7 +1211,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$47612040060001$date de durabilité minimale$2027-08-31$",
+      "lot_info": "47612040060001 | עדיף להשתמש לפני | 2027-08-31",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/d939ed29-2709-4e82-b3c8-f0ae06d8d6d4.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24478/interne",
@@ -1202,7 +1241,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$47612070020001$date de durabilité minimale$2027-09-03$",
+      "lot_info": "47612070020001 | עדיף להשתמש לפני | 2027-09-03",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/63202c7c-d57c-4e8f-ae8c-a8bd6f8e2672.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24477/interne",
@@ -1232,7 +1271,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$47612040010001$date de durabilité minimale$2027-08-31$, $47612040020001$date de durabilité minimale$2027-09-01$",
+      "lot_info": "47612040010001 | עדיף להשתמש לפני | 2027-08-31 | ,  | 47612040020001 | עדיף להשתמש לפני | 2027-09-01",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/fd80d1e0-ca52-4bc0-84e9-7d12de0c817a.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24476/interne",
@@ -1262,7 +1301,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$47612070030001$date de durabilité minimale$2027-09-03$",
+      "lot_info": "47612070030001 | עדיף להשתמש לפני | 2027-09-03",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/7a59c094-56ec-4674-9a25-462a2da67a9f.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24475/interne",
@@ -1292,7 +1331,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$47612030080001$date de durabilité minimale$2027-08-30$",
+      "lot_info": "47612030080001 | עדיף להשתמש לפני | 2027-08-30",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/3deec5ae-335c-44c3-b658-d006df7b8077.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24474/interne",
@@ -1322,7 +1361,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$47612040040001$date de durabilité minimale$2027-08-31$, $47612040030001$date de durabilité minimale$2027-08-31$, $47612070050001$date de durabilité minimale$2027-09-03$",
+      "lot_info": "47612040040001 | עדיף להשתמש לפני | 2027-08-31 | ,  | 47612040030001 | עדיף להשתמש לפני | 2027-08-31 | ,  | 47612070050001 | עדיף להשתמש לפני | 2027-09-03",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/89814c20-7755-4c63-8ebf-16d9ec8ba6c0.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24473/interne",
@@ -1352,7 +1391,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$47611230070001$date de durabilité minimale$2027-08-20$",
+      "lot_info": "47611230070001 | עדיף להשתמש לפני | 2027-08-20",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/127db046-b364-446b-97d3-cbda59ef251a.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24472/interne",
@@ -1382,7 +1421,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$47611230060001$date de durabilité minimale$2027-08-20$",
+      "lot_info": "47611230060001 | עדיף להשתמש לפני | 2027-08-20",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/2ccd85ea-a505-491c-a145-ec26e094ecb6.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24471/interne",
@@ -1412,7 +1451,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "2620718000000$date d'emballage au 07/12/2026$date limite de consommation$2026-12-12$",
+      "lot_info": "2620718000000 | date d'emballage au 07/12/2026 | תאריך תפוגה | 2026-12-12",
       "gtin": "2620718000000",
       "image_url": "https://rappel.conso.gouv.fr/image/fef3692c-e0d6-48ad-8c65-2b1c473efa7a.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24495/interne",
@@ -1442,7 +1481,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "3250393483592$204l2 - tout horaire$date de durabilité minimale$2027-03-20$",
+      "lot_info": "3250393483592 | 204l2 - tout horaire | עדיף להשתמש לפני | 2027-03-20",
       "gtin": "3250393483592",
       "image_url": "https://rappel.conso.gouv.fr/image/2a27908b-59ab-4351-8ab0-6526cfa07d79.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24497/interne",
@@ -1682,7 +1721,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "1234123123123$vendu entre le 14/12/26 et le 18/12/26$non concerné$$",
+      "lot_info": "1234123123123 | vendu entre le 14/12/26 et le 18/12/26 | non concerné",
       "gtin": "1234123123123",
       "image_url": "https://rappel.conso.gouv.fr/image/15ee8d89-5e3d-4358-9035-0b88503348ce.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24482/interne",
@@ -1712,7 +1751,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$m.351.1$date limite de consommation$2026-12-23$",
+      "lot_info": "m.351.1 | תאריך תפוגה | 2026-12-23",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/b49514fa-6082-4cfa-b6d4-52e43f552778.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24460/interne",
@@ -1742,7 +1781,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "3770003682639$tous les lots$date de consommation recommandée$2023-06-01$2026-12-22, 3770003682851$tous les lots$date de consommation recommandée$2023-06-01$2026-12-22, 377000368202",
+      "lot_info": "3770003682639 | כל האצוות | date de consommation recommandée | 2023-06-01 | 2026-12-22, 3770003682851 | כל האצוות | date de consommation recommandée | 2023-06-01 | 2026-12-22, 3770",
       "gtin": "3770003682639",
       "image_url": "https://rappel.conso.gouv.fr/image/9a9d3f56-0e6d-4eb2-a141-81609fd428ef.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24462/interne",
@@ -1982,7 +2021,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "2080750250014$l26246$date de durabilité minimale$2027-07-31$",
+      "lot_info": "2080750250014 | l26246 | עדיף להשתמש לפני | 2027-07-31",
       "gtin": "2080750250014",
       "image_url": "https://rappel.conso.gouv.fr/image/0f2a79b0-d8dd-47b1-8a48-b0311e5e8d62.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24467/interne",
@@ -2012,7 +2051,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "3580281223390$0263sed2026 $date de durabilité minimale$2028-04-24$",
+      "lot_info": "3580281223390 | 0263sed2026  | עדיף להשתמש לפני | 2028-04-24",
       "gtin": "3580281223390",
       "image_url": "https://rappel.conso.gouv.fr/image/0bacc43d-eddf-4846-bb0e-8d9746b03c73.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24466/interne",
@@ -2042,7 +2081,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "3760033990064$tous les lots$date de durabilité minimale$2027-02-01$2028-03-31",
+      "lot_info": "3760033990064 | כל האצוות | עדיף להשתמש לפני | 2027-02-01 | 2028-03-31",
       "gtin": "3760033990064",
       "image_url": "https://rappel.conso.gouv.fr/image/a8e2d4db-b75c-4ab9-ab16-c08dde5d9e16.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24483/interne",
@@ -2072,7 +2111,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$tous les lots$non concerné$$",
+      "lot_info": "כל האצוות | non concerné",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/1b476e65-9ce4-4212-8bb2-c40225c67560.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24465/interne",
@@ -2102,7 +2141,7 @@
       "origin_countries_orig": [
         "France"
       ],
-      "lot_info": "$tous les lots$non concerné$$",
+      "lot_info": "כל האצוות | non concerné",
       "gtin": "",
       "image_url": "https://rappel.conso.gouv.fr/image/c7adcd45-2d45-4467-b139-9db512216459.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24464/interne",

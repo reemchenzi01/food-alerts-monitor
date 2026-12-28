@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>מערך התרעות מזון בינלאומיות — סוכן אזרחי (שלב 1)</title>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-light: #264A7F;
+      --bg: #F3F6FA;
+      --card: #FFFFFF;
+      --border: #D5DFEA;
+      --text: #0F172A;
+      --muted: #475569;
+      --red: #B91C1C;
+      --red-bg: #FDECEA;
+      --red-border: #F5C2C0;
+      --orange: #B45309;
+      --orange-bg: #FFF8E1;
+      --orange-border: #FDE68A;
+      --yellow: #475569;
+      --yellow-bg: #F1F5F9;
+      --yellow-border: #CBD5E1;
+      --green: #15803D;
+      --green-bg: #E6F4EA;
+      --blue: #0563C1;
+      --blue-bg: #EAF2FB;
+      --purple: #6D28D9;
+      --purple-bg: #F3E8FF;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.45;
+    }
+
+    /* Official Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, #122645 100%);
+      color: #fff;
+      padding: 16px 24px 18px;
+      border-bottom: 3px solid #3B82F6;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-kicker {
+      font-size: 12px;
+      opacity: 0.88;
+      letter-spacing: 0.2px;
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 2px 0 4px;
+    }
+    .brand-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .role-select {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      text-decoration: none;
+    }
+    .btn:hover { background: #F8FAFC; border-color: #94A3B8; }
+    .btn:active { transform: translateY(1px); }
+    .btn-ghost-light {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.3);
+      color: #fff;
+    }
+    .btn-ghost-light:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.5); }
+    .btn-navy { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-ok { background: var(--green-bg); border-color: #86EFAC; color: var(--green); }
+    .btn-warn { background: var(--orange-bg); border-color: #FCD34D; color: var(--orange); }
+    .btn-muted { background: #F1F5F9; border-color: #CBD5E1; color: #334155; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 20px 44px;
+    }
+
+    /* Source Health Strip */
+    .source-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+    .src-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+    }
+    .dot-ok { background: #16A34A; }
+    .dot-err { background: #D97706; }
+    .sync-status {
+      margin-right: auto;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .kpi-card:hover { transform: translateY(-1px); border-color: #94A3B8; }
+    .kpi-card.active { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(27,54,93,0.16); }
+    .kpi-red { background: #FFF9F8; border-color: var(--red-border); }
+    .kpi-orange { background: #FFFDF5; border-color: var(--orange-border); }
+    .kpi-yellow { background: #FAFCFE; border-color: var(--yellow-border); }
+    .kpi-purple { background: #FBF8FF; border-color: #DDD6FE; }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi-num { font-size: 28px; font-weight: 700; margin-top: 4px; color: var(--navy); }
+    .kpi-red .kpi-num { color: var(--red); }
+    .kpi-orange .kpi-num { color: var(--orange); }
+    .kpi-purple .kpi-num { color: var(--purple); }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Mini Analytics */
+    .analytics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 820px) { .analytics-row { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 10px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 135px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #E8EEF5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .filter-bar input[type="text"],
+    .filter-bar select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .filter-bar input[type="text"] { min-width: 240px; flex: 1; }
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .pill-btn.sev1.active { background: var(--red); border-color: var(--red); }
+    .pill-btn.sev2.active { background: var(--orange); border-color: var(--orange); }
+    .pill-btn.sev3.active { background: #475569; border-color: #475569; }
+    .check-label {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Notice strip */
+    .security-note {
+      background: #FFF8E1;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: #78350F;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Alerts list */
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      gap: 10px;
+    }
+    .alerts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Alert Card (NO internal vertical accent stripes inside rounded card!) */
+    .alert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .alert-card.sev-1 { border-color: var(--red-border); }
+    .alert-card.sev-2 { border-color: var(--orange-border); }
+    .alert-card-head {
+      padding: 10px 14px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E5ECF3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .alert-card.sev-1 .alert-card-head { background: var(--red-bg); border-bottom-color: var(--red-border); }
+    .alert-card.sev-2 .alert-card-head { background: var(--orange-bg); border-bottom-color: var(--orange-border); }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      display: inline-block;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .b-sev1 { background: var(--red); color: #fff; }
+    .b-sev2 { background: var(--orange); color: #fff; }
+    .b-sev3 { background: #64748B; color: #fff; }
+    .b-src { background: #fff; color: var(--navy); border-color: #CBD5E1; }
+    .b-haz { background: var(--blue-bg); color: var(--blue); border-color: #BFDBFE; }
+    .b-pub { background: var(--purple-bg); color: var(--purple); border-color: #DDD6FE; }
+    .b-inf { background: #FCE7F3; color: #BE185D; border-color: #FBCFE8; }
+    .date-tag { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+    .alert-body {
+      padding: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    @media (max-width: 680px) { .alert-body { flex-direction: column; } }
+    .alert-main { flex: 1; min-width: 0; }
+    .alert-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 4px;
+      line-height: 1.35;
+    }
+    .alert-orig {
+      font-size: 11.5px;
+      color: #64748B;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+    .alert-hazard {
+      font-size: 13.5px;
+      color: var(--text);
+      margin: 0 0 10px;
+    }
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .meta-grid strong { color: var(--text); }
+    .alert-thumb {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #E2E8F0;
+      flex-shrink: 0;
+      background: #F8FAFC;
+    }
+
+    /* Who Knows Bar */
+    .who-bar {
+      padding: 10px 14px 12px;
+      background: #F9FBFD;
+      border-top: 1px solid #E5ECF3;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .who-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .who-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-left: 4px;
+    }
+    .role-pill {
+      font-size: 11.5px;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #64748B;
+    }
+    .role-pill.st-read { background: var(--green-bg); border-color: #86EFAC; color: var(--green); font-weight: 700; }
+    .role-pill.st-check { background: var(--blue-bg); border-color: #93C5FD; color: var(--blue); font-weight: 700; }
+    .role-pill.st-irrel { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
+    .role-pill.is-me { box-shadow: 0 0 0 1.5px var(--navy); }
+
+    .who-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .note-input {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-family: inherit;
+      min-width: 210px;
+      flex: 1;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      max-width: 560px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.2);
+    }
+    .modal h3 { margin: 0 0 8px; color: var(--navy); font-size: 17px; }
+    .modal p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .modal input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-start; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-kicker">מדינת ישראל — משרד הבריאות | מערך רגולציה משקית מזון ותמרוקים</div>
+        <div class="brand-title">מערכת ניטור התרעות מזון בינלאומיות — סוכן אזרחי (שלב 1)</div>
+        <div class="brand-badges">
+          <span class="top-badge">מידע פומבי בלבד</span>
+          <span class="top-badge">אפס גישה לנתוני ש.ה.מ או יבואנים</span>
+          <span class="top-badge" id="metaGenerated">טוען מועד עדכון...</span>
+        </div>
+      </div>
+      <div class="top-controls">
+        <label style="font-size:12px;opacity:0.9;" for="activeRole">התפקיד שלי:</label>
+        <select id="activeRole" class="role-select"></select>
+        <button class="btn btn-ghost-light" id="openSyncBtn" type="button">הגדרות סנכרון משותף</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Source Health -->
+    <section class="source-strip" id="sourceStrip">
+      <strong style="color:var(--navy);">סטטוס מקורות:</strong>
+      <div id="sourceChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      <div class="sync-status">
+        <span id="syncModeBadge">מצב פיילוט מקומי</span>
+        <button class="btn" id="refreshSyncBtn" type="button" style="display:none;padding:4px 9px;font-size:11.5px;">רענן "מי יודע"</button>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card active" data-kpi="all">
+        <div class="kpi-label">סה"כ התרעות פעילות</div>
+        <div class="kpi-num" id="kpiTotal">0</div>
+        <div class="kpi-sub">כל המקורות המחוברים</div>
+      </div>
+      <div class="kpi-card kpi-red" data-kpi="sev1">
+        <div class="kpi-label">רמה 1 — אדום</div>
+        <div class="kpi-num" id="kpiSev1">0</div>
+        <div class="kpi-sub">קריטי / סכנת חיים</div>
+      </div>
+      <div class="kpi-card kpi-orange" data-kpi="sev2">
+        <div class="kpi-label">רמה 2 — כתום</div>
+        <div class="kpi-num" id="kpiSev2">0</div>
+        <div class="kpi-sub">בינוני / מעקב פעיל</div>
+      </div>
+      <div class="kpi-card kpi-yellow" data-kpi="sev3">
+        <div class="kpi-label">רמה 3 — צהוב</div>
+        <div class="kpi-num" id="kpiSev3">0</div>
+        <div class="kpi-sub">סימון / אופק</div>
+      </div>
+      <div class="kpi-card kpi-purple" data-kpi="pub">
+        <div class="kpi-label">חשיפה ציבורית</div>
+        <div class="kpi-num" id="kpiPub">0</div>
+        <div class="kpi-sub">מותג מוכר / מזון תינוקות</div>
+      </div>
+      <div class="kpi-card" data-kpi="unread">
+        <div class="kpi-label">ממתין לאישור שלי</div>
+        <div class="kpi-num" id="kpiUnread">0</div>
+        <div class="kpi-sub" id="kpiRoleSub">לפי התפקיד הנבחר</div>
+      </div>
+    </section>
+
+    <!-- Analytics -->
+    <section class="analytics-row">
+      <div class="panel">
+        <h2 class="panel-title">התפלגות התרעות לפי מקור רשמי</h2>
+        <div id="chartSources"></div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title">התפלגות התרעות לפי סוג מפגע</h2>
+        <div id="chartHazards"></div>
+      </div>
+    </section>
+
+    <!-- Security Notice + Export -->
+    <div class="security-note">
+      <span><strong>תזכורת אבטחה:</strong> הסוכן האזרחי מיועד למעקב ושקיפות "מי יודע" בלבד. חל איסור להזין כאן שמות יבואנים, ח.פ או מספרי תיקי ש.ה.מ.</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-navy" id="exportJsonBtn" type="button">ייצוא פיד לש.ה.מ</button>
+        <button class="btn" id="exportCsvBtn" type="button">ייצוא לאקסל</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <section class="filter-bar">
+      <input type="text" id="searchInput" placeholder="חיפוש חופשי: מוצר, מותג, מדינה, מפגע..." />
+      <div class="pill-group" id="sevPills">
+        <button class="pill-btn active" data-sev="all" type="button">הכל</button>
+        <button class="pill-btn sev1" data-sev="1" type="button">אדום</button>
+        <button class="pill-btn sev2" data-sev="2" type="button">כתום</button>
+        <button class="pill-btn sev3" data-sev="3" type="button">צהוב</button>
+      </div>
+      <select id="sourceFilter"><option value="all">כל המקורות</option></select>
+      <select id="hazardFilter"><option value="all">כל המפגעים</option></select>
+      <label class="check-label"><input type="checkbox" id="pubOnly" /> חשיפה ציבורית בלבד</label>
+      <label class="check-label"><input type="checkbox" id="unreadOnly" /> טרם אישרתי קריאה</label>
+      <button class="btn" id="resetFiltersBtn" type="button">נקה סינון</button>
+    </section>
+
+    <div class="results-meta">
+      <span id="resultsCount">מציג 0 התרעות</span>
+      <span>סיווג שלב 1 מבוסס כללים דטרמיניסטיים ותרגום אוטומטי לעברית</span>
+    </div>
+
+    <section class="alerts-list" id="alertsList"></section>
+
+    <div class="footer-note">
+      מערך רגולציה משקית מזון ותמרוקים • אב-טיפוס סוכן אזרחי שלב 1 • שער חד-כיווני בלבד
+    </div>
+  </main>
+
+  <!-- Sync Modal -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal">
+      <h3>הגדרות סנכרון משותף ללוח "מי יודע"</h3>
+      <p>
+        ללא כתובת שרת, כל לחיצה על "אשר קריאה" נשמרת בדפדפן המקומי בלבד (מצוין לפיילוט והדגמה).
+        לסנכרון חי בין כלל מנהלי האגפים בחינם — פרסם את הקובץ המוכן מגיליון גוגל והדבק כאן את כתובת היישום.
+      </p>
+      <input type="url" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div class="modal-actions">
+        <button class="btn btn-navy" id="saveSyncBtn" type="button">שמור וסנכרן</button>
+        <button class="btn" id="clearSyncBtn" type="button">חזור למצב מקומי</button>
+        <button class="btn" id="closeSyncBtn" type="button">סגור</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local inline fallback so double-clicking docs/index.html works without a server -->
+  <script src="data/alerts_inline.js"></script>
+  <script>
+    const ROLES = [
+      "ראש המערך",
+      "מנהל אגף ייבוא",
+      "תחנות הסגר",
+      "מחוזות",
+      "מנהל אגף תמרוקים",
+      "דוברות",
+      "אחראי התרעות בינלאומיות"
+    ];
+
+    const STATUS_LABELS = {
+      read: "אושרה קריאה",
+      check: "בבדיקה פנימית",
+      irrel: "לא רלוונטי"
+    };
+
+    const LS_STATE = "food_alerts_who_knows_v1";
+    const LS_ROLE = "food_alerts_active_role_v1";
+    const LS_SYNC_URL = "food_alerts_sync_url_v1";
+
+    const memStore = {};
+    function safeGet(key, fallback) {
+      try {
+        const v = window.localStorage.getItem(key);
+        return v !== null ? v : fallback;
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : fallback;
+      }
+    }
+    function safeSet(key, val) {
+      memStore[key] = String(val);
+      try { window.localStorage.setItem(key, String(val)); } catch (e) {}
+    }
+    function safeRemove(key) {
+      delete memStore[key];
+      try { window.localStorage.removeItem(key); } catch (e) {}
+    }
+
+    let rawData = { meta: { counts: {}, sources: [] }, alerts: [] };
+    let whoState = {};
+    let activeRole = safeGet(LS_ROLE, ROLES[1]);
+    let syncUrl = safeGet(LS_SYNC_URL, "");
+    let sevFilter = "all";
+
+    function loadLocalState() {
+      try {
+        whoState = JSON.parse(safeGet(LS_STATE, "{}") || "{}");
+      } catch (e) {
+        whoState = {};
+      }
+    }
+
+    function saveLocalState() {
+      safeSet(LS_STATE, JSON.stringify(whoState));
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getRoleEntry(alertId, role) {
+      return (whoState[alertId] && whoState[alertId][role]) || null;
+    }
+
+    function isUnreadByMe(alertId) {
+      return !getRoleEntry(alertId, activeRole);
+    }
+
+    async function fetchSharedState() {
+      if (!syncUrl) return;
+      try {
+        const res = await fetch(syncUrl, { cache: "no-store" });
+        const json = await res.json();
+        if (json && json.ok && json.state) {
+          whoState = json.state;
+          saveLocalState();
+          renderAll();
+        }
+      } catch (e) {
+        console.warn("Shared sync GET failed:", e);
+      }
+    }
+
+    async function setRoleStatus(alertId, status, note) {
+      const now = new Date();
+      const stamp = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      if (!whoState[alertId]) whoState[alertId] = {};
+      whoState[alertId][activeRole] = { status, note: (note || "").trim().slice(0, 200), updated_at: stamp };
+      saveLocalState();
+      renderAll();
+
+      if (syncUrl) {
+        try {
+          await fetch(syncUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              alert_id: alertId,
+              role: activeRole,
+              status,
+              note: (note || "").trim().slice(0, 200)
+            })
+          });
+        } catch (e) {
+          console.warn("Shared sync POST failed:", e);
+        }
+      }
+    }
+
+    function populateRoleSelect() {
+      const sel = document.getElementById("activeRole");
+      sel.innerHTML = ROLES.map(r => `<option value="${escapeHtml(r)}"${r === activeRole ? " selected" : ""}>${escapeHtml(r)}</option>`).join("");
+      sel.addEventListener("change", () => {
+        activeRole = sel.value;
+        safeSet(LS_ROLE, activeRole);
+        renderAll();
+      });
+    }
+
+    function populateFilterDropdowns() {
+      const sources = [...new Set(rawData.alerts.map(a => a.source_name_he))].sort();
+      const hazards = [...new Set(rawData.alerts.map(a => a.hazard_type_he))].sort();
+      const sSel = document.getElementById("sourceFilter");
+      const hSel = document.getElementById("hazardFilter");
+      sSel.innerHTML = `<option value="all">כל המקורות</option>` + sources.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      hSel.innerHTML = `<option value="all">כל המפגעים</option>` + hazards.map(h => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join("");
+    }
+
+    function renderMetaAndSources() {
+      const meta = rawData.meta || {};
+      document.getElementById("metaGenerated").textContent = meta.generated_at_il
+        ? `עודכן: ${meta.generated_at_il} (שעון ישראל)`
+        : "מוכן לתצוגה";
+
+      const chips = (meta.sources || []).map(s => {
+        const ok = s.status === "ok";
+        return `<span class="src-chip" title="${escapeHtml(s.error || "תקין")}">
+          <span class="dot ${ok ? "dot-ok" : "dot-err"}"></span>
+          ${escapeHtml(s.name_he)} (${s.count})
+        </span>`;
+      }).join("");
+      document.getElementById("sourceChips").innerHTML = chips || `<span class="src-chip">לא נמצאו מקורות</span>`;
+
+      const badge = document.getElementById("syncModeBadge");
+      const refBtn = document.getElementById("refreshSyncBtn");
+      if (syncUrl) {
+        badge.innerHTML = `<span style="color:var(--green);font-weight:700;">● סנכרון משותף פעיל</span>`;
+        refBtn.style.display = "inline-flex";
+      } else {
+        badge.textContent = "מצב פיילוט מקומי (דפדפן זה)";
+        refBtn.style.display = "none";
+      }
+    }
+
+    function renderKPIs() {
+      const alerts = rawData.alerts || [];
+      document.getElementById("kpiTotal").textContent = alerts.length;
+      document.getElementById("kpiSev1").textContent = alerts.filter(a => a.severity === 1).length;
+      document.getElementById("kpiSev2").textContent = alerts.filter(a => a.severity === 2).length;
+      document.getElementById("kpiSev3").textContent = alerts.filter(a => a.severity === 3).length;
+      document.getElementById("kpiPub").textContent = alerts.filter(a => a.public_exposure).length;
+      document.getElementById("kpiUnread").textContent = alerts.filter(a => isUnreadByMe(a.id)).length;
+      document.getElementById("kpiRoleSub").textContent = `עבור: ${activeRole}`;
+    }
+
+    function renderBars(elId, entries, color) {
+      const maxVal = Math.max(1, ...entries.map(e => e[1]));
+      document.getElementById(elId).innerHTML = entries.map(([label, val]) => `
+        <div class="bar-row">
+          <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(label)}">${escapeHtml(label)}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((val / maxVal) * 100)}%;background:${color};"></div></div>
+          <div style="text-align:left;font-weight:700;color:var(--navy);">${val}</div>
+        </div>`).join("");
+    }
+
+    function renderAnalytics() {
+      const bySrc = {};
+      const byHaz = {};
+      (rawData.alerts || []).forEach(a => {
+        bySrc[a.source_name_he] = (bySrc[a.source_name_he] || 0) + 1;
+        byHaz[a.hazard_type_he] = (byHaz[a.hazard_type_he] || 0) + 1;
+      });
+      renderBars("chartSources", Object.entries(bySrc).sort((a, b) => b[1] - a[1]), "#1B365D");
+      renderBars("chartHazards", Object.entries(byHaz).sort((a, b) => b[1] - a[1]), "#2563EB");
+    }
+
+    function getFilteredAlerts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const src = document.getElementById("sourceFilter").value;
+      const haz = document.getElementById("hazardFilter").value;
+      const pubOnly = document.getElementById("pubOnly").checked;
+      const unreadOnly = document.getElementById("unreadOnly").checked;
+
+      return (rawData.alerts || []).filter(a => {
+        if (sevFilter !== "all" && String(a.severity) !== sevFilter) return false;
+        if (src !== "all" && a.source_name_he !== src) return false;
+        if (haz !== "all" && a.hazard_type_he !== haz) return false;
+        if (pubOnly && !a.public_exposure) return false;
+        if (unreadOnly && !isUnreadByMe(a.id)) return false;
+        if (q) {
+          const hay = [
+            a.title_he, a.title_orig, a.hazard_he, a.hazard_orig,
+            a.brand, a.origin_country_he, a.reporting_country_he,
+            a.source_name_he, a.gtin, a.source_ref
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAlerts() {
+      const filtered = getFilteredAlerts();
+      document.getElementById("resultsCount").textContent = `מציג ${filtered.length} מתוך ${rawData.alerts.length} התרעות`;
+      const container = document.getElementById("alertsList");
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">לא נמצאו התרעות התואמות לסינון הנוכחי.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(a => {
+        const sevCls = a.severity === 1 ? "b-sev1" : (a.severity === 2 ? "b-sev2" : "b-sev3");
+        const myEntry = getRoleEntry(a.id, activeRole);
+        const rolePills = ROLES.map(r => {
+          const e = getRoleEntry(a.id, r);
+          let cls = "role-pill";
+          let label = r;
+          if (e) {
+            if (e.status === "read") { cls += " st-read"; label = `${r} ✓`; }
+            else if (e.status === "check") { cls += " st-check"; label = `${r} (בבדיקה)`; }
+            else if (e.status === "irrel") { cls += " st-irrel"; label = `${r} (לא רלוונטי)`; }
+          }
+          if (r === activeRole) cls += " is-me";
+          const tip = e ? `${STATUS_LABELS[e.status] || e.status} • ${e.updated_at || ""}${e.note ? " • " + e.note : ""}` : "טרם נצפה";
+          return `<span class="${cls}" title="${escapeHtml(tip)}">${escapeHtml(label)}</span>`;
+        }).join("");
+
+        const thumbHtml = a.image_url
+          ? `<img class="alert-thumb" src="${escapeHtml(a.image_url)}" alt="תמונת מוצר" loading="lazy" onerror="this.style.display='none'" />`
+          : "";
+
+        return `
+        <article class="alert-card sev-${a.severity}">
+          <div class="alert-card-head">
+            <div class="badge-row">
+              <span class="badge ${sevCls}">רמה ${a.severity} — ${escapeHtml(a.severity_he)}</span>
+              <span class="badge b-src">${escapeHtml(a.source_name_he)}</span>
+              <span class="badge b-haz">${escapeHtml(a.hazard_type_he)}</span>
+              ${a.sensitive_pop ? `<span class="badge b-inf">אוכלוסייה רגישה / תינוקות</span>` : ""}
+              ${a.public_exposure ? `<span class="badge b-pub">חשיפה ציבורית</span>` : ""}
+            </div>
+            <div class="badge-row">
+              <span class="date-tag">תאריך: ${escapeHtml(a.date)}</span>
+              <a class="btn" href="${escapeHtml(a.source_url)}" target="_blank" rel="noopener noreferrer" style="padding:4px 9px;font-size:11.5px;color:var(--blue);">למקור הרשמי ↗</a>
+            </div>
+          </div>
+
+          <div class="alert-body">
+            <div class="alert-main">
+              <h3 class="alert-title">${escapeHtml(a.title_he || a.title_orig)}</h3>
+              <div class="alert-orig">${escapeHtml(a.title_orig)}</div>
+              <p class="alert-hazard"><strong>תיאור המפגע:</strong> ${escapeHtml(a.hazard_he || a.hazard_orig)}</p>
+              <div class="meta-grid">
+                <span><strong>מותג / יצרן:</strong> ${escapeHtml(a.brand)}</span>
+                <span><strong>ארץ מקור:</strong> ${escapeHtml(a.origin_country_he)}</span>
+                <span><strong>סיווג מקור:</strong> ${escapeHtml(a.raw_class || "—")}</span>
+                ${a.gtin ? `<span><strong>ברקוד:</strong> ${escapeHtml(a.gtin)}</span>` : ""}
+                <span><strong>אצווה / זיהוי:</strong> ${escapeHtml(a.lot_info || "ראה מקור")}</span>
+              </div>
+            </div>
+            ${thumbHtml}
+          </div>
+
+          <div class="who-bar">
+            <div class="who-pills">
+              <span class="who-label">מי יודע:</span>
+              ${rolePills}
+            </div>
+            <div class="who-actions">
+              <button class="btn btn-ok" type="button" onclick="handleWhoAction('${escapeHtml(a.id)}', 'read', this)">אשר קריאה (${escapeHtml(activeRole)})</button>
+              <button class="btn btn-warn" type="button" onclick="handleWhoAction('${escapeHtml(a.id)}', 'check', this)">בבדיקה פנימית</button>
+              <button class="btn btn-muted" type="button" onclick="handleWhoAction('${escapeHtml(a.id)}', 'irrel', this)">לא רלוונטי</button>
+              <input class="note-input" type="text" maxlength="160" placeholder="הערה תפעולית קצרה (ללא שמות יבואנים!)" value="${escapeHtml(myEntry ? myEntry.note : "")}" />
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    function handleWhoAction(alertId, status, btn) {
+      const noteInput = btn.closest(".who-actions").querySelector(".note-input");
+      setRoleStatus(alertId, status, noteInput ? noteInput.value : "");
+    }
+
+    function renderAll() {
+      renderMetaAndSources();
+      renderKPIs();
+      renderAnalytics();
+      renderAlerts();
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJson() {
+      const payload = {
+        meta: rawData.meta,
+        exported_at: new Date().toISOString(),
+        alerts: getFilteredAlerts().map(a => ({
+          ...a,
+          who_knows_status: whoState[a.id] || {}
+        }))
+      };
+      downloadFile("food_alerts_feed.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+    }
+
+    function exportCsv() {
+      const rows = getFilteredAlerts();
+      const headers = ["מזהה", "תאריך", "רמת חומרה", "מקור", "סוג מפגע", "כותרת בעברית", "כותרת מקור", "מותג/יצרן", "ארץ מקור", "ברקוד", "חשיפה ציבורית", "קישור מקור"];
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [
+        headers.map(esc).join(","),
+        ...rows.map(a => [
+          a.id, a.date, a.severity_he, a.source_name_he, a.hazard_type_he,
+          a.title_he, a.title_orig, a.brand, a.origin_country_he, a.gtin,
+          a.public_exposure ? "כן" : "לא", a.source_url
+        ].map(esc).join(","))
+      ];
+      downloadFile("food_alerts_export.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+    }
+
+    function bindEvents() {
+      document.getElementById("searchInput").addEventListener("input", renderAlerts);
+      document.getElementById("sourceFilter").addEventListener("change", renderAlerts);
+      document.getElementById("hazardFilter").addEventListener("change", renderAlerts);
+      document.getElementById("pubOnly").addEventListener("change", renderAlerts);
+      document.getElementById("unreadOnly").addEventListener("change", renderAlerts);
+
+      document.querySelectorAll("#sevPills .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          sevFilter = btn.dataset.sev;
+          document.querySelectorAll("#sevPills .pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderAlerts();
+        });
+      });
+
+      document.querySelectorAll(".kpi-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const k = card.dataset.kpi;
+          document.querySelectorAll(".kpi-card").forEach(c => c.classList.remove("active"));
+          card.classList.add("active");
+          // Reset specific toggles
+          sevFilter = "all";
+          document.getElementById("pubOnly").checked = false;
+          document.getElementById("unreadOnly").checked = false;
+          if (k === "sev1") sevFilter = "1";
+          else if (k === "sev2") sevFilter = "2";
+          else if (k === "sev3") sevFilter = "3";
+          else if (k === "pub") document.getElementById("pubOnly").checked = true;
+          else if (k === "unread") document.getElementById("unreadOnly").checked = true;
+
+          document.querySelectorAll("#sevPills .pill-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.sev === sevFilter);
+          });
+          renderAlerts();
+        });
+      });
+
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        sevFilter = "all";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("sourceFilter").value = "all";
+        document.getElementById("hazardFilter").value = "all";
+        document.getElementById("pubOnly").checked = false;
+        document.getElementById("unreadOnly").checked = false;
+        document.querySelectorAll("#sevPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.sev === "all"));
+        renderAlerts();
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", exportJson);
+      document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+      document.getElementById("refreshSyncBtn").addEventListener("click", fetchSharedState);
+
+      // Modal
+      const modal = document.getElementById("syncModal");
+      document.getElementById("openSyncBtn").addEventListener("click", () => {
+        document.getElementById("syncUrlInput").value = syncUrl;
+        modal.classList.add("open");
+      });
+      document.getElementById("closeSyncBtn").addEventListener("click", () => modal.classList.remove("open"));
+      document.getElementById("saveSyncBtn").addEventListener("click", () => {
+        syncUrl = document.getElementById("syncUrlInput").value.trim();
+        safeSet(LS_SYNC_URL, syncUrl);
+        modal.classList.remove("open");
+        renderMetaAndSources();
+        if (syncUrl) fetchSharedState();
+      });
+      document.getElementById("clearSyncBtn").addEventListener("click", () => {
+        syncUrl = "";
+        safeRemove(LS_SYNC_URL);
+        modal.classList.remove("open");
+        renderMetaAndSources();
+      });
+    }
+
+    async function init() {
+      loadLocalState();
+      try { populateRoleSelect(); } catch (e) { console.error(e); }
+      try { bindEvents(); } catch (e) { console.error(e); }
+
+      // Instant paint from inline JS bundle when available
+      if (window.ALERTS_DATA && Array.isArray(window.ALERTS_DATA.alerts) && window.ALERTS_DATA.alerts.length) {
+        rawData = window.ALERTS_DATA;
+        try {
+          populateFilterDropdowns();
+          renderAll();
+        } catch (e) {
+          console.error("Inline render failed:", e);
+        }
+      }
+
+      // Refresh with live JSON when hosted over HTTP/HTTPS (GitHub Pages)
+      try {
+        if (location.protocol && location.protocol.startsWith("http")) {
+          const res = await fetch("data/alerts.json?t=" + Date.now(), { cache: "no-store" });
+          if (res.ok) {
+            const fresh = await res.json();
+            if (fresh && Array.isArray(fresh.alerts)) {
+              rawData = fresh;
+              populateFilterDropdowns();
+              renderAll();
+            }
+          }
+        }
+      } catch (e) {
+        console.warn("Live JSON fetch skipped:", e);
+      }
+
+      if (!rawData.alerts || !rawData.alerts.length) {
+        const metaEl = document.getElementById("metaGenerated");
+        if (metaEl) metaEl.textContent = "לא נמצאו נתונים מקומיים";
+        const listEl = document.getElementById("alertsList");
+        if (listEl) {
+          listEl.innerHTML = `<div class="empty-state">לא ניתן לטעון את קובץ ההתרעות במיקום זה. אם פתחת את הדף מתוך תצוגה מקדימה של ענן, פתח אותו ישירות מהדפדפן או מקישור האתר החי בגיטהאב.</div>`;
+        }
+      }
+
+      if (syncUrl) fetchSharedState();
+    }
+
+    init();
+  </script>
+</body>
+</html>

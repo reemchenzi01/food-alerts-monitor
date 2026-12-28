@@ -534,7 +534,7 @@
       <div class="top-controls">
         <label style="font-size:12px;opacity:0.9;" for="activeRole">התפקיד שלי:</label>
         <select id="activeRole" class="role-select"></select>
-        <button class="btn btn-ghost-light" id="openSyncBtn" type="button">הגדרות סנכרון משותף</button>
+        <button class="btn btn-ghost-light" id="pinBadgeBtn" type="button">קוד אישי</button>
       </div>
     </div>
   </header>
@@ -633,19 +633,19 @@
     </div>
   </main>
 
-  <!-- Sync Modal -->
-  <div class="modal-backdrop" id="syncModal">
+  <!-- PIN Modal -->
+  <div class="modal-backdrop" id="pinModal">
     <div class="modal">
-      <h3>הגדרות סנכרון משותף ללוח "מי יודע"</h3>
-      <p>
-        ללא כתובת שרת, כל לחיצה על "אשר קריאה" נשמרת בדפדפן המקומי בלבד (מצוין לפיילוט והדגמה).
-        לסנכרון חי בין כלל מנהלי האגפים בחינם — פרסם את הקובץ המוכן מגיליון גוגל והדבק כאן את כתובת היישום.
+      <h3 id="pinModalTitle">אימות קוד אישי</h3>
+      <p id="pinModalDesc">
+        הזן קוד אישי בן ארבע ספרות כדי לאשר קריאה או לעדכן סטטוס תפעולי עבור התפקיד הנבחר.
       </p>
-      <input type="url" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <input type="password" id="pinInput" inputmode="numeric" maxlength="8" placeholder="****" style="text-align:center;font-size:20px;letter-spacing:6px;" />
+      <div id="pinError" style="display:none;color:#B91C1C;background:#FDECEA;border:1px solid #F5C2C0;border-radius:8px;padding:7px 10px;font-size:12.5px;margin-bottom:10px;"></div>
       <div class="modal-actions">
-        <button class="btn btn-navy" id="saveSyncBtn" type="button">שמור וסנכרן</button>
-        <button class="btn" id="clearSyncBtn" type="button">חזור למצב מקומי</button>
-        <button class="btn" id="closeSyncBtn" type="button">סגור</button>
+        <button class="btn btn-navy" id="submitPinBtn" type="button">אמת ובצע</button>
+        <button class="btn" id="clearPinBtn" type="button" style="display:none;">נקה קוד שמור</button>
+        <button class="btn" id="closePinBtn" type="button">ביטול</button>
       </div>
     </div>
   </div>
@@ -669,9 +669,10 @@
       irrel: "לא רלוונטי"
     };
 
-    const LS_STATE = "food_alerts_who_knows_v1";
+    const SYNC_URL = "https://script.google.com/macros/s/AKfycbyZoEqRH8XLJXZxqyyAOYVhJQMCPAAl8LDROW7nI_poke9YRepGQ1H2to96JRG5OsQ3Ow/exec";
+    const LS_STATE = "food_alerts_who_knows_v2";
     const LS_ROLE = "food_alerts_active_role_v1";
-    const LS_SYNC_URL = "food_alerts_sync_url_v1";
+    const LS_PIN_PREFIX = "food_alerts_pin_v1_";
 
     const memStore = {};
     function safeGet(key, fallback) {
@@ -694,8 +695,50 @@
     let rawData = { meta: { counts: {}, sources: [] }, alerts: [] };
     let whoState = {};
     let activeRole = safeGet(LS_ROLE, ROLES[1]);
-    let syncUrl = safeGet(LS_SYNC_URL, "");
     let sevFilter = "all";
+    let pendingAction = null;
+
+    function getRolePin(role) {
+      return safeGet(LS_PIN_PREFIX + role, "");
+    }
+    function setRolePin(role, pin) {
+      if (pin) safeSet(LS_PIN_PREFIX + role, pin);
+      else safeRemove(LS_PIN_PREFIX + role);
+    }
+
+    function updatePinBadge() {
+      const btn = document.getElementById("pinBadgeBtn");
+      if (!btn) return;
+      if (getRolePin(activeRole)) {
+        btn.textContent = "קוד מאומת ✓";
+        btn.style.borderColor = "#86EFAC";
+        btn.style.color = "#DCFCE7";
+      } else {
+        btn.textContent = "קוד אישי";
+        btn.style.borderColor = "rgba(255,255,255,0.3)";
+        btn.style.color = "#fff";
+      }
+    }
+
+    function openPinModal(errorMsg) {
+      document.getElementById("pinModalTitle").textContent = `אימות קוד אישי — ${activeRole}`;
+      const inp = document.getElementById("pinInput");
+      inp.value = getRolePin(activeRole) || "";
+      const errEl = document.getElementById("pinError");
+      if (errorMsg) {
+        errEl.textContent = errorMsg;
+        errEl.style.display = "block";
+      } else {
+        errEl.style.display = "none";
+      }
+      document.getElementById("clearPinBtn").style.display = getRolePin(activeRole) ? "inline-flex" : "none";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(() => inp.focus(), 50);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.remove("open");
+    }
 
     function loadLocalState() {
       try {
@@ -726,44 +769,75 @@
     }
 
     async function fetchSharedState() {
-      if (!syncUrl) return;
+      const badge = document.getElementById("syncModeBadge");
       try {
-        const res = await fetch(syncUrl, { cache: "no-store" });
+        const res = await fetch(SYNC_URL + "?t=" + Date.now(), { cache: "no-store" });
         const json = await res.json();
         if (json && json.ok && json.state) {
           whoState = json.state;
           saveLocalState();
           renderAll();
+          if (badge) badge.innerHTML = `<span style="color:var(--green);font-weight:700;">● סנכרון צוות חי פעיל</span>`;
+          return true;
         }
       } catch (e) {
         console.warn("Shared sync GET failed:", e);
+        if (badge) badge.innerHTML = `<span style="color:var(--orange);font-weight:700;">● שגיאת תקשורת לגיליון — מציג שמור</span>`;
       }
+      return false;
     }
 
-    async function setRoleStatus(alertId, status, note) {
-      const now = new Date();
-      const stamp = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-      if (!whoState[alertId]) whoState[alertId] = {};
-      whoState[alertId][activeRole] = { status, note: (note || "").trim().slice(0, 200), updated_at: stamp };
-      saveLocalState();
-      renderAll();
+    async function setRoleStatus(alertId, status, note, explicitPin) {
+      const pin = (explicitPin !== undefined ? explicitPin : getRolePin(activeRole)).trim();
+      if (!pin) {
+        pendingAction = { alertId, status, note };
+        openPinModal("");
+        return false;
+      }
 
-      if (syncUrl) {
-        try {
-          await fetch(syncUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              alert_id: alertId,
-              role: activeRole,
-              status,
-              note: (note || "").trim().slice(0, 200)
-            })
-          });
-        } catch (e) {
-          console.warn("Shared sync POST failed:", e);
+      try {
+        const res = await fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            alert_id: alertId,
+            role: activeRole,
+            pin,
+            status,
+            note: (note || "").trim().slice(0, 200)
+          })
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          setRolePin(activeRole, pin);
+          updatePinBadge();
+          if (!whoState[alertId]) whoState[alertId] = {};
+          whoState[alertId][activeRole] = {
+            status,
+            note: (note || "").trim().slice(0, 200),
+            updated_at: json.updated_at || "",
+            confirmed_by: json.confirmed_by || activeRole
+          };
+          saveLocalState();
+          pendingAction = null;
+          closePinModal();
+          renderAll();
+          return true;
         }
+        if (json && json.error === "invalid_pin") {
+          setRolePin(activeRole, "");
+          updatePinBadge();
+          pendingAction = { alertId, status, note };
+          openPinModal("קוד אישי שגוי לתפקיד שנבחר — הפעולה לא נשמרה.");
+          return false;
+        }
+        openPinModal("לא ניתן לשמור כרגע מול השרת. נסה שוב בעוד רגע.");
+        return false;
+      } catch (e) {
+        console.warn("Shared sync POST failed:", e);
+        pendingAction = { alertId, status, note };
+        openPinModal("שגיאת רשת באימות הקוד מול הגיליון — הפעולה לא נשמרה.");
+        return false;
       }
     }
 
@@ -773,8 +847,10 @@
       sel.addEventListener("change", () => {
         activeRole = sel.value;
         safeSet(LS_ROLE, activeRole);
+        updatePinBadge();
         renderAll();
       });
+      updatePinBadge();
     }
 
     function populateFilterDropdowns() {
@@ -803,13 +879,8 @@
 
       const badge = document.getElementById("syncModeBadge");
       const refBtn = document.getElementById("refreshSyncBtn");
-      if (syncUrl) {
-        badge.innerHTML = `<span style="color:var(--green);font-weight:700;">● סנכרון משותף פעיל</span>`;
-        refBtn.style.display = "inline-flex";
-      } else {
-        badge.textContent = "מצב פיילוט מקומי (דפדפן זה)";
-        refBtn.style.display = "none";
-      }
+      badge.innerHTML = `<span style="color:var(--green);font-weight:700;">● סנכרון צוות חי פעיל</span>`;
+      refBtn.style.display = "inline-flex";
     }
 
     function renderKPIs() {
@@ -892,7 +963,7 @@
             else if (e.status === "irrel") { cls += " st-irrel"; label = `${r} (לא רלוונטי)`; }
           }
           if (r === activeRole) cls += " is-me";
-          const tip = e ? `${STATUS_LABELS[e.status] || e.status} • ${e.updated_at || ""}${e.note ? " • " + e.note : ""}` : "טרם נצפה";
+          const tip = e ? `${STATUS_LABELS[e.status] || e.status} • אושר ע"י: ${e.confirmed_by || r} • ${e.updated_at || ""}${e.note ? " • " + e.note : ""}` : "טרם נצפה";
           return `<span class="${cls}" title="${escapeHtml(tip)}">${escapeHtml(label)}</span>`;
         }).join("");
 
@@ -1052,25 +1123,38 @@
       document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
       document.getElementById("refreshSyncBtn").addEventListener("click", fetchSharedState);
 
-      // Modal
-      const modal = document.getElementById("syncModal");
-      document.getElementById("openSyncBtn").addEventListener("click", () => {
-        document.getElementById("syncUrlInput").value = syncUrl;
-        modal.classList.add("open");
+      // PIN Modal
+      document.getElementById("pinBadgeBtn").addEventListener("click", () => {
+        pendingAction = null;
+        openPinModal("");
       });
-      document.getElementById("closeSyncBtn").addEventListener("click", () => modal.classList.remove("open"));
-      document.getElementById("saveSyncBtn").addEventListener("click", () => {
-        syncUrl = document.getElementById("syncUrlInput").value.trim();
-        safeSet(LS_SYNC_URL, syncUrl);
-        modal.classList.remove("open");
-        renderMetaAndSources();
-        if (syncUrl) fetchSharedState();
+      document.getElementById("closePinBtn").addEventListener("click", () => {
+        pendingAction = null;
+        closePinModal();
       });
-      document.getElementById("clearSyncBtn").addEventListener("click", () => {
-        syncUrl = "";
-        safeRemove(LS_SYNC_URL);
-        modal.classList.remove("open");
-        renderMetaAndSources();
+      document.getElementById("clearPinBtn").addEventListener("click", () => {
+        setRolePin(activeRole, "");
+        updatePinBadge();
+        pendingAction = null;
+        closePinModal();
+      });
+      document.getElementById("submitPinBtn").addEventListener("click", async () => {
+        const pin = document.getElementById("pinInput").value.trim();
+        if (!pin) {
+          openPinModal("יש להזין קוד אישי.");
+          return;
+        }
+        if (pendingAction) {
+          const act = pendingAction;
+          await setRoleStatus(act.alertId, act.status, act.note, pin);
+        } else {
+          setRolePin(activeRole, pin);
+          updatePinBadge();
+          closePinModal();
+        }
+      });
+      document.getElementById("pinInput").addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") document.getElementById("submitPinBtn").click();
       });
     }
 
@@ -1116,7 +1200,10 @@
         }
       }
 
-      if (syncUrl) fetchSharedState();
+      fetchSharedState();
+      setInterval(() => {
+        if (document.visibilityState === "visible") fetchSharedState();
+      }, 60000);
     }
 
     init();

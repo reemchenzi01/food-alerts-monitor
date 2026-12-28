@@ -119,12 +119,12 @@ def send_smtp_html(subject: str, html_body: str, recipients: list[str], smtp_hos
 
 
 def main() -> None:
-    mode = os.getenv("DIGEST_MODE", "immediate").strip().lower()
-    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com").strip()
-    smtp_port = int(os.getenv("SMTP_PORT", "587").strip())
-    smtp_user = os.getenv("SMTP_USER", "").strip()
-    smtp_pass = os.getenv("SMTP_PASS", "").strip()
-    dashboard_url = os.getenv("DASHBOARD_URL", "").strip()
+    mode = (os.getenv("DIGEST_MODE") or "immediate").strip().lower()
+    smtp_host = (os.getenv("SMTP_HOST") or "smtp.gmail.com").strip()
+    smtp_port = int((os.getenv("SMTP_PORT") or "587").strip())
+    smtp_user = (os.getenv("SMTP_USER") or "").strip()
+    smtp_pass = (os.getenv("SMTP_PASS") or "").strip()
+    dashboard_url = (os.getenv("DASHBOARD_URL") or "").strip()
 
     if mode == "health_alert":
         now_il = datetime.now(timezone(timedelta(hours=2))).strftime("%d/%m/%Y %H:%M")

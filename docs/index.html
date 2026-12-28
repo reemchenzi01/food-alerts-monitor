@@ -746,6 +746,84 @@
       #pinInput { font-size: 22px; }
       .modal-actions { flex-wrap: wrap; }
       .modal-actions .btn { flex: 1 1 auto; justify-content: center; min-height: 42px; }
+
+      .rec-input { flex: 1 1 100%; width: 100%; min-width: 0; font-size: 16px; min-height: 40px; }
+      .rec-save-btn { width: 100%; justify-content: center; min-height: 40px; }
+      .rec-preset-btn { padding: 5px 8px; font-size: 11.5px; }
+    }
+
+    /* Event Recommendations (NO internal vertical colored stripes!) */
+    .auto-rec-box {
+      background: #F0F6FC;
+      border: 1px solid #BFDBFE;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      color: #1E3A5F;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    .mgmt-recs-box {
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      color: #1E1B4B;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mgmt-recs-title {
+      font-weight: 700;
+      color: #3730A3;
+      font-size: 12px;
+    }
+    .rec-composer {
+      border-top: 1px dashed #DCE4EE;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rec-composer-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .rec-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .rec-preset-btn {
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .rec-preset-btn:hover { background: #EAF2FB; border-color: #93C5FD; }
+    .rec-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .rec-input {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+      min-width: 220px;
+      flex: 1;
+      background: #fff;
+      color: var(--text);
     }
   </style>
 </head>
@@ -864,6 +942,7 @@
       </select>
       <label class="check-label"><input type="checkbox" id="pubOnly" /> חשיפה ציבורית בלבד</label>
       <label class="check-label"><input type="checkbox" id="unreadOnly" /> טרם אישרתי קריאה</label>
+      <label class="check-label"><input type="checkbox" id="recOnly" /> עם המלצות הנהלה בלבד</label>
       <button class="btn" id="resetFiltersBtn" type="button">נקה סינון</button>
     </section>
 
@@ -980,7 +1059,7 @@
                 <th>מזהה התרעה</th>
                 <th>תפקיד</th>
                 <th>סטטוס</th>
-                <th>הערה</th>
+                <th>הערה / המלצה</th>
                 <th>עודכן</th>
                 <th>פעולה</th>
               </tr>
@@ -1325,11 +1404,13 @@
           setRolePin(activeRole, pin);
           updateRoleHeader();
           if (!whoState[alertId]) whoState[alertId] = {};
+          const prevEntry = whoState[alertId][activeRole] || {};
           whoState[alertId][activeRole] = {
             status,
             note: (note || "").trim().slice(0, 200),
             updated_at: json.updated_at || "",
-            confirmed_by: json.confirmed_by || activeRole
+            confirmed_by: json.confirmed_by || activeRole,
+            recommendation: json.recommendation !== undefined ? json.recommendation : (prevEntry.recommendation || "")
           };
           saveLocalState();
           pendingAction = null;
@@ -1458,12 +1539,45 @@
       renderBars("chartHazards", Object.entries(byHaz).sort((a, b) => b[1] - a[1]), "#2563EB");
     }
 
+    const REC_PRESETS = [
+      "עצירת שחרור בהסגר",
+      "בדיקה דחופה בש.ה.מ",
+      "פנייה לנקודת קשר",
+      "היערכות דוברות",
+      "הגברת דיגום",
+      "מעקב בלבד"
+    ];
+
+    function getAutoRecommendation(a) {
+      if (a.recommendation_he) return a.recommendation_he;
+      if (a.sensitive_pop) return "עדיפות עליונה (אוכלוסייה רגישה / מזון תינוקות): בדיקה מיידית בש.ה.מ, היערכות דוברות ובחינת עצירת שחרור בהסגר.";
+      if (a.severity === 1 && String(a.brand || "").includes("מושחר")) {
+        return "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ.";
+      }
+      if (a.severity === 1) return "אירוע חמור: בדיקה דחופה בש.ה.מ והחלטה על פעולה מונעת בתחנות ההסגר.";
+      if (a.severity === 2) return "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה.";
+      return "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים.";
+    }
+
+    function getAlertRecommendations(alertId) {
+      const roleMap = whoState[alertId] || {};
+      return Object.entries(roleMap)
+        .filter(([, e]) => e && String(e.recommendation || "").trim())
+        .map(([role, e]) => ({
+          role,
+          recommendation: String(e.recommendation).trim(),
+          updated_at: String(e.updated_at || ""),
+          confirmed_by: String(e.confirmed_by || role)
+        }));
+    }
+
     function getFilteredAlerts() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const src = document.getElementById("sourceFilter").value;
       const haz = document.getElementById("hazardFilter").value;
       const pubOnly = document.getElementById("pubOnly").checked;
       const unreadOnly = document.getElementById("unreadOnly").checked;
+      const recOnly = document.getElementById("recOnly") && document.getElementById("recOnly").checked;
 
       const list = (rawData.alerts || []).filter(a => {
         if (sevFilter !== "all" && String(a.severity) !== sevFilter) return false;
@@ -1471,11 +1585,12 @@
         if (haz !== "all" && a.hazard_type_he !== haz) return false;
         if (pubOnly && !a.public_exposure) return false;
         if (unreadOnly && !isUnreadByMe(a.id)) return false;
+        if (recOnly && !getAlertRecommendations(a.id).length) return false;
         if (q) {
           const hay = [
             a.title_he, a.title_orig, a.hazard_he, a.hazard_orig,
             a.brand, a.origin_country_he, a.reporting_country_he,
-            a.source_name_he, a.gtin, a.source_ref
+            a.source_name_he, a.gtin, a.source_ref, a.recommendation_he
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -1550,6 +1665,9 @@
                 ${a.gtin ? `<span><strong>ברקוד:</strong> ${escapeHtml(a.gtin)}</span>` : ""}
                 <span><strong>אצווה / זיהוי:</strong> ${escapeHtml(a.lot_info || "ראה מקור")}</span>
               </div>
+              <div class="auto-rec-box">
+                <strong>המלצה תפעולית מוצעת (שלב 1):</strong> ${escapeHtml(getAutoRecommendation(a))}
+              </div>
             </div>
             ${thumbHtml}
           </div>
@@ -1559,6 +1677,14 @@
               <span class="who-label">מי יודע:</span>
               ${rolePills}
             </div>
+            ${(() => {
+              const recs = getAlertRecommendations(a.id);
+              if (!recs.length) return "";
+              return `<div class="mgmt-recs-box">
+                <div class="mgmt-recs-title">המלצות והנחיות הנהלה באירוע:</div>
+                ${recs.map(r => `<div><strong>${escapeHtml(r.role)}:</strong> ${escapeHtml(r.recommendation)}${r.updated_at ? ` <span style="color:var(--muted);font-size:11px;">(${escapeHtml(r.updated_at)})</span>` : ""}</div>`).join("")}
+              </div>`;
+            })()}
             ${isGuest() ? `
             <div class="guest-bar">
               <span>מצב אורח (צפייה בלבד)</span>
@@ -1569,10 +1695,95 @@
               <button class="btn btn-warn" type="button" onclick="handleWhoAction('${escapeHtml(a.id)}', 'check', this)">בבדיקה פנימית</button>
               <button class="btn btn-muted" type="button" onclick="handleWhoAction('${escapeHtml(a.id)}', 'irrel', this)">לא רלוונטי</button>
               <input class="note-input" type="text" maxlength="160" placeholder="הערה תפעולית קצרה (ללא שמות יבואנים!)" value="${escapeHtml(myEntry ? myEntry.note : "")}" />
+            </div>
+            <div class="rec-composer">
+              <div class="rec-composer-label">הוסף / עדכן המלצה או הנחיה לאירוע:</div>
+              <div class="rec-presets">
+                ${REC_PRESETS.map(p => `<button class="rec-preset-btn" type="button" onclick="applyRecPreset(this, '${escapeHtml(p)}')">${escapeHtml(p)}</button>`).join("")}
+              </div>
+              <div class="rec-input-row">
+                <input class="rec-input" type="text" maxlength="260" placeholder="כתוב המלצה או בחר תגית למעלה (ללא שמות יבואנים)" value="${escapeHtml(myEntry && myEntry.recommendation ? myEntry.recommendation : "")}" />
+                <button class="btn btn-navy rec-save-btn" type="button" onclick="handleSaveRecommendation('${escapeHtml(a.id)}', this)">שמור המלצה</button>
+              </div>
             </div>`}
           </div>
         </article>`;
       }).join("");
+    }
+
+    function applyRecPreset(btn, presetText) {
+      const inp = btn.closest(".rec-composer").querySelector(".rec-input");
+      if (!inp) return;
+      const cur = inp.value.trim();
+      if (!cur) inp.value = presetText;
+      else if (!cur.includes(presetText)) inp.value = `${cur} • ${presetText}`.slice(0, 260);
+      inp.focus();
+    }
+
+    function handleSaveRecommendation(alertId, btn) {
+      const inp = btn.closest(".rec-composer").querySelector(".rec-input");
+      const recText = inp ? inp.value.trim() : "";
+      if (!recText) {
+        if (inp) { inp.placeholder = "יש להזין המלצה או לבחור תגית למעלה"; inp.focus(); }
+        return;
+      }
+      saveRoleRecommendation(alertId, recText, btn);
+    }
+
+    async function saveRoleRecommendation(alertId, recText, btn) {
+      if (isGuest()) {
+        openEntryModal(true, "יש להתחבר כתפקידן עם קוד אישי כדי לשמור המלצה לאירוע.");
+        return false;
+      }
+      if (!sessionPin) {
+        openEntryModal(true, "יש להזין קוד אישי לתפקיד הנבחר.");
+        return false;
+      }
+      const origTxt = btn ? btn.textContent : "שמור המלצה";
+      if (btn) { btn.disabled = true; btn.textContent = "שומר..."; }
+      try {
+        const res = await fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "save_recommendation",
+            alert_id: alertId,
+            role: activeRole,
+            pin: sessionPin,
+            recommendation: recText.slice(0, 260),
+            device: getDeviceLabel()
+          })
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          if (!whoState[alertId]) whoState[alertId] = {};
+          const prev = whoState[alertId][activeRole] || {};
+          whoState[alertId][activeRole] = {
+            status: json.status || prev.status || "read",
+            note: json.note !== undefined ? json.note : (prev.note || ""),
+            updated_at: json.updated_at || "",
+            confirmed_by: json.confirmed_by || activeRole,
+            recommendation: json.recommendation || recText
+          };
+          saveLocalState();
+          renderAll();
+          return true;
+        }
+        if (json && json.error === "invalid_pin") {
+          setRolePin(activeRole, "");
+          updateRoleHeader();
+          openEntryModal(true, "קוד אישי שגוי לתפקיד שנבחר — ההמלצה לא נשמרה.");
+          return false;
+        }
+        alert("לא ניתן לשמור את ההמלצה כרגע מול השרת.");
+        return false;
+      } catch (e) {
+        console.warn("saveRoleRecommendation failed:", e);
+        alert("שגיאת תקשורת בשמירת ההמלצה. נסה שוב.");
+        return false;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = origTxt; }
+      }
     }
 
     function handleWhoAction(alertId, status, btn) {
@@ -1797,14 +2008,20 @@
 
       const whoRows = st.who_rows || [];
       document.getElementById("admWhoRowsBody").innerHTML = whoRows.length
-        ? whoRows.map(wr => `<tr>
-            <td style="direction:ltr;text-align:left;">${escapeHtml(wr.alert_id)}</td>
-            <td>${escapeHtml(wr.role)}</td>
-            <td>${escapeHtml(STATUS_LABELS[wr.status] || wr.status)}</td>
-            <td>${escapeHtml(wr.note || "—")}</td>
-            <td>${escapeHtml(wr.updated_at)}</td>
-            <td><button class="btn-danger-outline" type="button" onclick="adminClearRow('${escapeHtml(wr.alert_id)}','${escapeHtml(wr.role)}')">מחק</button></td>
-          </tr>`).join("")
+        ? whoRows.map(wr => {
+            const noteAndRec = [
+              wr.note ? `הערה: ${wr.note}` : "",
+              wr.recommendation ? `המלצה: ${wr.recommendation}` : ""
+            ].filter(Boolean).join(" | ") || "—";
+            return `<tr>
+              <td style="direction:ltr;text-align:left;">${escapeHtml(wr.alert_id)}</td>
+              <td>${escapeHtml(wr.role)}</td>
+              <td>${escapeHtml(STATUS_LABELS[wr.status] || wr.status)}</td>
+              <td>${escapeHtml(noteAndRec)}</td>
+              <td>${escapeHtml(wr.updated_at)}</td>
+              <td><button class="btn-danger-outline" type="button" onclick="adminClearRow('${escapeHtml(wr.alert_id)}','${escapeHtml(wr.role)}')">מחק</button></td>
+            </tr>`;
+          }).join("")
         : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין שורות אישור פעילות כרגע.</td></tr>`;
 
       const logs = st.recent_logs || [];
@@ -1840,6 +2057,9 @@
       }
       document.getElementById("pubOnly").addEventListener("change", renderAlerts);
       document.getElementById("unreadOnly").addEventListener("change", renderAlerts);
+      if (document.getElementById("recOnly")) {
+        document.getElementById("recOnly").addEventListener("change", renderAlerts);
+      }
 
       document.querySelectorAll("#sevPills .pill-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1879,6 +2099,7 @@
         document.getElementById("hazardFilter").value = "all";
         document.getElementById("pubOnly").checked = false;
         document.getElementById("unreadOnly").checked = false;
+        if (document.getElementById("recOnly")) document.getElementById("recOnly").checked = false;
         document.querySelectorAll("#sevPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.sev === "all"));
         renderAlerts();
       });

@@ -1,17 +1,17 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T11:55:02Z",
-    "generated_at_il": "28/12/2026 13:55",
+    "generated_at_utc": "2026-12-28T13:41:16Z",
+    "generated_at_il": "28/12/2026 15:41",
     "mode": "phase1_deterministic",
     "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
     "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
     "counts": {
-      "total": 114,
-      "severity_1": 65,
-      "severity_2": 43,
-      "severity_3": 6,
-      "public_exposure": 5,
-      "sensitive_pop": 2
+      "total": 134,
+      "severity_1": 73,
+      "severity_2": 45,
+      "severity_3": 16,
+      "public_exposure": 6,
+      "sensitive_pop": 3
     },
     "sources": [
       {
@@ -27,8 +27,14 @@
         "count": 30
       },
       {
+        "code": "US_FDA_LIVE",
+        "name_he": "FDA — פרסומים שוטפים",
+        "status": "ok",
+        "count": 20
+      },
+      {
         "code": "US_OPENFDA",
-        "name_he": "ארה\"ב — אכיפה",
+        "name_he": "FDA — דוחות אכיפה",
         "status": "ok",
         "count": 25
       },
@@ -46,6 +52,48 @@
       }
     ],
     "runs_history": [
+      {
+        "run_at_il": "28/12/2026 15:41",
+        "run_at_utc": "2026-12-28T13:41:16Z",
+        "duration_sec": 12.4,
+        "status": "ok",
+        "total_alerts": 134,
+        "ok_sources": 6,
+        "total_sources": 6,
+        "new_translations": 49,
+        "sources": [
+          {
+            "code": "EU_RASFF",
+            "status": "ok",
+            "count": 36
+          },
+          {
+            "code": "FR_RAPPELCONSO",
+            "status": "ok",
+            "count": 30
+          },
+          {
+            "code": "US_FDA_LIVE",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "US_OPENFDA",
+            "status": "ok",
+            "count": 25
+          },
+          {
+            "code": "CA_CFIA",
+            "status": "ok",
+            "count": 3
+          },
+          {
+            "code": "UK_FSA",
+            "status": "ok",
+            "count": 20
+          }
+        ]
+      },
       {
         "run_at_il": "28/12/2026 13:55",
         "run_at_utc": "2026-12-28T11:55:02Z",
@@ -87,6 +135,161 @@
   },
   "alerts": [
     {
+      "id": "FR_RAPPELCONSO:2026-12-0161",
+      "source_code": "FR_RAPPELCONSO",
+      "source_name_he": "צרפת",
+      "source_ref": "2026-12-0161",
+      "date": "2026-12-28",
+      "title_orig": "tallec — ballottine de faisan au cognac",
+      "hazard_orig": "détection de listeria monocytogenes. listeria monocytogenes (agent responsable de la listériose)",
+      "brand": "tallec",
+      "manufacturer": "tallec",
+      "category_orig": "viandes",
+      "reporting_country_he": "צרפת",
+      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "origin_countries_orig": [
+        "France"
+      ],
+      "lot_info": "3268680019348 | 02632732 | תאריך תפוגה | 2027-01-08 | , 3268680019393 | 02632732 | תאריך תפוגה | 2027-01-08",
+      "gtin": "3268680019348",
+      "image_url": "https://rappel.conso.gouv.fr/image/6360954d-05bf-405b-a797-be6a0f92077f.jpg",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24393/interne",
+      "raw_class": "volontaire (sans arrêté préfectoral)",
+      "hazard_type_he": "ביולוגי",
+      "severity": 1,
+      "severity_he": "אדום — קריטי",
+      "severity_reason": "סיכון חמור / פתוגן / אלרגן / גוף זר חד / מזון תינוקות",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "tallec — ballottine de faisan au cognac",
+      "hazard_he": "détection de listeria monocytogenes. listeria monocytogenes (agent responsable de la listériose)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
+    },
+    {
+      "id": "FR_RAPPELCONSO:2026-12-0271",
+      "source_code": "FR_RAPPELCONSO",
+      "source_name_he": "צרפת",
+      "source_ref": "2026-12-0271",
+      "date": "2026-12-28",
+      "title_orig": "cidrerie de tromelin - kan ar mor — jus de pommes petillant",
+      "hazard_orig": "en raison d'un defaut de pasteurisation, le jus de pomme peut partir en fermentation. en consequence, la bouteille peut se briser sous l'effet de la pression. la consommation de ce produit peut presenter un risque de blessure ou d'inconfort digestif. défaut de fabrication, défaut d'étanchéité (ex: micro fuites, thermoscellage défectueux) ou anomalies de conditionnement|modifications organoleptiques|blessures",
+      "brand": "cidrerie de tromelin - kan ar mor",
+      "manufacturer": "cidrerie de tromelin - kan ar mor",
+      "category_orig": "boissons non alcoolisées",
+      "reporting_country_he": "צרפת",
+      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "origin_countries_orig": [
+        "France"
+      ],
+      "lot_info": "3030400013406 | l4, l8 et l14 | עדיף להשתמש לפני | 2027-11-30",
+      "gtin": "3030400013406",
+      "image_url": "https://rappel.conso.gouv.fr/image/dfb3982a-d273-435a-9c16-9cc599f4c2f4.jpg",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24504/interne",
+      "raw_class": "volontaire (sans arrêté préfectoral)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "cidrerie de tromelin - kan ar mor — jus de pommes petillant",
+      "hazard_he": "en raison d'un defaut de pasteurisation, le jus de pomme peut partir en fermentation. en consequence, la bouteille peut se briser sous l'effet de la pression. la consommation de ce produit peut presenter un risque de blessure ou d'inconfort digestif. défaut de fabrication, défaut d'étanchéité (ex: micro fuites, thermoscellage défectueux) ou anomalies de conditionnement|modifications organoleptiques|blessures",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
+      "id": "FR_RAPPELCONSO:2026-12-0270",
+      "source_code": "FR_RAPPELCONSO",
+      "source_name_he": "צרפת",
+      "source_ref": "2026-12-0270",
+      "date": "2026-12-28",
+      "title_orig": "milk chocolate 100g - 200mg thc - marque cookies",
+      "hazard_orig": "non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc.¤. présence de substance interdite",
+      "brand": "cookies",
+      "manufacturer": "cookies",
+      "category_orig": "produits sucrés",
+      "reporting_country_he": "צרפת",
+      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "origin_countries_orig": [
+        "France"
+      ],
+      "lot_info": "כל האצוות | non concerné",
+      "gtin": "",
+      "image_url": "https://rappel.conso.gouv.fr/image/52722d8d-c878-4290-8d8e-b7d79e4fabc9.jpg",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24503/interne",
+      "raw_class": "volontaire (sans arrêté préfectoral)",
+      "hazard_type_he": "אלרגני",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "milk chocolate 100g - 200mg thc - marque cookies",
+      "hazard_he": "non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc.¤. présence de substance interdite",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
+      "id": "FR_RAPPELCONSO:2026-12-0269",
+      "source_code": "FR_RAPPELCONSO",
+      "source_name_he": "צרפת",
+      "source_ref": "2026-12-0269",
+      "date": "2026-12-28",
+      "title_orig": "chocolate cones triple scoop - 30 mg thc par cone - marque cookies",
+      "hazard_orig": "non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc.¤. présence de substance interdite",
+      "brand": "cookies",
+      "manufacturer": "cookies",
+      "category_orig": "produits sucrés",
+      "reporting_country_he": "צרפת",
+      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "origin_countries_orig": [
+        "France"
+      ],
+      "lot_info": "כל האצוות | non concerné",
+      "gtin": "",
+      "image_url": "https://rappel.conso.gouv.fr/image/cc2a7131-3eb8-45d1-b7a7-b9f31a247678.jpg",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24502/interne",
+      "raw_class": "imposé par arrêté préfectoral",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "chocolate cones triple scoop - 30 mg thc par cone - marque cookies",
+      "hazard_he": "non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc.¤. présence de substance interdite",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
+      "id": "FR_RAPPELCONSO:2026-12-0268",
+      "source_code": "FR_RAPPELCONSO",
+      "source_name_he": "צרפת",
+      "source_ref": "2026-12-0268",
+      "date": "2026-12-28",
+      "title_orig": "mini cookies 200 mg - 20 mg thc par cookies - marque cookies",
+      "hazard_orig": "non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc.. présence de substance interdite",
+      "brand": "cookies",
+      "manufacturer": "cookies",
+      "category_orig": "produits sucrés",
+      "reporting_country_he": "צרפת",
+      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "origin_countries_orig": [
+        "France"
+      ],
+      "lot_info": "כל האצוות | non concerné",
+      "gtin": "",
+      "image_url": "https://rappel.conso.gouv.fr/image/2e4bbf97-9bc1-4066-b73f-0830aca2a9df.jpg",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24501/interne",
+      "raw_class": "imposé par arrêté préfectoral",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "mini cookies 200 mg - 20 mg thc par cookies - marque cookies",
+      "hazard_he": "non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc.. présence de substance interdite",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
       "id": "FR_RAPPELCONSO:2026-12-0263",
       "source_code": "FR_RAPPELCONSO",
       "source_name_he": "צרפת",
@@ -114,7 +317,39 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "אניני פרץ' - טרינים",
-      "hazard_he": "עיקור בהעדר רישום טמפרטורה מדויק. סיכון אחר"
+      "hazard_he": "עיקור בהעדר רישום טמפרטורה מדויק. סיכון אחר",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
+      "id": "US_FDA_LIVE:e1379bd0515f",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "e1379bd0515f",
+      "date": "2026-12-25",
+      "title_orig": "Ballerina Farm Issues Voluntary Recall on Tomato Relish and Chunky Pear & Apple Sauce Because of Possible Health Risk",
+      "hazard_orig": "Ballerina Farm Issues Voluntary Recall on Tomato Relish and Chunky Pear & Apple Sauce Because of Possible Health Risk U.S. Food and Drug Administration (.gov)",
+      "brand": "Ballerina Farm",
+      "manufacturer": "Ballerina Farm",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQd1JVS2tTaWdmbUFuR3FEVlpnb2I2RF9VWFAxa05GWFUyMjNFaEdQVWl6eno2VjU5WG03eFZZcnE4OGFtUjB4NkdpNVdxcF9UUThmQmQyQ09zNkc1VVBkOFA4NXJ5YXVJejA1b0VCYzNEaWNWVmRpckZSaUp4S0d3bWtFYUlLYlJSWmZaVXY3YXNOeHVidmROZkl2TFVFb1Z5LU41TWNIYnBVNXVkWnpIMHE3a25PbFE4eDNkeWdNZ3NpNG9uM1VIeHlFb0FKM1p2ejBTOTd5ekE0d2tVUl9pVVVUN3BFcHNKd3BOZGNkcDg3d1BEN2dFQw?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Ballerina Farm Issues Voluntary Recall on Tomato Relish and Chunky Pear & Apple Sauce Because of Possible Health Risk",
+      "hazard_he": "Ballerina Farm Issues Voluntary Recall on Tomato Relish and Chunky Pear & Apple Sauce Because of Possible Health Risk U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
       "id": "EU_RASFF:2026.11610",
@@ -144,7 +379,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "זיהוי של סלמונלה בצדפות קשות חיות מבריטניה",
-      "hazard_he": "הודעת התראה | רְצִינִי"
+      "hazard_he": "הודעת התראה | רְצִינִי",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11607",
@@ -174,7 +410,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "סלמונלה טיפימוריום בבשר עופות מבלגיה",
-      "hazard_he": "הודעת מידע לתשומת לב | רְצִינִי"
+      "hazard_he": "הודעת מידע לתשומת לב | רְצִינִי",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11606",
@@ -204,7 +441,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "שברי זכוכית במספר מוצרי מזון ארוזים בצנצנות זכוכית בשימוש חוזר מצרפת",
-      "hazard_he": "הודעת התראה | רְצִינִי"
+      "hazard_he": "הודעת התראה | רְצִינִי",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11594",
@@ -234,7 +472,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "ביצה לא מוכרזת באריזות של קונדיטוריה שוקולד",
-      "hazard_he": "הודעת מידע למעקב | פוטנציאלי רציני"
+      "hazard_he": "הודעת מידע למעקב | פוטנציאלי רציני",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11592",
@@ -264,7 +503,8 @@
       "sensitive_pop": true,
       "public_exposure": true,
       "title_he": "סלמונלה אינפנטיס בעוף קפוא",
-      "hazard_he": "הודעת מידע למעקב | לא רציני"
+      "hazard_he": "הודעת מידע למעקב | לא רציני",
+      "recommendation_he": "עדיפות עליונה (אוכלוסייה רגישה / מזון תינוקות): בדיקה מיידית בש.ה.מ, היערכות דוברות ובחינת עצירת שחרור בהסגר."
     },
     {
       "id": "EU_RASFF:2026.11591",
@@ -294,7 +534,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Salmonella enteritidis בבשר הודו מצרפת",
-      "hazard_he": "הודעת התראה | רְצִינִי"
+      "hazard_he": "הודעת התראה | רְצִינִי",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11589",
@@ -324,7 +565,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "רמות גבוהות מדי של טולתרומיצין בבשר חזיר מבלגיה",
-      "hazard_he": "הודעת התראה | רְצִינִי"
+      "hazard_he": "הודעת התראה | רְצִינִי",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11584",
@@ -354,7 +596,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Listeria monocytogenes בג'ירוס עוף מבושל מראש מטורקיה",
-      "hazard_he": "הודעת מידע לתשומת לב | רְצִינִי"
+      "hazard_he": "הודעת מידע לתשומת לב | רְצִינִי",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11583",
@@ -384,7 +627,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "הידרדרות אורגנולפטית בקששי זכוכית מסין דרך פולין",
-      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי"
+      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11582",
@@ -414,7 +658,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "סלמונלה זוהתה בקמח המשמש להכנת בצק פיצה",
-      "hazard_he": "הודעת מידע למעקב | לא רציני"
+      "hazard_he": "הודעת מידע למעקב | לא רציני",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0220",
@@ -444,7 +689,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "multifit ציפור השמיים מזון 1 ק\"ג 4047777138952",
-      "hazard_he": "זיהוי אטמולא. חומרים אלרגניים לא מוכרזים"
+      "hazard_he": "זיהוי אטמולא. חומרים אלרגניים לא מוכרזים",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0261",
@@ -474,7 +720,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "הימים ההם - תמנון בסגנון פרובנס",
-      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות.. clostridium botulinum (גורם לבוטוליזם)"
+      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות.. clostridium botulinum (גורם לבוטוליזם)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0260",
@@ -504,7 +751,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "בימים עברו - רגלי חבילה",
-      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות.. clostridium botulinum (גורם לבוטוליזם)"
+      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות.. clostridium botulinum (גורם לבוטוליזם)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0259",
@@ -534,7 +782,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "בימים עברו - תבשיל בקר בסגנון פרובנס",
-      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות.. clostridium botulinum (גורם לבוטוליזם)"
+      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות.. clostridium botulinum (גורם לבוטוליזם)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0258",
@@ -564,7 +813,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "בימים עברו - שומר השוורים",
-      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות.. clostridium botulinum (גורם לבוטוליזם)"
+      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות.. clostridium botulinum (גורם לבוטוליזם)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0257",
@@ -594,7 +844,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "בימים עברו - לחי חזיר בסגנון באסקי",
-      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות. clostridium botulinum (גורם לבוטוליזם)"
+      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות. clostridium botulinum (גורם לבוטוליזם)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0256",
@@ -624,7 +875,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "בימים עברו - בלנקט עגל",
-      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות. clostridium botulinum (גורם לבוטוליזם)"
+      "hazard_he": "אימות לא מספיק של טיפול בחום (עיקור) ביחס לחיי המדף המצוינים. לא ניתן לשלול את הסיכון לפתח clostridium botulinum. ריקול בוצע כאמצעי זהירות. clostridium botulinum (גורם לבוטוליזם)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0235",
@@ -654,7 +906,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "לא ממותג - צלי ברווז / קפון / עופות גינאה - מלית עופות יער / כבד אווז / דבש הדרים",
-      "hazard_he": "חשד להימצאות סלמונלה spp (נוכחות נקבעה על חומר גלם על ידי ספק). salmonella spp (גורם לסלמונלוזיס)"
+      "hazard_he": "חשד להימצאות סלמונלה spp (נוכחות נקבעה על חומר גלם על ידי ספק). salmonella spp (גורם לסלמונלוזיס)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0253",
@@ -684,7 +937,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "לא ממותג - טרין צבי עם פטריות פורצ'יני",
-      "hazard_he": "שגיאת תיוג: היעדר אזכור של האלרגן לחלב על תווית המוצר. חומרים אלרגניים לא מוכרזים"
+      "hazard_he": "שגיאת תיוג: היעדר אזכור של האלרגן לחלב על תווית המוצר. חומרים אלרגניים לא מוכרזים",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0255",
@@ -714,7 +968,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "לא ממותג - לחמניות קרואסונים טריות ארוזים",
-      "hazard_he": "תיוג פגמים המזכיר אלרגן ביצים. חומרים אלרגניים לא מוכרזים"
+      "hazard_he": "תיוג פגמים המזכיר אלרגן ביצים. חומרים אלרגניים לא מוכרזים",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "CA_CFIA:83184",
@@ -744,7 +999,8 @@
       "sensitive_pop": false,
       "public_exposure": true,
       "title_he": "מותג טרה קפה Marshmallow Bliss Hot Chocolate נזכר עקב סויה לא מוכרזת",
-      "hazard_he": "המוצרים המושפעים נחזירים מהשוק מכיוון שהם מכילים סויה שאינה מוצהרת על התווית."
+      "hazard_he": "המוצרים המושפעים נחזירים מהשוק מכיוון שהם מכילים סויה שאינה מוצהרת על התווית.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "CA_CFIA:83183",
@@ -774,7 +1030,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "מותג Motley Que Maple Fixx BBQ Rub אנד Heavy Hands מותג האנק Sweet Rub BBQ Rub נזכר עקב חיטה לא מוכרזת",
-      "hazard_he": "המוצרים המושפעים נחזירים מהשוק מכיוון שהם מכילים חיטה שאינה מוצהרת על התווית."
+      "hazard_he": "המוצרים המושפעים נחזירים מהשוק מכיוון שהם מכילים חיטה שאינה מוצהרת על התווית.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "CA_CFIA:83051",
@@ -804,7 +1061,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "מותג Le Fromage au Village, מותג FreshFun Fantastic ומוצרי גבינה של מותג Fromagerie Taïga נזכרו עקב ליסטריה מונוציטוגן",
-      "hazard_he": "אזהרת ריקול המזון שפורסמה ב-2026-12-10 עודכנה כך שתכלול הפצה נוספת. מידע נוסף זה זוהה במהלך חקירת בטיחות המזון של סוכנות פיקוח המזון הקנדית. המוצרים המושפעים הם ב"
+      "hazard_he": "אזהרת ריקול המזון שפורסמה ב-2026-12-10 עודכנה כך שתכלול הפצה נוספת. מידע נוסף זה זוהה במהלך חקירת בטיחות המזון של סוכנות פיקוח המזון הקנדית. המוצרים המושפעים הם ב",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "EU_RASFF:2026.11611",
@@ -834,7 +1092,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Paecilomyces lagunculariae במיץ אלוורה",
-      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי"
+      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "EU_RASFF:2026.11609",
@@ -864,7 +1123,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "המרכיב אינו מורשה באיחוד האירופי ALLULOSE",
-      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי"
+      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "EU_RASFF:2026.11603",
@@ -894,7 +1154,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "אוגרטוקסין A בתאנים מיובשות טורקיות",
-      "hazard_he": "הודעת דחיית גבול | רְצִינִי"
+      "hazard_he": "הודעת דחיית גבול | רְצִינִי",
+      "recommendation_he": "דחיית גבול באירופה: הגברת ערנות ודיגום יזום בקבוצת המוצר/מדינת המקור במסלולי הייבוא."
     },
     {
       "id": "EU_RASFF:2026.11602",
@@ -924,7 +1185,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "אוגרטוקסין A בתאנים מיובשות טורקיות",
-      "hazard_he": "הודעת דחיית גבול | רְצִינִי"
+      "hazard_he": "הודעת דחיית גבול | רְצִינִי",
+      "recommendation_he": "דחיית גבול באירופה: הגברת ערנות ודיגום יזום בקבוצת המוצר/מדינת המקור במסלולי הייבוא."
     },
     {
       "id": "EU_RASFF:2026.11601",
@@ -952,7 +1214,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "אפלטוקסין B1 וסך האפלטוקסינים בבוטנים מארגנטינה",
-      "hazard_he": "הודעת דחיית גבול | רְצִינִי"
+      "hazard_he": "הודעת דחיית גבול | רְצִינִי",
+      "recommendation_he": "דחיית גבול באירופה: הגברת ערנות ודיגום יזום בקבוצת המוצר/מדינת המקור במסלולי הייבוא."
     },
     {
       "id": "EU_RASFF:2026.11600",
@@ -982,7 +1245,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "שאריות חומרי הדברה באורז פקיסטני",
-      "hazard_he": "הודעת דחיית גבול | לא רציני"
+      "hazard_he": "הודעת דחיית גבול | לא רציני",
+      "recommendation_he": "דחיית גבול באירופה: הגברת ערנות ודיגום יזום בקבוצת המוצר/מדינת המקור במסלולי הייבוא."
     },
     {
       "id": "EU_RASFF:2026.11598",
@@ -1012,7 +1276,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "קרבנדזים בפלפל חריף ירוק מהרפובליקה הדומיניקנית",
-      "hazard_he": "הודעת דחיית גבול | לא רציני"
+      "hazard_he": "הודעת דחיית גבול | לא רציני",
+      "recommendation_he": "דחיית גבול באירופה: הגברת ערנות ודיגום יזום בקבוצת המוצר/מדינת המקור במסלולי הייבוא."
     },
     {
       "id": "EU_RASFF:2026.11597",
@@ -1042,7 +1307,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "נוכחות של MSR בפגרי כבשים בוגרים/נוכחות של פגרי חומר סיכון מוגדר של כבשים בוגרות",
-      "hazard_he": "הודעת מידע לתשומת לב | רְצִינִי"
+      "hazard_he": "הודעת מידע לתשומת לב | רְצִינִי",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "EU_RASFF:2026.11595",
@@ -1072,7 +1338,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "כלורפיריפוס בזרעי כמון מהודו",
-      "hazard_he": "הודעת דחיית גבול | לא רציני"
+      "hazard_he": "הודעת דחיית גבול | לא רציני",
+      "recommendation_he": "דחיית גבול באירופה: הגברת ערנות ודיגום יזום בקבוצת המוצר/מדינת המקור במסלולי הייבוא."
     },
     {
       "id": "EU_RASFF:2026.11593",
@@ -1102,7 +1369,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "אפלטוקסין בגרעיני אדמה מארה\"ב",
-      "hazard_he": "הודעת מידע לתשומת לב | רְצִינִי"
+      "hazard_he": "הודעת מידע לתשומת לב | רְצִינִי",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11590",
@@ -1133,7 +1401,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "נוכחות אפשרית של זרעי אברוס פרקטוריוס בתערובות תיבול המכילות פלפל ורוד מספרד, עשויים מחומרי גלם מברזיל",
-      "hazard_he": "הודעת מידע לתשומת לב | פוטנציאלי רציני"
+      "hazard_he": "הודעת מידע לתשומת לב | פוטנציאלי רציני",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "EU_RASFF:2026.11588",
@@ -1163,7 +1432,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "שאריות של חומרי הדברה BIFENTHRIN, ACETAMIPRID, IMIDACLOPRID ברימונים ממצרים",
-      "hazard_he": "הודעת מידע לתשומת לב | סיכון פוטנציאלי"
+      "hazard_he": "הודעת מידע לתשומת לב | סיכון פוטנציאלי",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0246",
@@ -1193,7 +1463,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "evialis - tradiponte perfo mi",
-      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים"
+      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0245",
@@ -1223,7 +1494,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "evialis - באופן מסורתי זה הופך להיות dem ini ini",
-      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים"
+      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0244",
@@ -1253,7 +1525,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "עמק ירוק - vv layer ve",
-      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים"
+      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0243",
@@ -1283,7 +1556,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "שכבה מלכותית",
-      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים"
+      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0242",
@@ -1313,7 +1587,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "עמק ירוק - vv layer ve",
-      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים"
+      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0241",
@@ -1343,7 +1618,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "stargib - גימור תחזוקה st",
-      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים"
+      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0240",
@@ -1373,7 +1649,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "evialis — capremis equil initi / tradiponte perfo ini gr / tradiponte perfo ini fa",
-      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים"
+      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0239",
@@ -1403,7 +1680,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "מלכותי יותר",
-      "hazard_he": "תכולת אפלטוקסין b1 גדולה מהגבול הרגולטורי.. אפלטוקסינים"
+      "hazard_he": "תכולת אפלטוקסין b1 גדולה מהגבול הרגולטורי.. אפלטוקסינים",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0238",
@@ -1433,7 +1711,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "אבל דעה טבעית",
-      "hazard_he": "תכולת אפלטוקסין b1 גדולה מהגבול הרגולטורי.. אפלטוקסינים"
+      "hazard_he": "תכולת אפלטוקסין b1 גדולה מהגבול הרגולטורי.. אפלטוקסינים",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0262",
@@ -1463,7 +1742,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "super u carpentras - פילה מקרל",
-      "hazard_he": "קריטריון היסטמין גבוה מהסף הרגולטורי.. רעלנים אנדוגניים: היסטמין"
+      "hazard_he": "קריטריון היסטמין גבוה מהסף הרגולטורי.. רעלנים אנדוגניים: היסטמין",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0264",
@@ -1493,7 +1773,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "net - הונאות חיסכון בשבבים",
-      "hazard_he": "בדיקה העלתה נוכחות של גליקו-אלקלואידים במוצר. מזהמים כימיים אחרים"
+      "hazard_he": "בדיקה העלתה נוכחות של גליקו-אלקלואידים במוצר. מזהמים כימיים אחרים",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
       "id": "EU_RASFF:2026.11577",
@@ -1523,7 +1804,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "נוכחות אפשרית של זרעי אברוס פרקטוריוס בתערובות תיבול המכילות פלפל ורוד שמקורו בספרד ועשויים מחומרי גלם שמקורם בברזיל // נוכחות אפשרית של זרעי אברוס פרקטוריוס בתערובות תיבול המכילות פלפל ורוד שמקורם בספרד ועשויים מחומרי גלם שמקורם בברזיל",
-      "hazard_he": "הודעת התראה | פוטנציאלי רציני"
+      "hazard_he": "הודעת התראה | פוטנציאלי רציני",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11576",
@@ -1553,7 +1835,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "אלרגן לא מוכרז (חלב) בקונדיטוריה מספרד",
-      "hazard_he": "הודעת התראה | רְצִינִי"
+      "hazard_he": "הודעת התראה | רְצִינִי",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11568",
@@ -1583,7 +1866,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "רמות עופרת מוגזמות בקינמון מסין, דרך הולנד",
-      "hazard_he": "הודעת התראה | רְצִינִי"
+      "hazard_he": "הודעת התראה | רְצִינִי",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11566",
@@ -1613,7 +1897,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "שקדים אלרגניים לא מוזכרים על התווית של קינוח קפוא מבלגיה",
-      "hazard_he": "הודעת התראה | רְצִינִי"
+      "hazard_he": "הודעת התראה | רְצִינִי",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11565",
@@ -1643,7 +1928,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "ליסטריה מונוציטוגנס בעטיפות קארי עוף מבלגיה.",
-      "hazard_he": "הודעת התראה | רְצִינִי"
+      "hazard_he": "הודעת התראה | רְצִינִי",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11563",
@@ -1673,7 +1959,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "תוספים לא מורשים (E407-E401 - E952) בג'לטין בטעם מעורב",
-      "hazard_he": "הודעת התראה | פוטנציאלי רציני"
+      "hazard_he": "הודעת התראה | פוטנציאלי רציני",
+      "recommendation_he": "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "EU_RASFF:2026.11554",
@@ -1703,7 +1990,8 @@
       "sensitive_pop": true,
       "public_exposure": true,
       "title_he": "סלמונלה אינפנטיס בחזה עוף צונן מפולין",
-      "hazard_he": "הודעת מידע לתשומת לב | סיכון פוטנציאלי"
+      "hazard_he": "הודעת מידע לתשומת לב | סיכון פוטנציאלי",
+      "recommendation_he": "עדיפות עליונה (אוכלוסייה רגישה / מזון תינוקות): בדיקה מיידית בש.ה.מ, היערכות דוברות ובחינת עצירת שחרור בהסגר."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0249",
@@ -1733,67 +2021,39 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "לא ממותג - בייקון",
-      "hazard_he": "נוכחות של ליסטריה. listeria monocytogenes (גורם לליסטריוזיס)"
+      "hazard_he": "נוכחות של ליסטריה. listeria monocytogenes (גורם לליסטריוזיס)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
-      "id": "FR_RAPPELCONSO:2026-12-0227",
-      "source_code": "FR_RAPPELCONSO",
-      "source_name_he": "צרפת",
-      "source_ref": "2026-12-0227",
+      "id": "US_FDA_LIVE:21be213525f9",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "21be213525f9",
       "date": "2026-12-23",
-      "title_orig": "maison bertrand — saucisse de foie fraîche",
-      "hazard_orig": "non-conformité microbiologique détectée dans le cadre de nos autocontrôles.. escherichia coli|salmonella spp (agent responsable de la salmonellose)",
-      "brand": "maison bertrand",
-      "manufacturer": "maison bertrand",
-      "category_orig": "autres",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "title_orig": "RAWR Recalls One Lot of Chicken Eats Frozen Raw Cat Food Because of Possible Salmonella Health Risk",
+      "hazard_orig": "RAWR Recalls One Lot of Chicken Eats Frozen Raw Cat Food Because of Possible Salmonella Health Risk U.S. Food and Drug Administration (.gov)",
+      "brand": "RAWR",
+      "manufacturer": "RAWR",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
       "origin_countries_orig": [
-        "France"
+        "United States"
       ],
-      "lot_info": "m.351.1 | תאריך תפוגה | 2026-12-23",
+      "lot_info": "ראה פירוט אצוות בקישור",
       "gtin": "",
-      "image_url": "https://rappel.conso.gouv.fr/image/b49514fa-6082-4cfa-b6d4-52e43f552778.jpg",
-      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24460/interne",
-      "raw_class": "volontaire (sans arrêté préfectoral)",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOdzFtS2Zhc3hLQUVSd29fQmpoNWswRUlxcG9TOE5SQXN5QmE4UmRpMy1FNFpZcmZ1ckVmV05lTHc2WUpKNFF2RFAzbkVRRnJ6LW5VMHcxay1TWDRnbmhIZUNnX2tUdWxvZTYtalBzWTBXUDBiZEpaZFpuRzFwamNnU1V1SVE3dk1YNXhqWmRfZ25tdnhpQ0hURHpDM0xwNHdWTUhlWkJHOGlkaWpiS0RfWm40T21YYXFMbVpUZFNTUnlScjBSMV9LUGtJbXU0VnZITXZuTkF0U3NKWXlVekFfZXZPaVloZ2VwaV96WEhEd0VuUk0?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
       "hazard_type_he": "ביולוגי",
       "severity": 1,
       "severity_he": "אדום — קריטי",
       "severity_reason": "סיכון חמור / פתוגן / אלרגן / גוף זר חד / מזון תינוקות",
       "sensitive_pop": false,
       "public_exposure": false,
-      "title_he": "maison bertrand - נקניק כבד טרי",
-      "hazard_he": "אי התאמה מיקרוביולוגית זוהתה כחלק מהבדיקות העצמיות שלנו. escherichia coli|salmonella spp (סוכן שאחראי לסלמונלוזיס)"
-    },
-    {
-      "id": "FR_RAPPELCONSO:2026-12-0229",
-      "source_code": "FR_RAPPELCONSO",
-      "source_name_he": "צרפת",
-      "source_ref": "2026-12-0229",
-      "date": "2026-12-23",
-      "title_orig": "les conserves de pauline — soupe",
-      "hazard_orig": "non maîtrise des barèmes de stérilisation. clostridium botulinum (agent responsable du botulisme)",
-      "brand": "les conserves de pauline",
-      "manufacturer": "les conserves de pauline",
-      "category_orig": "soupes, sauces et condiments",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "צרפת (או מופץ בצרפת)",
-      "origin_countries_orig": [
-        "France"
-      ],
-      "lot_info": "3770003682639 | כל האצוות | date de consommation recommandée | 2023-06-01 | 2026-12-22, 3770003682851 | כל האצוות | date de consommation recommandée | 2023-06-01 | 2026-12-22, 3770",
-      "gtin": "3770003682639",
-      "image_url": "https://rappel.conso.gouv.fr/image/9a9d3f56-0e6d-4eb2-a141-81609fd428ef.jpg",
-      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24462/interne",
-      "raw_class": "volontaire (sans arrêté préfectoral)",
-      "hazard_type_he": "ביולוגי",
-      "severity": 1,
-      "severity_he": "אדום — קריטי",
-      "severity_reason": "סיכון חמור / פתוגן / אלרגן / גוף זר חד / מזון תינוקות",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "title_he": "פאולין משומר - מרק",
-      "hazard_he": "כישלון בשליטה במאזני עיקור. clostridium botulinum (גורם לבוטוליזם)"
+      "title_he": "RAWR Recalls One Lot of Chicken Eats Frozen Raw Cat Food Because of Possible Salmonella Health Risk",
+      "hazard_he": "RAWR Recalls One Lot of Chicken Eats Frozen Raw Cat Food Because of Possible Salmonella Health Risk U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "EU_RASFF:2026.11573",
@@ -1823,7 +2083,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "שאריות חומרי הדברה מרובות בכמון טחון מהודו",
-      "hazard_he": "הודעת דחיית גבול | פוטנציאלי רציני"
+      "hazard_he": "הודעת דחיית גבול | פוטנציאלי רציני",
+      "recommendation_he": "דחיית גבול באירופה: הגברת ערנות ודיגום יזום בקבוצת המוצר/מדינת המקור במסלולי הייבוא."
     },
     {
       "id": "EU_RASFF:2026.11572",
@@ -1853,7 +2114,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Pirimicarb ברימונים מאיטליה",
-      "hazard_he": "הודעת מידע לתשומת לב | סיכון פוטנציאלי"
+      "hazard_he": "הודעת מידע לתשומת לב | סיכון פוטנציאלי",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "EU_RASFF:2026.11570",
@@ -1883,7 +2145,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "חפצים זרים שנמצאו בפיצה מאיטליה // נוכחות של גופים זרים בפיצה מאיטליה.",
-      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי"
+      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "EU_RASFF:2026.11567",
@@ -1913,7 +2176,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "מאפיינים אורגנולפטיים חריגים בחמאת בוטנים, מהולנד",
-      "hazard_he": "הודעת מידע למעקב | פוטנציאלי רציני"
+      "hazard_he": "הודעת מידע למעקב | פוטנציאלי רציני",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "EU_RASFF:2026.11564",
@@ -1943,7 +2207,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "שאריות חומרי הדברה מרובות בכמון מהודו",
-      "hazard_he": "הודעת דחיית גבול | פוטנציאלי רציני"
+      "hazard_he": "הודעת דחיית גבול | פוטנציאלי רציני",
+      "recommendation_he": "דחיית גבול באירופה: הגברת ערנות ודיגום יזום בקבוצת המוצר/מדינת המקור במסלולי הייבוא."
     },
     {
       "id": "EU_RASFF:2026.11562",
@@ -1973,7 +2238,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "זיהוי כוזב של סוס מהולנד",
-      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי"
+      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "EU_RASFF:2026.11552",
@@ -2003,7 +2269,8 @@
       "sensitive_pop": false,
       "public_exposure": true,
       "title_he": "מרכיב מזון חדש לא מורשה pandan (Pandanus amaryllifolius) בלחמניות פנדן-קוקוס ממלזיה דרך הולנד",
-      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי"
+      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0234",
@@ -2033,37 +2300,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "דיסנילנד פריז - קונדיטוריה קוקוס",
-      "hazard_he": "נוכחות של עובש. מזהמים ביולוגיים אחרים"
-    },
-    {
-      "id": "FR_RAPPELCONSO:2026-12-0233",
-      "source_code": "FR_RAPPELCONSO",
-      "source_name_he": "צרפת",
-      "source_ref": "2026-12-0233",
-      "date": "2026-12-23",
-      "title_orig": "dattes d'algerie 1kg cat 1 - el riad",
-      "hazard_orig": "teneur trop élevée en ochratoxine a. autres contaminants chimiques",
-      "brand": "el riad",
-      "manufacturer": "el riad",
-      "category_orig": "fruits et légumes",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "צרפת (או מופץ בצרפת)",
-      "origin_countries_orig": [
-        "France"
-      ],
-      "lot_info": "3580281223390 | 0263sed2026  | עדיף להשתמש לפני | 2028-04-24",
-      "gtin": "3580281223390",
-      "image_url": "https://rappel.conso.gouv.fr/image/0bacc43d-eddf-4846-bb0e-8d9746b03c73.jpg",
-      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24466/interne",
-      "raw_class": "volontaire (sans arrêté préfectoral)",
-      "hazard_type_he": "כימי",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "סיכון פוטנציאלי / חריגה כימית או דחייה בגבול",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "title_he": "תמרים אלג'יריים 1 ק\"ג חתול 1 - אל ריאד",
-      "hazard_he": "תכולה גבוהה מדי של אוקראטוקסין א. מזהמים כימיים אחרים"
+      "hazard_he": "נוכחות של עובש. מזהמים ביולוגיים אחרים",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0250",
@@ -2093,67 +2331,101 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "תענוגות מגיאנה - 180 גרם ו-200 גרם",
-      "hazard_he": "אי סטריליזציה של מוצרים. פגם בייצור, פגם באיטום (למשל: דליפות מיקרו, איטום חום לקוי) או חריגות באריזה"
+      "hazard_he": "אי סטריליזציה של מוצרים. פגם בייצור, פגם באיטום (למשל: דליפות מיקרו, איטום חום לקוי) או חריגות באריזה",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
-      "id": "FR_RAPPELCONSO:2026-12-0232",
-      "source_code": "FR_RAPPELCONSO",
-      "source_name_he": "צרפת",
-      "source_ref": "2026-12-0232",
+      "id": "US_FDA_LIVE:346b5710f934",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "346b5710f934",
       "date": "2026-12-23",
-      "title_orig": "lemonnade — bonbons gélifiés au thc « sherbert swirl » (lemonade 10 mg d9 souvenir gummies)",
-      "hazard_orig": "présence de thc (delta-9-tétrahydrocannabinol) : denrée alimentaire contenant des cannabinoïdes, non autorisée à la vente.. présence de substance interdite",
-      "brand": "lemonnade",
-      "manufacturer": "lemonnade",
-      "category_orig": "cacao, café et thé",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "title_orig": "Abbott Voluntarily Recalls Select Therapeutic Nutrition Products Sold Predominantly in Institutional Settings Due to the Potential of Spoilage; Mass-Market Retail Product is Not Impacted",
+      "hazard_orig": "Abbott Voluntarily Recalls Select Therapeutic Nutrition Products Sold Predominantly in Institutional Settings Due to the Potential of Spoilage; Mass-Market Retail Product is Not Impacted U.S. Food and Drug Administration (.gov)",
+      "brand": "Abbott",
+      "manufacturer": "Abbott",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
       "origin_countries_orig": [
-        "France"
+        "United States"
       ],
-      "lot_info": "כל האצוות | non concerné",
+      "lot_info": "ראה פירוט אצוות בקישור",
       "gtin": "",
-      "image_url": "https://rappel.conso.gouv.fr/image/1b476e65-9ce4-4212-8bb2-c40225c67560.jpg",
-      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24465/interne",
-      "raw_class": "volontaire (sans arrêté préfectoral)",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOTEtvNlBwWHo1cm45dlJRRmczS3Z3dE52bFk5YkNOekI1LXUwQlpROXp4RThudXhfNVE3VGhzeURVZ1JHUjdtbkxfT2Q2X1dYdngyMUZoMlFhTVZqTEhVcnZHMkNfZzRWcVNOdE5aRTJDUzBTNUVtWDN5QkoxSFk5X3dqTU9KbXAwd1FiLVFVbmd2dWZTWDhSUlJIMnZrcUpaZi16TEIwY0hJNlFUMXRwY21qZjhacDZ1Wklzd1pIYS1YSFh4aXZBeVdZQTJXaFlyd1JWQm54THpjaUh3V3pSRlAwLUpXS2VxWE9tcVVreTdBZnlYRklZbw?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
       "hazard_type_he": "סימון ואיכות",
       "severity": 3,
       "severity_he": "צהוב — אופק",
       "severity_reason": "תקלת סימון, איכות או מידע למעקב",
       "sensitive_pop": false,
       "public_exposure": false,
-      "title_he": "לימונדה - \"שרברט סווירל\" גומי גומי (לימונדה 10 מ\"ג D9 למזכרת גומי)",
-      "hazard_he": "נוכחות של THC (delta-9-tetrahydrocannabinol): מזון המכיל קנבינואידים, אינו מורשה למכירה. נוכחות של חומר אסור"
+      "title_he": "Abbott Voluntarily Recalls Select Therapeutic Nutrition Products Sold Predominantly in Institutional Settings Due to the Potential of Spoilage; Mass-Market Retail Product is Not Impacted",
+      "hazard_he": "Abbott Voluntarily Recalls Select Therapeutic Nutrition Products Sold Predominantly in Institutional Settings Due to the Potential of Spoilage; Mass-Market Retail Product is Not Impacted U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
-      "id": "FR_RAPPELCONSO:2026-12-0231",
-      "source_code": "FR_RAPPELCONSO",
-      "source_name_he": "צרפת",
-      "source_ref": "2026-12-0231",
-      "date": "2026-12-23",
-      "title_orig": "lemonnade — bonbons gélifiés au thc « black cherry soda » (lemonade 10 mg d9 souvenir gummies)",
-      "hazard_orig": "présence de thc (delta-9-tétrahydrocannabinol) : denrée alimentaire contenant des cannabinoïdes, non autorisée à la vente.. présence de substance interdite",
-      "brand": "lemonnade",
-      "manufacturer": "lemonnade",
-      "category_orig": "cacao, café et thé",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "id": "US_FDA_LIVE:98b901b220f8",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "98b901b220f8",
+      "date": "2026-12-22",
+      "title_orig": "Church Brothers Farms Recalls Limited Quantity of Little Gems Salad Kit, Champagne Due to Undeclared Egg",
+      "hazard_orig": "Church Brothers Farms Recalls Limited Quantity of Little Gems Salad Kit, Champagne Due to Undeclared Egg U.S. Food and Drug Administration (.gov)",
+      "brand": "Church Brothers Farms",
+      "manufacturer": "Church Brothers Farms",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
       "origin_countries_orig": [
-        "France"
+        "United States"
       ],
-      "lot_info": "כל האצוות | non concerné",
+      "lot_info": "ראה פירוט אצוות בקישור",
       "gtin": "",
-      "image_url": "https://rappel.conso.gouv.fr/image/c7adcd45-2d45-4467-b139-9db512216459.jpg",
-      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24464/interne",
-      "raw_class": "volontaire (sans arrêté préfectoral)",
-      "hazard_type_he": "סימון ואיכות",
-      "severity": 3,
-      "severity_he": "צהוב — אופק",
-      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxONVdIWmQzblNJQTlOcnJKZkYxNENGMU9zSTN3ZDhFcVlvd0VBYnJ3R2FCQ25TLW9vRkZLLVpSWUFnbmJlMVl6TzlyODA4QVdNT3VMeFhzbXRxUGVtTlFxcWROV2gyWWZKcEJ6d1Q5bC1lbUNXcjZNaUNKOHBtd3g3cmhvcjhmMTUxSzRhbHRia29ramlwV1VfWHh4cERjS0lnQzh4OWZleGZCRkV1V2tlSkNmMUNMbkFrZXNkYjJLX21OZWxMQU5ocnBLb1NYbFZMc3c5SnVrcEp6VGVvVlFpSjZEa3pKd1ktSzg0YVp4RS1abE1aSTZ5WQ?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "אלרגני",
+      "severity": 1,
+      "severity_he": "אדום — קריטי",
+      "severity_reason": "סיכון חמור / פתוגן / אלרגן / גוף זר חד / מזון תינוקות",
       "sensitive_pop": false,
       "public_exposure": false,
-      "title_he": "לימונדה - \"סודה דובדבן שחור\" THC גומי (לימונדה 10 מ\"ג ד9 גומי למזכרת)",
-      "hazard_he": "נוכחות של THC (delta-9-tetrahydrocannabinol): מזון המכיל קנבינואידים, אינו מורשה למכירה. נוכחות של חומר אסור"
+      "title_he": "Church Brothers Farms Recalls Limited Quantity of Little Gems Salad Kit, Champagne Due to Undeclared Egg",
+      "hazard_he": "Church Brothers Farms Recalls Limited Quantity of Little Gems Salad Kit, Champagne Due to Undeclared Egg U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
+    },
+    {
+      "id": "US_FDA_LIVE:6bd05e5a7631",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "6bd05e5a7631",
+      "date": "2026-12-22",
+      "title_orig": "California Snax Issues Allergy Alert on Undeclared Sesame in Raw Sprouted Organic Hummus and Flavor Variants",
+      "hazard_orig": "California Snax Issues Allergy Alert on Undeclared Sesame in Raw Sprouted Organic Hummus and Flavor Variants U.S. Food and Drug Administration (.gov)",
+      "brand": "California Snax",
+      "manufacturer": "California Snax",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQd1V3SXE1R1EwUHZ3Vmp4c3J4TUgybVQ5WTZVX0RoRG85bFIwd08weFJaUmFQYlhnbXRlR2NhNlRaOVdCOE9mam9XUGdFQkJMZFU0U3lQcUtaWi1NeUJTYlJhWkZqcWE3UFdZYnZRYm1iOThLbW1PeWY2cUVMb2JpZ3l2WG9fRG41NDlGOVVYY0JuYm5PMnRpVVFEU1A5Wk1sX0x1TTNlUGg1aXBSWkoxZlExUTR0ZmJsU3lOOHAzMmVnX2lYYVp2VXhtdGVOQmtDX1kxeGpuc2xJVTlsSkJNUjU4LTdlZF9JMnlzQUxMUEhxMXc?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "אלרגני",
+      "severity": 1,
+      "severity_he": "אדום — קריטי",
+      "severity_reason": "סיכון חמור / פתוגן / אלרגן / גוף זר חד / מזון תינוקות",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "California Snax Issues Allergy Alert on Undeclared Sesame in Raw Sprouted Organic Hummus and Flavor Variants",
+      "hazard_he": "California Snax Issues Allergy Alert on Undeclared Sesame in Raw Sprouted Organic Hummus and Flavor Variants U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-AA-63-2026",
@@ -2183,7 +2455,8 @@
       "sensitive_pop": false,
       "public_exposure": true,
       "title_he": "נסטלה נזכרת ב-Walnut Whip 6 Pack בגלל ביצה לא מוכרזת",
-      "hazard_he": "מוצר זה מכיל ביצים מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לביצה."
+      "hazard_he": "מוצר זה מכיל ביצים מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לביצה.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-FAFA-04-2026",
@@ -2213,7 +2486,132 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "התראת מזון \"לפעולה\": לעסקי מזון ולצרכנים שרכשו ומכרו וודקה בדי נימוסים",
-      "hazard_he": "וודקה Bad Manners עשויה להכיל איזופרופיל אלכוהול, ממס תעשייתי שאינו מיועד למאכל אדם ואינו בטוח לשתייה.\nשתיית המוצר עלולה להוביל להרעלת איזופרופיל אלכוהול, שעלולה לגרום לבחילות, הקאות,"
+      "hazard_he": "וודקה Bad Manners עשויה להכיל איזופרופיל אלכוהול, ממס תעשייתי שאינו מיועד למאכל אדם ואינו בטוח לשתייה.\nשתיית המוצר עלולה להוביל להרעלת איזופרופיל אלכוהול, שעלולה לגרום לבחילות, הקאות,",
+      "recommendation_he": "אירוע חמור: בדיקה דחופה בש.ה.מ והחלטה על פעולה מונעת בתחנות ההסגר."
+    },
+    {
+      "id": "US_FDA_LIVE:cb9209669799",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "cb9209669799",
+      "date": "2026-12-22",
+      "title_orig": "Cub Foods Issues Allergy Alert on Two-Count Filled Chocolate Croissants",
+      "hazard_orig": "Cub Foods Issues Allergy Alert on Two-Count Filled Chocolate Croissants U.S. Food and Drug Administration (.gov)",
+      "brand": "Cub Foods",
+      "manufacturer": "Cub Foods",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQV0ZHbmRpS3NmbmxQLVJGSWF3R1NEUXhad01ZUE5pNkpTYTRSUGwyeF9oRUxYQk5VVjdPSlcxTllVSG1tWVdzR25ZSi1lRmpLXy1lNThPMnZvT3kySWdsQ0tXYk5SSEdSekx6MjZZUWxsTG5nSTE5WHMyQW44V2sxVlBtUjFoZnF3dE5STDZsUHJ6MnpHdHZ1RXNqYkdhZUxfckdNdTY5b0VfamNJRlItbVhlWWZtd01PYV80aXR5YlB6b2oyMnl4RjFQYXU2UnFTRmc?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Cub Foods Issues Allergy Alert on Two-Count Filled Chocolate Croissants",
+      "hazard_he": "Cub Foods Issues Allergy Alert on Two-Count Filled Chocolate Croissants U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
+      "id": "US_FDA_LIVE:a4a8f333fe4e",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "a4a8f333fe4e",
+      "date": "2026-12-21",
+      "title_orig": "Klein’s Naturals Issues Allergy Alert on Traces of Milk Allergen in Non-Dairy Chocolate Lentils",
+      "hazard_orig": "Klein’s Naturals Issues Allergy Alert on Traces of Milk Allergen in Non-Dairy Chocolate Lentils U.S. Food and Drug Administration (.gov)",
+      "brand": "Klein’s Naturals",
+      "manufacturer": "Klein’s Naturals",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOTjNFZmVqR0l1X0RCNjhmVVNDWW40QWNaU2ZyWWpWLWkxTUQ4emphcTczbVdXN2VZTE5qWlhOQjRLeHoyLWVIZElQN0M2N1pZNFlLR0dXdmtkaUlPYVVWelh5TTNwbFBkLU5QTm5wMmlydWVQLTNBV1FWSzVnb3ZNSTVYR1ZpX3lLd3hwdEEza0cySFNqTGYwbWxBNEZISUM5SUVHamlWSWo1UGd5aUdjR0ZaNDBwbE5aNEF6TzJMdzdUNFJQbzdJRjVQVy1vSThXSW5ra3NnOExvN2c1bTZ6akdma0p3czFy?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "אלרגני",
+      "severity": 1,
+      "severity_he": "אדום — קריטי",
+      "severity_reason": "סיכון חמור / פתוגן / אלרגן / גוף זר חד / מזון תינוקות",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Klein’s Naturals Issues Allergy Alert on Traces of Milk Allergen in Non-Dairy Chocolate Lentils",
+      "hazard_he": "Klein’s Naturals Issues Allergy Alert on Traces of Milk Allergen in Non-Dairy Chocolate Lentils U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
+    },
+    {
+      "id": "US_FDA_LIVE:3f4ea328c607",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "3f4ea328c607",
+      "date": "2026-12-21",
+      "title_orig": "Anker Eufy Initiates Global Voluntary Recall for Select Batches of Smart Sock (Model: T8340）",
+      "hazard_orig": "Anker Eufy Initiates Global Voluntary Recall for Select Batches of Smart Sock (Model: T8340） U.S. Food and Drug Administration (.gov)",
+      "brand": "Anker Eufy Initiates Global Voluntary Recall for Select Batc",
+      "manufacturer": "Anker Eufy Initiates Global Voluntary Recall for Select Batc",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNdzVlY2NlSkNaRjBEd011SlMtWTNneDhvaUVMVzRZTXN4dzZyVXY3UnBLcFVpWGgyei1WUjBKYnZvQXUtbjE5RWQ2eXpoNUxPbGhHdEJIUFRuLTZld3RsNHlPd1dHbnI4eFpWb0VYdnVLNjRLbVdJTVRyVEIyakRWV21QTUNwWUszcUdxNUlCYWIwenNDWHk1RTh5OG5xLW4zd3huSFB1cExCalpkSlNjMzdtamt6VXdJR0V3Y0Z1Q2Myb2FUQW8xaW9Tb2lTWWdQR1c1Q2FiQVkwaXlDQTBmcHdyQ3c?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Anker Eufy Initiates Global Voluntary Recall for Select Batches of Smart Sock (Model: T8340）",
+      "hazard_he": "Anker Eufy Initiates Global Voluntary Recall for Select Batches of Smart Sock (Model: T8340） U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
+      "id": "US_FDA_LIVE:4993b8a5a78b",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "4993b8a5a78b",
+      "date": "2026-12-19",
+      "title_orig": "organicgirl Recalls Limited Quantity of 16-ounce Baby Spring Mix due to Possible Health Risk",
+      "hazard_orig": "organicgirl Recalls Limited Quantity of 16-ounce Baby Spring Mix due to Possible Health Risk U.S. Food and Drug Administration (.gov)",
+      "brand": "organicgirl",
+      "manufacturer": "organicgirl",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOT0JYb25OaEk4M3NkZHJxS210dG03dE8wZzQyT3JCWmU1SjdjbUdMYXEzM2dmZ1VpWHBmMkMzcHVvUVA4b2RNdG1OUk1iWkxuNjdrc1lDemYxajRKQ1dLbGtadnJRMkp6MnE1X3JHMjNHUFhZeE5lMVREODVjR0tTSkdPclVmV2Jtc0g0QVp1Um5yWnI1Z1FhSlowVHdWWUxlVEtkWk1lRXpYSFRKM3FtNzJKYUR5OXN0Mzdadjdxd1VrWkM3bnluZ1lvbm9VanJ0NS1KbVB1Mkw5WXVndFRBWDJsZFVrRjV6TXc?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 1,
+      "severity_he": "אדום — קריטי",
+      "severity_reason": "סיכון חמור / פתוגן / אלרגן / גוף זר חד / מזון תינוקות",
+      "sensitive_pop": true,
+      "public_exposure": true,
+      "title_he": "organicgirl Recalls Limited Quantity of 16-ounce Baby Spring Mix due to Possible Health Risk",
+      "hazard_he": "organicgirl Recalls Limited Quantity of 16-ounce Baby Spring Mix due to Possible Health Risk U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "עדיפות עליונה (אוכלוסייה רגישה / מזון תינוקות): בדיקה מיידית בש.ה.מ, היערכות דוברות ובחינת עצירת שחרור בהסגר."
     },
     {
       "id": "UK_FSA:FSA-AA-56-2026-update-1",
@@ -2243,7 +2641,70 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "עדכון 1 - פלאדיס נזכר במוצרי חטיפים שונים בגלל חלב לא מוכרז",
-      "hazard_he": "אלרגנים: חלב \nמוצרים אלה מכילים חלב מה שהופך אותם לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לחלב או למרכיבי חלב."
+      "hazard_he": "אלרגנים: חלב \nמוצרים אלה מכילים חלב מה שהופך אותם לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לחלב או למרכיבי חלב.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
+    },
+    {
+      "id": "US_FDA_LIVE:6cf77d5d5d79",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "6cf77d5d5d79",
+      "date": "2026-12-18",
+      "title_orig": "GoMacro Voluntarily Recalls Select Lots of Cherries + Berries MacroBar and Breakfast Variety Pack Due to Potential Health Risk From Cherry Pits and Fragments",
+      "hazard_orig": "GoMacro Voluntarily Recalls Select Lots of Cherries + Berries MacroBar and Breakfast Variety Pack Due to Potential Health Risk From Cherry Pits and Fragments U.S. Food and Drug Administration (.gov)",
+      "brand": "GoMacro",
+      "manufacturer": "GoMacro",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQX0plR1g2S1BCUXhJSXhTMDJEX3NqWDBrQndJbjNKQmJWU19mRk4wSjBjVEZqU0xDd2dGQWxSeVl4QldjNE9sb0J6R1BsaXF2U1lna1puVmcxeHFDWFY5Y1Zac3hCQU96QkliRWJzMXhsdlIzY2dONGU3YkVPZ08yZkttVUNSVEhFOGg4ekRlYlR4NTRXbGFsNl9iTDlQOXJwd0xPN3B1Tmd3LUVxVldkUEk1eUpqdzRRZjVEbjZqZHltUDBGM3N6WUtwc09XVm1lZURMTG5VUzF4UDdDU18xLVJHQnU5NUxOR3NzQVZORnl1Rm5PXzNB?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "פיזיקלי",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "סיכון פוטנציאלי / חריגה כימית או דחייה בגבול",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "GoMacro Voluntarily Recalls Select Lots of Cherries + Berries MacroBar and Breakfast Variety Pack Due to Potential Health Risk From Cherry Pits and Fragments",
+      "hazard_he": "GoMacro Voluntarily Recalls Select Lots of Cherries + Berries MacroBar and Breakfast Variety Pack Due to Potential Health Risk From Cherry Pits and Fragments U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    },
+    {
+      "id": "US_FDA_LIVE:225b8ca890d6",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "225b8ca890d6",
+      "date": "2026-12-18",
+      "title_orig": "Raley’s Voluntarily Recalls Raley’s Fruit Cocktail in Peach and Pear Juice Because of Possible Health Risk",
+      "hazard_orig": "Raley’s Voluntarily Recalls Raley’s Fruit Cocktail in Peach and Pear Juice Because of Possible Health Risk U.S. Food and Drug Administration (.gov)",
+      "brand": "Raley’s",
+      "manufacturer": "Raley’s",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOMWhRQU8wSXUwcjJRWkc4ek8xWk9PWi0zSDAzdGdfc0ppeDFQLVRNR1gwQm9OeURHV1FOcmZZOVZmQ3ZRTFVsVEZBWDExWmNBRDZrd0RiNTIxeVdkbHhUd01kSFdZaFNQdWRBd1ZJUzNjS2tEYTg2Mkh3VDZkY1NwTDdCdjdzeU01MERkN1RDbk5OVDV4Nm9ORXFzd2hmRzg4bmVFUHI4NlphQ2pFeHVDOGdzVFliZGxnRnpPeUp4UGNXYUppcDZLRUtZZTBNWXB3NHZaUjhKclJWY2tuWFIxVnRTRGV0UFR0alpfWGpsMlNaWUpZTDEySjJB?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Raley’s Voluntarily Recalls Raley’s Fruit Cocktail in Peach and Pear Juice Because of Possible Health Risk",
+      "hazard_he": "Raley’s Voluntarily Recalls Raley’s Fruit Cocktail in Peach and Pear Juice Because of Possible Health Risk U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
       "id": "UK_FSA:FSA-AA-61-2026",
@@ -2273,7 +2734,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "TK Maxx מזכיר את מאדאם הונג פפאיה מיובשת רכה בגלל סולפיטים לא מוכרזים",
-      "hazard_he": "סולפיטים\nמוצר זה מכיל סולפיטים מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו רגישות לגופרית דו חמצנית או סולפיטים."
+      "hazard_he": "סולפיטים\nמוצר זה מכיל סולפיטים מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו רגישות לגופרית דו חמצנית או סולפיטים.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-AA-62-2026",
@@ -2303,12 +2765,106 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Krispy Kreme נזכר בעוגיות ובסופגניות קרמה בגלל חלב לא מוכרז",
-      "hazard_he": "חלב\nמוצר זה מכיל חלב מה שהופך אותם לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לחלב או למרכיבי חלב."
+      "hazard_he": "חלב\nמוצר זה מכיל חלב מה שהופך אותם לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לחלב או למרכיבי חלב.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
+    },
+    {
+      "id": "US_FDA_LIVE:daaae6325011",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "daaae6325011",
+      "date": "2026-12-16",
+      "title_orig": "Rize of Hope Recalls Three Chocolate Bar Flavors Because of Undeclared Milk, Wheat and Soy",
+      "hazard_orig": "Rize of Hope Recalls Three Chocolate Bar Flavors Because of Undeclared Milk, Wheat and Soy U.S. Food and Drug Administration (.gov)",
+      "brand": "Rize of Hope",
+      "manufacturer": "Rize of Hope",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNOGtCejczMTNWWnZnMWp5YlMxb2xwWWp2R1EwM1lkd0EzX3haRGhhSkI0Mkk4NVVhWVlRZExwZkROQXhYVzdOdlczOHI3OEs5bGl4d0x0TFNjN05kcVhzOTRYaFdoVmVBMFlUeThjbUJ0SnhzNld0U2QtVzROMkZzN29waS1HN3EzVG9vbm5VVGdzSTVUelJNaW4xNTRrQXZFdVNfaEJocUlrXzc2cjRETFhzVjFDQ2Jka2ZPWUVvaldPcDh3Y0FyM1BOaTdadFJZMGtoZVdmQUhYX2NxQlJnb1RaUDA4QQ?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "אלרגני",
+      "severity": 1,
+      "severity_he": "אדום — קריטי",
+      "severity_reason": "סיכון חמור / פתוגן / אלרגן / גוף זר חד / מזון תינוקות",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Rize of Hope Recalls Three Chocolate Bar Flavors Because of Undeclared Milk, Wheat and Soy",
+      "hazard_he": "Rize of Hope Recalls Three Chocolate Bar Flavors Because of Undeclared Milk, Wheat and Soy U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
+    },
+    {
+      "id": "US_FDA_LIVE:6f33fe781bf1",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "6f33fe781bf1",
+      "date": "2026-12-16",
+      "title_orig": "Delicious Food Distribution Inc. Issues Alert on Undeclared Sulfites in “Ayyub Natural Organic Apricots with Pits”",
+      "hazard_orig": "Delicious Food Distribution Inc. Issues Alert on Undeclared Sulfites in “Ayyub Natural Organic Apricots with Pits” U.S. Food and Drug Administration (.gov)",
+      "brand": "Delicious Food Distribution Inc.",
+      "manufacturer": "Delicious Food Distribution Inc.",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPUjVaQ0Z3VzhNN0NyaVhfVERheVI3U3doMFJoTWNKWTg3WEhKU3dLTV9VUkpOdGdqcXEwQ3VzZ1piTTlmeHRsS0ZiaUJiUDhBdW9KcHNQMnZZZjcxT2dmQ25haWc5VnpsRWVjZy04MEI5ZUg5Tl9EdGNZX2tmZ2lZUEpxZHBqWXdjd3otWkxoOGVmbHJ6d3JNTUJRRXEzSHJ1R1g0YzI5V1JSa2pzd1VmMFQ4NjNodmsxOUFGZ2NKdG5RQUdidzRmQ2JGQXUzam1GWE43NnhfQ1V2WWRQa1dCT05CLThVR0tvQUNpR3JKVkk5aWhNRjRhZDBBM0E?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "אלרגני",
+      "severity": 1,
+      "severity_he": "אדום — קריטי",
+      "severity_reason": "סיכון חמור / פתוגן / אלרגן / גוף זר חד / מזון תינוקות",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Delicious Food Distribution Inc. Issues Alert on Undeclared Sulfites in “Ayyub Natural Organic Apricots with Pits”",
+      "hazard_he": "Delicious Food Distribution Inc. Issues Alert on Undeclared Sulfites in “Ayyub Natural Organic Apricots with Pits” U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
+    },
+    {
+      "id": "US_FDA_LIVE:e3e0d49616b6",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "e3e0d49616b6",
+      "date": "2026-12-16",
+      "title_orig": "Amy’s Kitchen, LLC Recalls Gluten Free Breakfast Tofu Scramble Wrap Due to Undeclared Milk",
+      "hazard_orig": "Amy’s Kitchen, LLC Recalls Gluten Free Breakfast Tofu Scramble Wrap Due to Undeclared Milk U.S. Food and Drug Administration (.gov)",
+      "brand": "Amy’s Kitchen, LLC",
+      "manufacturer": "Amy’s Kitchen, LLC",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOcFlRbkI2MmtMQmx5Tm4zVFd2Q0JyQjdENlFjWHJISlFyZ0JZOVlvc25CcHZ6LVRHTVZnVkNCVk8zUEoyNllEYzRkX2REMXFmTTJueGJtZG9xUGFUMlc3cDhxZGcxODZSSzJuVktDSTNtX0lpS3JMMXNnOHgtdG5aOFFiR2tqTUd2WlZFazQ4d2RULV9EU3ZpajhjMGYwZlNINnYzUzcyOG90N0F0ME9xVV96VnI0Q0stbnEtdnVLZTByQjdGZVIwSENCLTRkNGJQN2w4Q1QtaUswV2QtYVVRc1NyNVBlMUJB?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "אלרגני",
+      "severity": 1,
+      "severity_he": "אדום — קריטי",
+      "severity_reason": "סיכון חמור / פתוגן / אלרגן / גוף זר חד / מזון תינוקות",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Amy’s Kitchen, LLC Recalls Gluten Free Breakfast Tofu Scramble Wrap Due to Undeclared Milk",
+      "hazard_he": "Amy’s Kitchen, LLC Recalls Gluten Free Breakfast Tofu Scramble Wrap Due to Undeclared Milk U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "US_OPENFDA:H-0264-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0264-2027",
       "date": "2026-12-16",
       "title_orig": "Joonsung Trading, Inc. — Yakiniku Marinade Sauce packaged in 1-gal jugs, keep refrigerated. Affected label declares Ingredient: Sugar, ",
@@ -2333,12 +2889,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Joonsung Trading, Inc. - רוטב מרינדה של יאקיניקו ארוז בקנקנים של 1 גל, לשמור בקירור. התווית המושפעת מצהירה על מרכיב: סוכר,",
-      "hazard_he": "חיטה לא מוכרזת. מכיל הצהרה לא מצהיר על סויה."
+      "hazard_he": "חיטה לא מוכרזת. מכיל הצהרה לא מצהיר על סויה.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "US_OPENFDA:H-0273-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0273-2027",
       "date": "2026-12-16",
       "title_orig": "FRESHPOINT CENTRAL FLORIDA, INC. — Item # 010851, 1/40 CT Created Fresh, Bulk 40 CT Breakfast Sandwich Sausage Egg Best by Date 03/25",
@@ -2363,12 +2920,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "FRESHPOINT CENTRAL FLORIDA, INC. — פריט מס' 010851, 1/40 קראט נוצר טרי, בתפזורת 40 קראט ארוחת בוקר סנדוויץ ביצת נקניק הכי טוב לפי תאריך 25/03",
-      "hazard_he": "כריכים לארוחת בוקר הופקו באמצעות ביסקוויטים נזכרים מביסקוויטים שנזכרו עקב זיהום אפשרי ב- Listeria monocytogenes)"
+      "hazard_he": "כריכים לארוחת בוקר הופקו באמצעות ביסקוויטים נזכרים מביסקוויטים שנזכרו עקב זיהום אפשרי ב- Listeria monocytogenes)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "US_OPENFDA:H-0272-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0272-2027",
       "date": "2026-12-16",
       "title_orig": "FRESHPOINT CENTRAL FLORIDA, INC. — Item # 010852, 1/40 CT Created Fresh, Bulk 40 CT Breakfast Sandwich Bacon Egg, Best by Date 3/25",
@@ -2393,12 +2951,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "FRESHPOINT CENTRAL FLORIDA, INC. — פריט מס' 010852, 1/40 קראט נוצר טרי, בכמות גדולה 40 קראט ארוחת בוקר סנדוויץ ביצת בייקון, הכי טוב עד תאריך 25/3",
-      "hazard_he": "כריכים לארוחת בוקר הופקו באמצעות ביסקוויטים נזכרים מביסקוויטים שנזכרו עקב זיהום אפשרי ב- Listeria monocytogenes)"
+      "hazard_he": "כריכים לארוחת בוקר הופקו באמצעות ביסקוויטים נזכרים מביסקוויטים שנזכרו עקב זיהום אפשרי ב- Listeria monocytogenes)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "US_OPENFDA:H-0268-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0268-2027",
       "date": "2026-12-16",
       "title_orig": "Joonsung Trading, Inc. — Albacore Sauce packaged in 0.5 gallon jugs, keep refrigerated. Affected label declares Ingredient: Reg. Vinega",
@@ -2423,12 +2982,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Joonsung Trading, Inc. - רוטב אלבקור ארוז בקנקנים של 0.5 ליטר, לשמור בקירור. התווית המושפעת מצהירה על מרכיב: Reg. וינגה",
-      "hazard_he": "חיטה לא מוכרזת."
+      "hazard_he": "חיטה לא מוכרזת.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "US_OPENFDA:H-0266-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0266-2027",
       "date": "2026-12-16",
       "title_orig": "Joonsung Trading, Inc. — Yakisoba Sauce packaged in 0.5 gallon jugs, keep refrigerated. Affected label declares Ingredient: Soy Sauce, ",
@@ -2453,12 +3013,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Joonsung Trading, Inc. - רוטב Yakisoba ארוז בקנקנים של 0.5 ליטר, לשמור בקירור. התווית המושפעת מצהירה על מרכיב: רוטב סויה,",
-      "hazard_he": "הצהרת חיטה לא מוכרזת והמכילה אינה מצהירה על סויה."
+      "hazard_he": "הצהרת חיטה לא מוכרזת והמכילה אינה מצהירה על סויה.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "US_OPENFDA:H-0274-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0274-2027",
       "date": "2026-12-16",
       "title_orig": "FRESHPOINT CENTRAL FLORIDA, INC. — Item #010854, 1/40 CT, Created Fresh, Bulk 40 CT Breakfast Sandwich Ham Egg , Best by Date 3/25",
@@ -2483,12 +3044,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "FRESHPOINT CENTRAL FLORIDA, INC. — פריט מס' 010854, 1/40 קראט, נוצר טרי, בכמות גדולה 40 קראט ארוחת בוקר סנדוויץ' ביצת חזיר , הכי טוב עד תאריך 25/3",
-      "hazard_he": "כריכים לארוחת בוקר הופקו באמצעות ביסקוויטים נזכרים מביסקוויטים שנזכרו עקב זיהום אפשרי ב- Listeria monocytogenes)"
+      "hazard_he": "כריכים לארוחת בוקר הופקו באמצעות ביסקוויטים נזכרים מביסקוויטים שנזכרו עקב זיהום אפשרי ב- Listeria monocytogenes)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "US_OPENFDA:H-0276-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0276-2027",
       "date": "2026-12-16",
       "title_orig": "USA LESS Inc. — Original Rhino Choco VIP 10X Sexual Enhancement Chocolate for Men, NET WEIGHT 10g, 12 pc packages. Product is ",
@@ -2513,12 +3075,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "USA LESS Inc. — מקורי Rhino Choco VIP 10X שוקולד לשיפור מיני לגברים, משקל נטו 10 גרם, 12 אריזות. המוצר הוא",
-      "hazard_he": "נוכחות של מרכיב תרופה לא מוכרז Tadalafil."
+      "hazard_he": "נוכחות של מרכיב תרופה לא מוכרז Tadalafil.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "US_OPENFDA:H-0263-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0263-2027",
       "date": "2026-12-16",
       "title_orig": "Joonsung Trading, Inc. — Champon Soup Base (Soup Base) packaged in 32oz Plastic Jug, keep refrigerated. Affected label declares Ingredi",
@@ -2543,12 +3106,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Joonsung Trading, Inc. — בסיס מרק Champon (בסיס מרק) ארוז בקנקן פלסטיק 32oz, לשמור בקירור. תווית מושפעת מצהירה Ingredi",
-      "hazard_he": "חיטה לא מוכרזת וסויה."
+      "hazard_he": "חיטה לא מוכרזת וסויה.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "US_OPENFDA:H-0269-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0269-2027",
       "date": "2026-12-16",
       "title_orig": "Joonsung Trading, Inc. — Tofu Sauce packaged in 0.5 gallon jugs, keep refrigerated. Affected label declares Ingredient: Soy Sauce, Suga",
@@ -2573,12 +3137,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Joonsung Trading, Inc. - רוטב טופו ארוז בקנקנים של 0.5 ליטר, לשמור בקירור. התווית המושפעת מצהירה על רכיב: רוטב סויה, סוגה",
-      "hazard_he": "חיטה לא מוכרזת"
+      "hazard_he": "חיטה לא מוכרזת",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "US_OPENFDA:H-0291-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0291-2027",
       "date": "2026-12-16",
       "title_orig": "United Trading Inc. — Gazab Sago Fryums, 14oz bag, UPC 841970020267. 20, 14oz retail packages per wholesale case.",
@@ -2603,12 +3168,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "United Trading Inc. — Gazab Sago Fryums, שקית 14oz, UPC 841970020267. 20, 14oz חבילות קמעונאיות לכל מארז סיטונאי.",
-      "hazard_he": "המוצר מכיל תוסף צבע לא מוצהר Carmoisine (CI 14720, בעבר מאושר כ-Ext D&C Red 10) הידוע גם בשם Acid Red 14"
+      "hazard_he": "המוצר מכיל תוסף צבע לא מוצהר Carmoisine (CI 14720, בעבר מאושר כ-Ext D&C Red 10) הידוע גם בשם Acid Red 14",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "US_OPENFDA:H-0271-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0271-2027",
       "date": "2026-12-16",
       "title_orig": "Naia, Inc. — Naia CHOCOLATE BANANA BAR SORBETTO Net Wt. 3 oz. UPC: 853900003288",
@@ -2633,12 +3199,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Naia, Inc. - Naia שוקולד בננה בר SORBETTO Net Wt. 3 אונקיות. UPC: 853900003288",
-      "hazard_he": "אלרגנים לא מוכרזים (אגוזי עץ, חלב וביצה). חטיפי Pistachio Bar Gelato נארזו בעטיפות שסומנו כ- Chocolate Banana Bar Sorbetto."
+      "hazard_he": "אלרגנים לא מוכרזים (אגוזי עץ, חלב וביצה). חטיפי Pistachio Bar Gelato נארזו בעטיפות שסומנו כ- Chocolate Banana Bar Sorbetto.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "US_OPENFDA:H-0290-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0290-2027",
       "date": "2026-12-16",
       "title_orig": "Abdallah Incorporated — Chocolate Fudge, Abdallah Candies, Net Wt. 8oz (227g). UPC 7 66684-00635 5. Abdallah Candies, Apple Valley, MN",
@@ -2663,7 +3230,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Abdallah Incorporated - שוקולד פאדג', סוכריות עבדאללה, Net Wt. 8 אונקיות (227 גרם). UPC 7 66684-00635 5. סוכריות עבדאללה, Apple Valley, MN",
-      "hazard_he": "אלרגן לא מוכרז (אגוזי מלך)."
+      "hazard_he": "אלרגן לא מוכרז (אגוזי מלך).",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-AA-60-2026",
@@ -2693,12 +3261,44 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Theakston נזכר בבירה Old Peculier 5.6% בגלל חיטה לא מוכרזת",
-      "hazard_he": "אלרגן: חיטה\nמוצר זה מכיל חיטה מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לחיטה."
+      "hazard_he": "אלרגן: חיטה\nמוצר זה מכיל חיטה מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לחיטה.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
+    },
+    {
+      "id": "US_FDA_LIVE:cb39fe15d6d6",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "cb39fe15d6d6",
+      "date": "2026-12-16",
+      "title_orig": "Flowers Foods Issues Recall of Select Products Due to Possible Foreign Matter Contamination",
+      "hazard_orig": "Flowers Foods Issues Recall of Select Products Due to Possible Foreign Matter Contamination U.S. Food and Drug Administration (.gov)",
+      "brand": "Flowers Foods",
+      "manufacturer": "Flowers Foods",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNRnUwZUJmVTk0eVpBZEhNMlBMOXd0Ym80OVlYZ0x2RGV0eUpQZ2Voemk3alh0aUsybU5nWUpZa0RpNmZ2TFloLXVTYlRHVmlLcXNiQV9jNEtTd1FJTTJ0SGdxQnNGNEMwMFZQRDJLYjB4WVdiRlc4M01ZTDFTSkZrRXBDTjlMV0xYY0FYRGIxWGFBMDFkTlJDMHdvcjJMNkE1RDI0Q0FkcFJGeUJGTXB6RmlHbFZkX2NvV2U2MWljRW52WjB3bGh4cVBaZ2liSmMxWkxXWU96TVA3bmY0SnRtSDVzV0c4dkYx?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "פיזיקלי",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "סיכון פוטנציאלי / חריגה כימית או דחייה בגבול",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Flowers Foods Issues Recall of Select Products Due to Possible Foreign Matter Contamination",
+      "hazard_he": "Flowers Foods Issues Recall of Select Products Due to Possible Foreign Matter Contamination U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0293-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0293-2027",
       "date": "2026-12-16",
       "title_orig": "Craft Kitchen, LLC — Spicy Chicken with American cheese (sandwich on a bun), label reads in part as \"On the Way Cafe SPICY CHICKEN ",
@@ -2723,12 +3323,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Craft Kitchen, LLC - עוף חריף עם גבינה אמריקאית (כריך בלחמנייה), התווית נכתבת בחלקה כ\"בדרך קפה עוף חריף",
-      "hazard_he": "כריכי עוף חריפים מוכנים לאכילה עשויים להכיל עוף גולמי/לא מבושל."
+      "hazard_he": "כריכי עוף חריפים מוכנים לאכילה עשויים להכיל עוף גולמי/לא מבושל.",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0285-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0285-2027",
       "date": "2026-12-16",
       "title_orig": "HUEL INC — Huel Unflavored and Unsweetened nutritionally complete powdered food, 60oz bag containing 17 servings, UPC 506",
@@ -2753,12 +3354,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "HUEL INC - Huel אבקת מזון מלא ללא טעם ולא ממותק, שקית של 60 oz המכילה 17 מנות, UPC 506",
-      "hazard_he": "זיהום מגע צולב חיטה"
+      "hazard_he": "זיהום מגע צולב חיטה",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0284-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0284-2027",
       "date": "2026-12-16",
       "title_orig": "HUEL INC — Huel Salted Caramel Flavor nutritionally complete powdered food, 60oz bag containing 17 servings, UPC 50609252",
@@ -2783,12 +3385,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "HUEL INC - Huel Salted Caramel Flavor מזון אבקה מלא מבחינה תזונתית, שקית 60 oz המכילה 17 מנות, UPC 50609252",
-      "hazard_he": "זיהום מגע צולב חיטה"
+      "hazard_he": "זיהום מגע צולב חיטה",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0288-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0288-2027",
       "date": "2026-12-16",
       "title_orig": "HUEL INC — Huel Essential Vanilla Flavor nutritionally complete powdered food, 79.36oz bag containing 22 servings, UPC 50",
@@ -2813,12 +3416,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "HUEL INC - Huel Essential Vanilla Flavor מזון אבקה מלא מבחינה תזונתית, שקית של 79.36 oz המכילה 22 מנות, UPC 50",
-      "hazard_he": "זיהום מגע צולב חיטה"
+      "hazard_he": "זיהום מגע צולב חיטה",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0287-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0287-2027",
       "date": "2026-12-16",
       "title_orig": "HUEL INC — Huel Essential Chocolate Flavor nutritionally complete powdered food, 79.36oz bag containing 22 servings, UPC ",
@@ -2843,12 +3447,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "HUEL INC - Huel Essential Chocolate Flavor מזון אבקה מלא מבחינה תזונתית, שקית של 79.36 oz המכילה 22 מנות, UPC",
-      "hazard_he": "זיהום מגע צולב חיטה"
+      "hazard_he": "זיהום מגע צולב חיטה",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0278-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0278-2027",
       "date": "2026-12-16",
       "title_orig": "HUEL INC — Huel Berry Flavor nutritionally complete powdered food, 60oz bag containing 17 servings, UPC 5060925298093",
@@ -2873,12 +3478,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "HUEL INC - Huel Berry Flavor מזון אבקה מלא מבחינה תזונתית, שקית של 60 oz המכילה 17 מנות, UPC 5060925298093",
-      "hazard_he": "זיהום מגע צולב חיטה"
+      "hazard_he": "זיהום מגע צולב חיטה",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0281-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0281-2027",
       "date": "2026-12-16",
       "title_orig": "HUEL INC — Huel Coffee Caramel Flavor nutritionally complete powdered food, 60oz bag containing 17 servings, UPC 50609252",
@@ -2903,12 +3509,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "HUEL INC - Huel Coffee Caramel Flavor מזון אבקה מלא מבחינה תזונתית, שקית של 60 oz המכילה 17 מנות, UPC 50609252",
-      "hazard_he": "זיהום מגע צולב חיטה"
+      "hazard_he": "זיהום מגע צולב חיטה",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0294-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0294-2027",
       "date": "2026-12-16",
       "title_orig": "Craft Kitchen, LLC — Spicy chicken sandwich on a biscuit, label reads in part as \"On the Way Cafe SPICY CHICKEN BISCUIT Keep Refrig",
@@ -2933,12 +3540,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Craft Kitchen, LLC - כריך עוף חריף על ביסקוויט, התווית נכתבת בחלקה כ\"בדרך קפה עוגיות עוף חריפות לשמור במקרר",
-      "hazard_he": "כריכי עוף חריפים מוכנים לאכילה עשויים להכיל עוף גולמי/לא מבושל."
+      "hazard_he": "כריכי עוף חריפים מוכנים לאכילה עשויים להכיל עוף גולמי/לא מבושל.",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0279-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0279-2027",
       "date": "2026-12-16",
       "title_orig": "HUEL INC — Huel Chocolate Flavor nutritionally complete powdered food, 60oz bag containing 17 servings, UPC 5060925298086",
@@ -2963,12 +3571,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "HUEL INC - Huel Chocolate Flavor מזון אבקה מלא מבחינה תזונתית, שקית 60 oz המכילה 17 מנות, UPC 5060925298086",
-      "hazard_he": "זיהום מגע צולב חיטה"
+      "hazard_he": "זיהום מגע צולב חיטה",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0282-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0282-2027",
       "date": "2026-12-16",
       "title_orig": "HUEL INC — Huel Mint Chocolate Flavor nutritionally complete powdered food, 60oz bag containing 17 servings, UPC 50609252",
@@ -2993,12 +3602,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "HUEL INC - Huel Mint Chocolate Flavor מזון אבקה מלא מבחינה תזונתית, שקית 60 oz המכילה 17 מנות, UPC 50609252",
-      "hazard_he": "זיהום מגע צולב חיטה"
+      "hazard_he": "זיהום מגע צולב חיטה",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0286-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0286-2027",
       "date": "2026-12-16",
       "title_orig": "HUEL INC — Huel Vanilla Flavor nutritionally complete powdered food, 60oz bag containing 17 servings, UPC 5060925298055",
@@ -3023,12 +3633,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "HUEL INC - Huel Vanilla Flavor מזון אבקה מלא מבחינה תזונתית, שקית של 60 oz המכילה 17 מנות, UPC 5060925298055",
-      "hazard_he": "זיהום מגע צולב חיטה"
+      "hazard_he": "זיהום מגע צולב חיטה",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0280-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0280-2027",
       "date": "2026-12-16",
       "title_orig": "HUEL INC — Huel Cinnamon Roll Flavor nutritionally complete powdered food, 60oz bag containing 17 servings, UPC 506092529",
@@ -3053,12 +3664,13 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "HUEL INC - Huel Cinnamon Roll Flavor מזון אבקה מלא מבחינה תזונתית, שקית 60 oz המכילה 17 מנות, UPC 506092529",
-      "hazard_he": "זיהום מגע צולב חיטה"
+      "hazard_he": "זיהום מגע צולב חיטה",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "US_OPENFDA:H-0289-2027",
       "source_code": "US_OPENFDA",
-      "source_name_he": "ארה\"ב (דוחות אכיפה)",
+      "source_name_he": "FDA — דוחות אכיפה",
       "source_ref": "H-0289-2027",
       "date": "2026-12-16",
       "title_orig": "Neurogum, Inc. — Energy & Focus Peppermint Mints, 90-count pouch (Item code NM_EF_MTB90). Caffeinated peppermint mint labeled a",
@@ -3083,7 +3695,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Neurogum, Inc. — Energy & Focus Peppermint Mints, כיס בעל 90 ספירות (קוד פריט NM_EF_MTB90). מנטה עם קפאין מנטה שכותרתה א",
-      "hazard_he": "סידן סטראט וסוכרלוז אינם רשומים בהצהרת המרכיבים."
+      "hazard_he": "סידן סטראט וסוכרלוז אינם רשומים בהצהרת המרכיבים.",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
       "id": "UK_FSA:FSA-PRIN-57-2026",
@@ -3113,7 +3726,70 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "אסדה מזכירה את פטרוזיליה מתולתלת אסדה מכיוון שהיא עשויה להכיל חתיכות מתכת קטנות",
-      "hazard_he": "מוצר זה עשוי להכיל חתיכות מתכת קטנות מה שהופך אותו לא בטוח לאכילה."
+      "hazard_he": "מוצר זה עשוי להכיל חתיכות מתכת קטנות מה שהופך אותו לא בטוח לאכילה.",
+      "recommendation_he": "בדיקת אצוות דחופה בש.ה.מ בגין סכנת גוף זר חד; במקרה זיקה — עצירת שחרור בהסגר ובקרת תלונות ציבור."
+    },
+    {
+      "id": "US_FDA_LIVE:febc7ede0e08",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "febc7ede0e08",
+      "date": "2026-12-14",
+      "title_orig": "B. Braun Medical Inc. Issues Nationwide Recall of Certain B3 Low Volume Bloodlines Due to Potential Blood Leakage",
+      "hazard_orig": "B. Braun Medical Inc. Issues Nationwide Recall of Certain B3 Low Volume Bloodlines Due to Potential Blood Leakage U.S. Food and Drug Administration (.gov)",
+      "brand": "B. Braun Medical Inc.",
+      "manufacturer": "B. Braun Medical Inc.",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNNDd6VklCM2JOUUIwaFpRY2lORE53OTd5d0dPVU1yRjZMZ2k2WjhoRUIxNENCY1VyUWhRTzU0YnBRcGx4aGRyeEdrNkY0NFlEUWE4WHRrek04bnBMRzFBd0tEWk9BOG9YX2oyQ3c0ZnZQWklwcEI0aUdWb3JSTHhvR0VKckNDem9sV01sYS1Mc1R5SVJSazZocDB4YURIVWJ2OU04MHc3QXJobFl0VjlNTW1kcG9ZZTFtSVBBMXAyX2VhSzRjcHBaYjJ1cjhvaFFaTHFucHAwOENMN3V4U0VfU3VORVluRC1GTGRhMXptajItSHVyZ0VkbA?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "B. Braun Medical Inc. Issues Nationwide Recall of Certain B3 Low Volume Bloodlines Due to Potential Blood Leakage",
+      "hazard_he": "B. Braun Medical Inc. Issues Nationwide Recall of Certain B3 Low Volume Bloodlines Due to Potential Blood Leakage U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
+      "id": "US_FDA_LIVE:afc955f90f3f",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "afc955f90f3f",
+      "date": "2026-12-11",
+      "title_orig": "Hanscomb & Marra Inc. dba San Francisco Herb Company Recalls Yellow Dock Root Because of Possible Health Risk",
+      "hazard_orig": "Hanscomb & Marra Inc. dba San Francisco Herb Company Recalls Yellow Dock Root Because of Possible Health Risk U.S. Food and Drug Administration (.gov)",
+      "brand": "Hanscomb & Marra Inc. dba San Francisco Herb Company",
+      "manufacturer": "Hanscomb & Marra Inc. dba San Francisco Herb Company",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOb1h4eFlTMXBZMzlUOUk2d3RiRC1CN0ZBejN3dGNZX2NrOEREQURkX1M1WXFGa2VCXzJBdWZCNFpicld6NjVoRUdjMGNNRG9qTzByeG43ZnBaSV9LUzZiUGt2Ym5vemRDVE5ON29fdTlsNlM5MVJSWnpFUVVNTzhva25oWU5Da3k0YW03T2pTOElJX2ZkWW11UzFLT28taGVNZkIwblB0eWx6T0Y3ZzhUVVVrOWplOURab08yU2NuM25HMUxoWXZnbmtMVkdMaHhBUWVOTk1KRjNYWE1BRmJDWVJPdjFuSmhtYU5ZSkhFSl80Q2dqenBBSTRR?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Hanscomb & Marra Inc. dba San Francisco Herb Company Recalls Yellow Dock Root Because of Possible Health Risk",
+      "hazard_he": "Hanscomb & Marra Inc. dba San Francisco Herb Company Recalls Yellow Dock Root Because of Possible Health Risk U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
       "id": "UK_FSA:FSA-AA-54-2026-update-2",
@@ -3143,7 +3819,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "עדכון 2 - Healthy Fit מזכיר חטיפי חלבון בגלל בוטנים לא מוכרזים",
-      "hazard_he": "אלרגן: בוטנים\nמוצרים אלה מכילים בוטנים מה שהופך אותם לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה לבוטנים."
+      "hazard_he": "אלרגן: בוטנים\nמוצרים אלה מכילים בוטנים מה שהופך אותם לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה לבוטנים.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-AA-58-2026",
@@ -3173,7 +3850,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Healthy Fit מזכיר חטיפי חלבון חמאת בוטנים בגלל שקדים לא מוכרזים, קשיו, אגוזי לוז ופיסטוק (אגוזים)",
-      "hazard_he": "המוצר מכיל שקדים, קשיו, אגוזי לוז ופיסטוק (אגוזים) מה שהופך אותו לסיכון בריאותי אפשרי לכל מי שיש לו אלרגיה לשקדים, קשיו, אגוזי לוז ו/או פיסטוק."
+      "hazard_he": "המוצר מכיל שקדים, קשיו, אגוזי לוז ופיסטוק (אגוזים) מה שהופך אותו לסיכון בריאותי אפשרי לכל מי שיש לו אלרגיה לשקדים, קשיו, אגוזי לוז ו/או פיסטוק.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-AA-59-2026",
@@ -3203,7 +3881,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "COOK נזכר ברוטב בולונז של בקר ויין אדום בגלל סלרי לא מוכרז",
-      "hazard_he": "סלרי\nמוצר זה מכיל סלרי מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה לסלרי."
+      "hazard_he": "סלרי\nמוצר זה מכיל סלרי מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה לסלרי.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-AA-57-2026",
@@ -3233,7 +3912,39 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Cloudwater Brew Co זוכרת משקאות שונים ללא אלכוהול בגלל חיטה לא מוכרזת (גלוטן)",
-      "hazard_he": "חיטה (גלוטן)\nמוצרים אלה מכילים חיטה (גלוטן) מה שהופך אותה לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לחיטה או לגלוטן, או עם צליאק."
+      "hazard_he": "חיטה (גלוטן)\nמוצרים אלה מכילים חיטה (גלוטן) מה שהופך אותה לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לחיטה או לגלוטן, או עם צליאק.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
+    },
+    {
+      "id": "US_FDA_LIVE:d5ce2929fd28",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "d5ce2929fd28",
+      "date": "2026-12-08",
+      "title_orig": "Gland Pharma Ltd. Issues Voluntary Nationwide Recall for Phytonadione Injectable Emulsion, USP 10 mg/mL, Single-Dose Ampul, 1 mL Due To Ampuls Breaking And Shattering Upon Opening",
+      "hazard_orig": "Gland Pharma Ltd. Issues Voluntary Nationwide Recall for Phytonadione Injectable Emulsion, USP 10 mg/mL, Single-Dose Ampul, 1 mL Due To Ampuls Breaking And Shattering Upon Opening U.S. Food and Drug Administration (.gov)",
+      "brand": "Gland Pharma Ltd.",
+      "manufacturer": "Gland Pharma Ltd.",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPVkN2MWtnWkV2U2E2UkF5alMwcWVSdUVFWEhROXhZYVZGVkJpTEVEQUV3RXNSSEpSWTZqYWUxSjJjZGRuTW1vdS1UaDVjSXNobHhhQ0dOUldodEJ0NS1EUWlBak5ldjdZNUNOb0hvamd1Wl9fVVd6bVRmXzZBczMtRllFbzdGWVhGWjkycGhTWEpHWWlCVmlSM2RGS0dnbXdFbG4xamN5blkwNXBvUkFVMmRSQ25HTFhwb0FyT296OW5LOFBKSGxHajNXcFpLcUxTMEZKdlZrQ05vaU9qNVo5WlZQa3FvNklqek5yZmdyNHRsbTRkNkhz?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Gland Pharma Ltd. Issues Voluntary Nationwide Recall for Phytonadione Injectable Emulsion, USP 10 mg/mL, Single-Dose Ampul, 1 mL Due To Ampuls Breaking And Shattering Upon Opening",
+      "hazard_he": "Gland Pharma Ltd. Issues Voluntary Nationwide Recall for Phytonadione Injectable Emulsion, USP 10 mg/mL, Single-Dose Ampul, 1 mL Due To Ampuls Breaking And Shattering Upon Opening U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
       "id": "UK_FSA:FSA-AA-56-2026",
@@ -3263,7 +3974,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "פלאדיס מזכירה 2 זנים של חטיפים אפויים של McVities Penguin Bites בגלל חלב לא מוכרז",
-      "hazard_he": "חלב\nמוצרים אלה מכילים חלב מה שהופך אותם לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לחלב או למרכיבי חלב."
+      "hazard_he": "חלב\nמוצרים אלה מכילים חלב מה שהופך אותם לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או אי סבילות לחלב או למרכיבי חלב.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-AA-54-2026-update-1",
@@ -3293,7 +4005,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "עדכון 1 - Healthy Fit מזכיר בר חלבון טבעוני נוגט אגוזי לוז בגלל בוטנים לא מוכרזים",
-      "hazard_he": "בוטנים\nמוצר זה מכיל בוטנים מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה לבוטנים."
+      "hazard_he": "בוטנים\nמוצר זה מכיל בוטנים מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה לבוטנים.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-PRIN-56-2026",
@@ -3323,7 +4036,70 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "ASDA מזכירה מוצרים קפואים מסוג חריגים של ASDA בגלל הוראות בישול לא מתאימות",
-      "hazard_he": "המוצרים עלולים להיות מבושלים מעט לאחר ביצוע הוראות הבישול של האריזה, מה שהופך את המוצרים לא בטוחים לאכילה."
+      "hazard_he": "המוצרים עלולים להיות מבושלים מעט לאחר ביצוע הוראות הבישול של האריזה, מה שהופך את המוצרים לא בטוחים לאכילה.",
+      "recommendation_he": "אירוע חמור: בדיקה דחופה בש.ה.מ והחלטה על פעולה מונעת בתחנות ההסגר."
+    },
+    {
+      "id": "US_FDA_LIVE:fd7b1c2c246b",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "fd7b1c2c246b",
+      "date": "2026-12-01",
+      "title_orig": "Dechra Veterinary Products, LLC Recalls Eighteen Lots of Tzed® (Tiletamine and Zolazepam [A1.1] for Injection), 100 mg/mL, 5 mL Vials For Use in Dogs and Cats Due to Potential Presence of Particulate Matter",
+      "hazard_orig": "Dechra Veterinary Products, LLC Recalls Eighteen Lots of Tzed® (Tiletamine and Zolazepam [A1.1] for Injection), 100 mg/mL, 5 mL Vials For Use in Dogs and Cats Due to Potential Presence of Particulate Matter U.S. Food and Drug Administration (.gov)",
+      "brand": "Dechra Veterinary Products, LLC",
+      "manufacturer": "Dechra Veterinary Products, LLC",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxON2ZvdGtxX0w4YXF0ZFY5NXU0QTRpNmxnSUVFalpnckFMSklQb3BaM1NDSHNQVTRRQVNQVVR4ZTBfZUJTdGthWXh4MWI3V1dhQlFIeEtqcDR6RXJwTDJETEhTWEFGTlliWEJnRDlNV3RERmJWM0FVQ1lWcGR0d19uaXZiLVh4X3owNExXTXE1T0dvdVdfVVlQenZtUFVBMWRPbFk5R0RvRURoT3ZXeVlWdUcxQU1WYXNtdEhmajVvZG0ya0N6M0EwbmphSktQTnFYaUdoeXVKUVZVNGRxcUhHSEd0MjFvVDFqS3BtNlNsWjFwaTdRNldQeg?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "כימי",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "סיכון פוטנציאלי / חריגה כימית או דחייה בגבול",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "Dechra Veterinary Products, LLC Recalls Eighteen Lots of Tzed® (Tiletamine and Zolazepam [A1.1] for Injection), 100 mg/mL, 5 mL Vials For Use in Dogs and Cats Due to Potential Presence of Particulate Matter",
+      "hazard_he": "Dechra Veterinary Products, LLC Recalls Eighteen Lots of Tzed® (Tiletamine and Zolazepam [A1.1] for Injection), 100 mg/mL, 5 mL Vials For Use in Dogs and Cats Due to Potential Presence of Particulate Matter U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
+    },
+    {
+      "id": "US_FDA_LIVE:d9c55b77bce5",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "d9c55b77bce5",
+      "date": "2026-11-30",
+      "title_orig": "KIND Voluntarily Recalls One Variety of Granola for Potential Undeclared Peanut Allergen",
+      "hazard_orig": "KIND Voluntarily Recalls One Variety of Granola for Potential Undeclared Peanut Allergen U.S. Food and Drug Administration (.gov)",
+      "brand": "KIND",
+      "manufacturer": "KIND",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOMXppMUJuS1pEekNyb3kxaEtXXzhReFM1RWI4enpXOXh2QnRCTVdWRjBQRHRoSVZUM2NYQ0dWUy1Ea1Zoclp3MUp5dzRFQ1RyT2ZyeDZueWF5cm5jS1Fva3RoVGxuYmVKSGFQZWpsNDg5V0VXVFMyMktpWk12cnRMdWNFc1VfbnIxTkFGRWVzVEtqWE12cFZTS3RxaFlWVkRKNzZCNnFCdTNaOXVQOHpEYjZTeHlFd1JfdGI2TzBQY0tFOXdDdXA0aThjX013NjZ5c2o4dXc2dTI2S0d0WTlZNTdfMA?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "אלרגני",
+      "severity": 1,
+      "severity_he": "אדום — קריטי",
+      "severity_reason": "סיכון חמור / פתוגן / אלרגן / גוף זר חד / מזון תינוקות",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "title_he": "KIND Voluntarily Recalls One Variety of Granola for Potential Undeclared Peanut Allergen",
+      "hazard_he": "KIND Voluntarily Recalls One Variety of Granola for Potential Undeclared Peanut Allergen U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-AA-55-2026",
@@ -3353,7 +4129,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Dundeis UK Ltd מזכירה את Minton & Donello Original Muesli בגלל אגוזי ברזיל (אגוזים) לא מוכרזים.",
-      "hazard_he": "אלרגן: אגוזי ברזיל (אגוזים)\nמוצר זה מכיל אגוזי ברזיל (אגוזי ברזיל) שאינם מוצהרים על התווית, מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או רגישות לאגוזים (אגוזי ברזיל)."
+      "hazard_he": "אלרגן: אגוזי ברזיל (אגוזים)\nמוצר זה מכיל אגוזי ברזיל (אגוזי ברזיל) שאינם מוצהרים על התווית, מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה או רגישות לאגוזים (אגוזי ברזיל).",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-AA-54-2026",
@@ -3383,7 +4160,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Healthy Fit מזכיר בר חלבון טבעוני נוגט אגוזי לוז בגלל בוטנים לא מוכרזים",
-      "hazard_he": "אלרגן: בוטנים\nמוצר זה מכיל בוטנים מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה לבוטנים."
+      "hazard_he": "אלרגן: בוטנים\nמוצר זה מכיל בוטנים מה שהופך אותו לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה לבוטנים.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     },
     {
       "id": "UK_FSA:FSA-PRIN-55-2026",
@@ -3413,7 +4191,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Co-op מזכיר את Co-op King Prawns במרינדת צ'ילי וכוסברה בגלל שימוש לא נכון עד לתאריכים",
-      "hazard_he": "המוצר מסומן בשימוש לא נכון עד לתאריכים 27 בדצמבר 2026 ו-30 בדצמבר 2026, מה שהופך אותו לא בטוח לאכילה לאחר שימוש נכון עד לתאריכים 27 בנובמבר 2026 ו-30 בנובמבר 2026 בהתאמה."
+      "hazard_he": "המוצר מסומן בשימוש לא נכון עד לתאריכים 27 בדצמבר 2026 ו-30 בדצמבר 2026, מה שהופך אותו לא בטוח לאכילה לאחר שימוש נכון עד לתאריכים 27 בנובמבר 2026 ו-30 בנובמבר 2026 בהתאמה.",
+      "recommendation_he": "אירוע חמור: בדיקה דחופה בש.ה.מ והחלטה על פעולה מונעת בתחנות ההסגר."
     },
     {
       "id": "UK_FSA:FSA-PRIN-54-2026",
@@ -3443,7 +4222,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "מלון שוקולט נזכר במספר מוצרי שוקולד בגלל נוכחות אפשרית של סלמונלה",
-      "hazard_he": "נוכחות אפשרית של סלמונלה במוצרים המפורטים לעיל.\nתסמינים הנגרמים על ידי סלמונלה כוללים בדרך כלל חום, שלשולים והתכווצויות בטן. אם אתה חווה תסמינים אלה, עליך להתרחק מהעבודה, מבית הספר או מהגן"
+      "hazard_he": "נוכחות אפשרית של סלמונלה במוצרים המפורטים לעיל.\nתסמינים הנגרמים על ידי סלמונלה כוללים בדרך כלל חום, שלשולים והתכווצויות בטן. אם אתה חווה תסמינים אלה, עליך להתרחק מהעבודה, מבית הספר או מהגן",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     },
     {
       "id": "UK_FSA:FSA-PRIN-53-2026",
@@ -3473,7 +4253,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "Card Factory נזכר בקני ממתקים אדומים ולבנים מכיוון שהם עשויים להכיל חתיכות מתכת",
-      "hazard_he": "מוצר זה עשוי להכיל חתיכות מתכת מה שהופך אותו לא בטוח לאכילה."
+      "hazard_he": "מוצר זה עשוי להכיל חתיכות מתכת מה שהופך אותו לא בטוח לאכילה.",
+      "recommendation_he": "בדיקת אצוות דחופה בש.ה.מ בגין סכנת גוף זר חד; במקרה זיקה — עצירת שחרור בהסגר ובקרת תלונות ציבור."
     },
     {
       "id": "UK_FSA:FSA-AA-53-2026",
@@ -3503,7 +4284,8 @@
       "sensitive_pop": false,
       "public_exposure": false,
       "title_he": "טסקו מזכירה מוצרי טסקו סטייק וגינס פאי שונים בגלל חלב לא מוכרז",
-      "hazard_he": "חלב\nמוצרים אלה מכילים חלב מה שהופך אותם לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה לחלב או אי סבילות לחלב או למרכיבי חלב."
+      "hazard_he": "חלב\nמוצרים אלה מכילים חלב מה שהופך אותם לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה לחלב או אי סבילות לחלב או למרכיבי חלב.",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
     }
   ]
 }

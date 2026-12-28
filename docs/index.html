@@ -209,6 +209,68 @@
     .kpi-orange .kpi-num { color: var(--orange); }
     .kpi-purple .kpi-num { color: var(--purple); }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .kpi-pending {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+    .kpi-pending.p-orange { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+    .kpi-pending.p-neutral { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+    .kpi-pending.p-purple { background: #F5F3FF; color: #6D28D9; border-color: #DDD6FE; }
+    .kpi-pending.p-done { background: #E6F4EA; color: #15803D; border-color: #86EFAC; }
+
+    /* Admin Super-View */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .admin-table th {
+      background: var(--navy);
+      color: #fff;
+      padding: 8px 10px;
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .admin-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: middle;
+    }
+    .admin-table tr:nth-child(even) td { background: #F8FAFC; }
+    .admin-table-wrap { overflow-x: auto; }
+    .btn-danger-outline {
+      background: #fff;
+      border: 1px solid #FCA5A5;
+      color: #B91C1C;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+    }
+    .btn-danger-outline:hover { background: #FEE2E2; }
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 960px) { .admin-grid-2 { grid-template-columns: 1fr; } }
 
     /* Mini Analytics */
     .analytics-row {
@@ -535,11 +597,20 @@
         <label style="font-size:12px;opacity:0.9;" for="activeRole">התפקיד שלי:</label>
         <select id="activeRole" class="role-select"></select>
         <button class="btn btn-ghost-light" id="pinBadgeBtn" type="button">קוד אישי</button>
+        <button class="btn btn-ghost-light" id="adminBtn" type="button">מנהל טכני</button>
       </div>
     </div>
   </header>
 
   <main class="container">
+    <!-- View Switcher (visible when Technical Admin authenticated) -->
+    <div class="admin-tabs" id="adminTabs" style="display:none;">
+      <button class="btn btn-navy" id="tabAlertsBtn" type="button">לוח ההתרעות</button>
+      <button class="btn" id="tabAdminBtn" type="button">תצוגת על — מנהל טכני</button>
+      <button class="btn" id="refreshAdminBtn" type="button">רענן נתוני מערכת</button>
+    </div>
+
+    <div id="alertsView">
     <!-- Source Health -->
     <section class="source-strip" id="sourceStrip">
       <strong style="color:var(--navy);">סטטוס מקורות:</strong>
@@ -561,21 +632,25 @@
         <div class="kpi-label">רמה 1 — אדום</div>
         <div class="kpi-num" id="kpiSev1">0</div>
         <div class="kpi-sub">קריטי / סכנת חיים</div>
+        <div class="kpi-pending" id="kpiSev1Pending">ממתין לאישורך: 0</div>
       </div>
       <div class="kpi-card kpi-orange" data-kpi="sev2">
         <div class="kpi-label">רמה 2 — כתום</div>
         <div class="kpi-num" id="kpiSev2">0</div>
         <div class="kpi-sub">בינוני / מעקב פעיל</div>
+        <div class="kpi-pending p-orange" id="kpiSev2Pending">ממתין לאישורך: 0</div>
       </div>
       <div class="kpi-card kpi-yellow" data-kpi="sev3">
         <div class="kpi-label">רמה 3 — צהוב</div>
         <div class="kpi-num" id="kpiSev3">0</div>
         <div class="kpi-sub">סימון / אופק</div>
+        <div class="kpi-pending p-neutral" id="kpiSev3Pending">ממתין לאישורך: 0</div>
       </div>
       <div class="kpi-card kpi-purple" data-kpi="pub">
         <div class="kpi-label">חשיפה ציבורית</div>
         <div class="kpi-num" id="kpiPub">0</div>
         <div class="kpi-sub">מותג מוכר / מזון תינוקות</div>
+        <div class="kpi-pending p-purple" id="kpiPubPending">ממתין לאישורך: 0</div>
       </div>
       <div class="kpi-card" data-kpi="unread">
         <div class="kpi-label">ממתין לאישור שלי</div>
@@ -616,6 +691,10 @@
       </div>
       <select id="sourceFilter"><option value="all">כל המקורות</option></select>
       <select id="hazardFilter"><option value="all">כל המפגעים</option></select>
+      <select id="sortSelect" title="סדר תצוגה">
+        <option value="severity_date">מיון: דחוף קודם (אדום)</option>
+        <option value="date_desc">מיון: תאריך חדש קודם</option>
+      </select>
       <label class="check-label"><input type="checkbox" id="pubOnly" /> חשיפה ציבורית בלבד</label>
       <label class="check-label"><input type="checkbox" id="unreadOnly" /> טרם אישרתי קריאה</label>
       <button class="btn" id="resetFiltersBtn" type="button">נקה סינון</button>
@@ -627,6 +706,139 @@
     </div>
 
     <section class="alerts-list" id="alertsList"></section>
+    </div>
+
+    <!-- Technical Admin Super-View -->
+    <section id="adminView" style="display:none;">
+      <div class="panel" style="margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h2 class="panel-title" style="font-size:16px;margin-bottom:2px;">תצוגת על — מנהל טכני (בקרת שימוש, אמינות ושיפור)</h2>
+            <div style="font-size:12px;color:var(--muted);">גישה מאומתת מול לשונית "הרשאות" • אין חשיפת קודי כניסה למשתמשים</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" id="exportAdminCsvBtn" type="button">ייצוא יומן פעילות לאקסל</button>
+            <button class="btn btn-muted" id="adminLogoutBtn" type="button">נעל תצוגת מנהל</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" style="margin-bottom:14px;">
+        <div class="kpi-card">
+          <div class="kpi-label">סה"כ כניסות</div>
+          <div class="kpi-num" id="admVisits">0</div>
+          <div class="kpi-sub" id="admVisitsSub">7 ימים: 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">כניסות ב־24 שעות</div>
+          <div class="kpi-num" id="admVisits24">0</div>
+          <div class="kpi-sub" id="admDevices">מחשב: 0 | נייד: 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">קליקים למקור הרשמי</div>
+          <div class="kpi-num" id="admClicks">0</div>
+          <div class="kpi-sub" id="admExports">ייצואים: 0</div>
+        </div>
+        <div class="kpi-card kpi-orange">
+          <div class="kpi-label">שיעור "לא רלוונטי"</div>
+          <div class="kpi-num" id="admNoise">0%</div>
+          <div class="kpi-sub">מדד רעש לטיוב סינון</div>
+        </div>
+        <div class="kpi-card kpi-red">
+          <div class="kpi-label">קודים שגויים</div>
+          <div class="kpi-num" id="admPinFails">0</div>
+          <div class="kpi-sub">ניסיונות אימות שנכשלו</div>
+        </div>
+        <div class="kpi-card kpi-red">
+          <div class="kpi-label">תקלות מערכת</div>
+          <div class="kpi-num" id="admSysErr">0</div>
+          <div class="kpi-sub">כשלי אוטומציה בענן</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:14px;">
+        <h3 class="panel-title">שימוש, מעורבות וממתינות אדומות לפי תפקיד</h3>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>תפקיד</th>
+                <th>כניסות</th>
+                <th>אושרה קריאה</th>
+                <th>בבדיקה פנימית</th>
+                <th>לא רלוונטי</th>
+                <th>אדומות ממתינות</th>
+                <th>קליקים למקור</th>
+              </tr>
+            </thead>
+            <tbody id="admRolesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-grid-2">
+        <div class="panel">
+          <h3 class="panel-title">היסטוריית ריצות ענן (גיטהאב — תזמון לא עגול)</h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>מועד ריצה</th>
+                  <th>סטטוס</th>
+                  <th>מקורות</th>
+                  <th>התרעות</th>
+                  <th>זמן (שנ')</th>
+                  <th>תרגומים חדשים</th>
+                </tr>
+              </thead>
+              <tbody id="admRunsBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">איכות נתונים ומדדי כיסוי (לשיפור האלגוריתם)</h3>
+          <div id="admQualityBox" style="font-size:13px;line-height:1.75;color:var(--text);"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:14px;">
+        <h3 class="panel-title">שורות אישור קיימות בלשונית "מי יודע" (כולל ניקוי שורות ניסוי)</h3>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>מזהה התרעה</th>
+                <th>תפקיד</th>
+                <th>סטטוס</th>
+                <th>הערה</th>
+                <th>עודכן</th>
+                <th>פעולה</th>
+              </tr>
+            </thead>
+            <tbody id="admWhoRowsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">יומן פעילות חי (35 אירועים אחרונים)</h3>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>זמן</th>
+                <th>אירוע</th>
+                <th>תפקיד</th>
+                <th>מזהה</th>
+                <th>פירוט</th>
+                <th>מכשיר</th>
+              </tr>
+            </thead>
+            <tbody id="admLogsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
     <div class="footer-note">
       מערך רגולציה משקית מזון ותמרוקים • אב-טיפוס סוכן אזרחי שלב 1 • שער חד-כיווני בלבד
@@ -720,10 +932,44 @@
       }
     }
 
-    function openPinModal(errorMsg) {
-      document.getElementById("pinModalTitle").textContent = `אימות קוד אישי — ${activeRole}`;
+    const ADMIN_ROLE = "מנהל טכני";
+    let adminPin = "";
+    let adminStatsCache = null;
+    let pinModalMode = "role"; // "role" | "admin"
+
+    function getDeviceLabel() {
+      return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "") ? "מובייל" : "מחשב";
+    }
+
+    function logEvent(eventType, alertId, detail) {
+      try {
+        fetch(SYNC_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "log_event",
+            event_type: eventType,
+            role: activeRole,
+            alert_id: alertId || "",
+            detail: detail || "",
+            device: getDeviceLabel()
+          })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function openPinModal(errorMsg, mode) {
+      pinModalMode = mode || "role";
+      const isAdm = pinModalMode === "admin";
+      document.getElementById("pinModalTitle").textContent = isAdm
+        ? "כניסה לתצוגת על — מנהל טכני"
+        : `אימות קוד אישי — ${activeRole}`;
+      document.getElementById("pinModalDesc").textContent = isAdm
+        ? "הזן קוד מנהל טכני לצפייה בנתוני שימוש, אמינות העדכונים וניהול שורות."
+        : "הזן קוד אישי בן ארבע ספרות כדי לאשר קריאה או לעדכן סטטוס תפעולי עבור התפקיד הנבחר.";
       const inp = document.getElementById("pinInput");
-      inp.value = getRolePin(activeRole) || "";
+      inp.value = isAdm ? "" : (getRolePin(activeRole) || "");
       const errEl = document.getElementById("pinError");
       if (errorMsg) {
         errEl.textContent = errorMsg;
@@ -731,7 +977,7 @@
       } else {
         errEl.style.display = "none";
       }
-      document.getElementById("clearPinBtn").style.display = getRolePin(activeRole) ? "inline-flex" : "none";
+      document.getElementById("clearPinBtn").style.display = (!isAdm && getRolePin(activeRole)) ? "inline-flex" : "none";
       document.getElementById("pinModal").classList.add("open");
       setTimeout(() => inp.focus(), 50);
     }
@@ -804,7 +1050,8 @@
             role: activeRole,
             pin,
             status,
-            note: (note || "").trim().slice(0, 200)
+            note: (note || "").trim().slice(0, 200),
+            device: getDeviceLabel()
           })
         });
         const json = await res.json();
@@ -849,6 +1096,7 @@
         safeSet(LS_ROLE, activeRole);
         updatePinBadge();
         renderAll();
+        logEvent("role_change", "", `החלפה אל ${activeRole}`);
       });
       updatePinBadge();
     }
@@ -883,15 +1131,37 @@
       refBtn.style.display = "inline-flex";
     }
 
+    function setPendingChip(elId, count, colorClass) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (count <= 0) {
+        el.textContent = "הכול אושר ✓";
+        el.className = "kpi-pending p-done";
+      } else {
+        el.textContent = `ממתין לאישורך: ${count}`;
+        el.className = `kpi-pending ${colorClass}`;
+      }
+    }
+
     function renderKPIs() {
       const alerts = rawData.alerts || [];
+      const sev1 = alerts.filter(a => a.severity === 1);
+      const sev2 = alerts.filter(a => a.severity === 2);
+      const sev3 = alerts.filter(a => a.severity === 3);
+      const pub = alerts.filter(a => a.public_exposure);
+
       document.getElementById("kpiTotal").textContent = alerts.length;
-      document.getElementById("kpiSev1").textContent = alerts.filter(a => a.severity === 1).length;
-      document.getElementById("kpiSev2").textContent = alerts.filter(a => a.severity === 2).length;
-      document.getElementById("kpiSev3").textContent = alerts.filter(a => a.severity === 3).length;
-      document.getElementById("kpiPub").textContent = alerts.filter(a => a.public_exposure).length;
+      document.getElementById("kpiSev1").textContent = sev1.length;
+      document.getElementById("kpiSev2").textContent = sev2.length;
+      document.getElementById("kpiSev3").textContent = sev3.length;
+      document.getElementById("kpiPub").textContent = pub.length;
       document.getElementById("kpiUnread").textContent = alerts.filter(a => isUnreadByMe(a.id)).length;
       document.getElementById("kpiRoleSub").textContent = `עבור: ${activeRole}`;
+
+      setPendingChip("kpiSev1Pending", sev1.filter(a => isUnreadByMe(a.id)).length, "");
+      setPendingChip("kpiSev2Pending", sev2.filter(a => isUnreadByMe(a.id)).length, "p-orange");
+      setPendingChip("kpiSev3Pending", sev3.filter(a => isUnreadByMe(a.id)).length, "p-neutral");
+      setPendingChip("kpiPubPending", pub.filter(a => isUnreadByMe(a.id)).length, "p-purple");
     }
 
     function renderBars(elId, entries, color) {
@@ -922,7 +1192,7 @@
       const pubOnly = document.getElementById("pubOnly").checked;
       const unreadOnly = document.getElementById("unreadOnly").checked;
 
-      return (rawData.alerts || []).filter(a => {
+      const list = (rawData.alerts || []).filter(a => {
         if (sevFilter !== "all" && String(a.severity) !== sevFilter) return false;
         if (src !== "all" && a.source_name_he !== src) return false;
         if (haz !== "all" && a.hazard_type_he !== haz) return false;
@@ -938,6 +1208,14 @@
         }
         return true;
       });
+
+      const sortMode = document.getElementById("sortSelect") ? document.getElementById("sortSelect").value : "severity_date";
+      if (sortMode === "severity_date") {
+        list.sort((a, b) => (a.severity - b.severity) || String(b.date).localeCompare(String(a.date)));
+      } else {
+        list.sort((a, b) => String(b.date).localeCompare(String(a.date)) || (a.severity - b.severity));
+      }
+      return list;
     }
 
     function renderAlerts() {
@@ -983,7 +1261,7 @@
             </div>
             <div class="badge-row">
               <span class="date-tag">תאריך: ${escapeHtml(a.date)}</span>
-              <a class="btn" href="${escapeHtml(a.source_url)}" target="_blank" rel="noopener noreferrer" style="padding:4px 9px;font-size:11.5px;color:var(--blue);">למקור הרשמי ↗</a>
+              <a class="btn" href="${escapeHtml(a.source_url)}" target="_blank" rel="noopener noreferrer" onclick="logEvent('source_link_click','${escapeHtml(a.id)}','${escapeHtml(a.source_name_he)}')" style="padding:4px 9px;font-size:11.5px;color:var(--blue);">למקור הרשמי ↗</a>
             </div>
           </div>
 
@@ -1044,6 +1322,7 @@
     }
 
     function exportJson() {
+      logEvent("export_click", "", "JSON");
       const payload = {
         meta: rawData.meta,
         exported_at: new Date().toISOString(),
@@ -1056,6 +1335,7 @@
     }
 
     function exportCsv() {
+      logEvent("export_click", "", "CSV");
       const rows = getFilteredAlerts();
       const headers = ["מזהה", "תאריך", "רמת חומרה", "מקור", "סוג מפגע", "כותרת בעברית", "כותרת מקור", "מותג/יצרן", "ארץ מקור", "ברקוד", "חשיפה ציבורית", "קישור מקור"];
       const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -1070,10 +1350,175 @@
       downloadFile("food_alerts_export.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
     }
 
+    function switchView(view) {
+      const alertsView = document.getElementById("alertsView");
+      const adminView = document.getElementById("adminView");
+      const tAlerts = document.getElementById("tabAlertsBtn");
+      const tAdmin = document.getElementById("tabAdminBtn");
+      if (view === "admin") {
+        alertsView.style.display = "none";
+        adminView.style.display = "block";
+        tAlerts.classList.remove("btn-navy");
+        tAdmin.classList.add("btn-navy");
+      } else {
+        alertsView.style.display = "block";
+        adminView.style.display = "none";
+        tAlerts.classList.add("btn-navy");
+        tAdmin.classList.remove("btn-navy");
+      }
+    }
+
+    async function fetchAdminStats(pin) {
+      const res = await fetch(SYNC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "admin_stats", pin, device: getDeviceLabel() })
+      });
+      const json = await res.json();
+      if (json && json.ok && json.stats) {
+        adminPin = pin;
+        adminStatsCache = json.stats;
+        document.getElementById("adminTabs").style.display = "flex";
+        renderAdminView();
+        switchView("admin");
+        closePinModal();
+        return true;
+      }
+      if (json && json.error === "invalid_pin") {
+        adminPin = "";
+        openPinModal("קוד מנהל טכני שגוי.", "admin");
+        return false;
+      }
+      openPinModal("שגיאה בטעינת נתוני מערכת.", "admin");
+      return false;
+    }
+
+    async function adminClearRow(alertId, role) {
+      if (!adminPin) return;
+      try {
+        const res = await fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "admin_clear_row", pin: adminPin, alert_id: alertId, role, device: getDeviceLabel() })
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          await fetchSharedState();
+          await fetchAdminStats(adminPin);
+        }
+      } catch (e) {
+        console.warn("adminClearRow failed:", e);
+      }
+    }
+
+    function renderAdminView() {
+      const st = adminStatsCache;
+      if (!st) return;
+
+      document.getElementById("admVisits").textContent = st.total_visits;
+      document.getElementById("admVisitsSub").textContent = `7 ימים: ${st.visits_7d}`;
+      document.getElementById("admVisits24").textContent = st.visits_24h;
+      document.getElementById("admDevices").textContent = `מחשב: ${st.by_device.desktop} | נייד: ${st.by_device.mobile}`;
+      document.getElementById("admClicks").textContent = st.total_source_clicks;
+      document.getElementById("admExports").textContent = `ייצואים: ${st.total_exports}`;
+      document.getElementById("admPinFails").textContent = st.pin_fails;
+      document.getElementById("admSysErr").textContent = st.system_errors;
+
+      const totalAct = (st.who_rows || []).length;
+      const irrelAct = (st.who_rows || []).filter(r => r.status === "irrel").length;
+      document.getElementById("admNoise").textContent = totalAct ? `${Math.round((irrelAct / totalAct) * 100)}%` : "0%";
+
+      const alerts = rawData.alerts || [];
+      const redAlerts = alerts.filter(a => a.severity === 1);
+      document.getElementById("admRolesBody").innerHTML = ROLES.map(r => {
+        const b = (st.by_role && st.by_role[r]) || { visits: 0, read: 0, check: 0, irrel: 0, source_clicks: 0 };
+        const pendingRed = redAlerts.filter(a => !getRoleEntry(a.id, r)).length;
+        return `<tr>
+          <td><strong>${escapeHtml(r)}</strong></td>
+          <td>${b.visits}</td>
+          <td style="color:var(--green);font-weight:700;">${b.read}</td>
+          <td style="color:var(--blue);font-weight:700;">${b.check}</td>
+          <td>${b.irrel}</td>
+          <td style="color:${pendingRed ? "var(--red)" : "var(--green)"};font-weight:700;">${pendingRed}</td>
+          <td>${b.source_clicks}</td>
+        </tr>`;
+      }).join("");
+
+      const runs = (rawData.meta && rawData.meta.runs_history) || [];
+      document.getElementById("admRunsBody").innerHTML = runs.length
+        ? runs.slice(0, 12).map(rn => {
+            const stBadge = rn.status === "ok"
+              ? `<span class="badge" style="background:var(--green-bg);color:var(--green);">תקין</span>`
+              : (rn.status === "partial"
+                  ? `<span class="badge" style="background:var(--orange-bg);color:var(--orange);">חלקי</span>`
+                  : `<span class="badge" style="background:var(--red-bg);color:var(--red);">כשל</span>`);
+            return `<tr>
+              <td>${escapeHtml(rn.run_at_il)}</td>
+              <td>${stBadge}</td>
+              <td>${rn.ok_sources}/${rn.total_sources}</td>
+              <td>${rn.total_alerts}</td>
+              <td>${rn.duration_sec}</td>
+              <td>${rn.new_translations}</td>
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">היסטוריה תצטבר מהריצה האוטומטית הבאה.</td></tr>`;
+
+      const heCount = alerts.filter(a => /[\u0590-\u05FF]/.test(a.title_he || "")).length;
+      const gtinCount = alerts.filter(a => a.gtin).length;
+      const imgCount = alerts.filter(a => a.image_url).length;
+      const redBrandMissing = redAlerts.filter(a => (a.brand || "").includes("מושחר")).length;
+      document.getElementById("admQualityBox").innerHTML = `
+        <div>• <strong>כיסוי תרגום לעברית:</strong> ${heCount}/${alerts.length} (${alerts.length ? Math.round((heCount / alerts.length) * 100) : 0}%)</div>
+        <div>• <strong>התרעות עם ברקוד (GTIN):</strong> ${gtinCount} (עיקר הפוטנציאל להצלבה מדויקת בש.ה.מ)</div>
+        <div>• <strong>התרעות עם תמונת מוצר:</strong> ${imgCount}</div>
+        <div>• <strong>אדומות עם מותג מושחר (RASFF):</strong> ${redBrandMissing} מתוך ${redAlerts.length}</div>
+        <div>• <strong>תזמון ענן לא עגול:</strong> דקה 17 בכל שעה אי-זוגית (UTC) + תקציר יומי ב-05:23 UTC</div>
+        <div>• <strong>גיבוי אוטומטי:</strong> 3 ניסיונות לכל מקור + 3 סבבים חוזרים (כל 5 דק') + שמירת מידע קודם</div>
+      `;
+
+      const whoRows = st.who_rows || [];
+      document.getElementById("admWhoRowsBody").innerHTML = whoRows.length
+        ? whoRows.map(wr => `<tr>
+            <td style="direction:ltr;text-align:left;">${escapeHtml(wr.alert_id)}</td>
+            <td>${escapeHtml(wr.role)}</td>
+            <td>${escapeHtml(STATUS_LABELS[wr.status] || wr.status)}</td>
+            <td>${escapeHtml(wr.note || "—")}</td>
+            <td>${escapeHtml(wr.updated_at)}</td>
+            <td><button class="btn-danger-outline" type="button" onclick="adminClearRow('${escapeHtml(wr.alert_id)}','${escapeHtml(wr.role)}')">מחק</button></td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין שורות אישור פעילות כרגע.</td></tr>`;
+
+      const logs = st.recent_logs || [];
+      document.getElementById("admLogsBody").innerHTML = logs.length
+        ? logs.map(lg => `<tr>
+            <td style="white-space:nowrap;">${escapeHtml(lg.timestamp)}</td>
+            <td>${escapeHtml(lg.event_type)}</td>
+            <td>${escapeHtml(lg.role)}</td>
+            <td style="direction:ltr;text-align:left;">${escapeHtml(lg.alert_id)}</td>
+            <td>${escapeHtml(lg.detail)}</td>
+            <td>${escapeHtml(lg.device)}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין אירועים מתועדים עדיין.</td></tr>`;
+    }
+
+    function exportAdminCsv() {
+      const logs = (adminStatsCache && adminStatsCache.recent_logs) || [];
+      const headers = ["זמן", "סוג אירוע", "תפקיד", "מזהה התרעה", "פירוט", "מכשיר"];
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [
+        headers.map(esc).join(","),
+        ...logs.map(l => [l.timestamp, l.event_type, l.role, l.alert_id, l.detail, l.device].map(esc).join(","))
+      ];
+      downloadFile("food_alerts_telemetry.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+    }
+
     function bindEvents() {
       document.getElementById("searchInput").addEventListener("input", renderAlerts);
       document.getElementById("sourceFilter").addEventListener("change", renderAlerts);
       document.getElementById("hazardFilter").addEventListener("change", renderAlerts);
+      if (document.getElementById("sortSelect")) {
+        document.getElementById("sortSelect").addEventListener("change", renderAlerts);
+      }
       document.getElementById("pubOnly").addEventListener("change", renderAlerts);
       document.getElementById("unreadOnly").addEventListener("change", renderAlerts);
 
@@ -1123,10 +1568,29 @@
       document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
       document.getElementById("refreshSyncBtn").addEventListener("click", fetchSharedState);
 
+      // Admin buttons
+      document.getElementById("adminBtn").addEventListener("click", () => {
+        if (adminPin) {
+          fetchAdminStats(adminPin);
+        } else {
+          openPinModal("", "admin");
+        }
+      });
+      document.getElementById("tabAlertsBtn").addEventListener("click", () => switchView("alerts"));
+      document.getElementById("tabAdminBtn").addEventListener("click", () => switchView("admin"));
+      document.getElementById("refreshAdminBtn").addEventListener("click", () => { if (adminPin) fetchAdminStats(adminPin); });
+      document.getElementById("exportAdminCsvBtn").addEventListener("click", exportAdminCsv);
+      document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+        adminPin = "";
+        adminStatsCache = null;
+        document.getElementById("adminTabs").style.display = "none";
+        switchView("alerts");
+      });
+
       // PIN Modal
       document.getElementById("pinBadgeBtn").addEventListener("click", () => {
         pendingAction = null;
-        openPinModal("");
+        openPinModal("", "role");
       });
       document.getElementById("closePinBtn").addEventListener("click", () => {
         pendingAction = null;
@@ -1141,10 +1605,12 @@
       document.getElementById("submitPinBtn").addEventListener("click", async () => {
         const pin = document.getElementById("pinInput").value.trim();
         if (!pin) {
-          openPinModal("יש להזין קוד אישי.");
+          openPinModal("יש להזין קוד אישי.", pinModalMode);
           return;
         }
-        if (pendingAction) {
+        if (pinModalMode === "admin") {
+          await fetchAdminStats(pin);
+        } else if (pendingAction) {
           const act = pendingAction;
           await setRoleStatus(act.alertId, act.status, act.note, pin);
         } else {
@@ -1201,6 +1667,14 @@
       }
 
       fetchSharedState();
+      try {
+        if (!sessionStorage.getItem("fa_logged_view")) {
+          sessionStorage.setItem("fa_logged_view", "1");
+          logEvent("page_view", "", "פתיחת לוח ההתרעות");
+        }
+      } catch (e) {
+        logEvent("page_view", "", "פתיחת לוח ההתרעות");
+      }
       setInterval(() => {
         if (document.visibilityState === "visible") fetchSharedState();
       }, 60000);

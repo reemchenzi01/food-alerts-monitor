@@ -1,0 +1,53 @@
+name: ניטור התרעות מזון בינלאומיות
+
+on:
+  schedule:
+    # סריקה שוטפת כל שעתיים (UTC)
+    - cron: '0 */2 * * *'
+    # תקציר בוקר יומי (05:30 UTC ≈ 07:30 שעון חורף / 08:30 שעון קיץ בישראל)
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: הורדת המאגר
+        uses: actions/checkout@v4
+
+      - name: הגדרת Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: התקנת תלויות
+        run: pip install -r requirements.txt
+
+      - name: איסוף, סיווג ותרגום התרעות
+        run: python scripts/fetch_alerts.py
+
+      - name: שליחת התרעות מייל (אם מוגדר ב-Secrets)
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_RECIPIENTS: ${{ secrets.ALERT_RECIPIENTS }}
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+          DIGEST_MODE: ${{ github.event.schedule == '30 5 * * *' && 'daily' || 'immediate' }}
+        run: python scripts/send_digest.py
+
+      - name: שמירת נתונים מעודכנים והפעלת GitHub Pages
+        run: |
+          git config user.name "food-alerts-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/data/
+          if git diff --staged --quiet; then
+            echo "אין שינויים חדשים לשמירה."
+          else
+            git commit -m "עדכון התרעות אוטומטי"
+            git push
+          fi

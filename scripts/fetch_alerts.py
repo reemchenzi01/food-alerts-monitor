@@ -661,7 +661,6 @@ def main() -> None:
     fetchers = [
         ("EU_RASFF", "האיחוד האירופי", fetch_eu_rasff),
         ("FR_RAPPELCONSO", "צרפת", fetch_rappelconso),
-        ("US_FDA_RSS", "ארה\"ב — התרעות", fetch_fda_rss),
         ("US_OPENFDA", "ארה\"ב — אכיפה", fetch_openfda),
         ("CA_CFIA", "קנדה", fetch_cfia_rss),
         ("UK_FSA", "בריטניה", fetch_uk_fsa),

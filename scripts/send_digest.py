@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-שליחת התרעות אדומות מיידיות ותקציר יומי בעברית דרך SMTP (לדוגמה Gmail App Password).
-אם משתני הסביבה לא מוגדרים — מדלג בצורה נקייה ומחזיר קוד יציאה 0.
+שליחת התרעות אדומות מיידיות, תקציר יומי בעברית, והתרעת תקלה טכנית (health_alert).
+במצב health_alert רושם גם אירוע system_error ישירות ליומן הפעילות בגיליון (ללא צורך בסודות SMTP).
 """
 
 from __future__ import annotations
@@ -15,11 +15,39 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
 
+import requests
+
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 ALERTS_JSON = ROOT_DIR / "docs" / "data" / "alerts.json"
 NOTIFIED_JSON = ROOT_DIR / "docs" / "data" / "notified_ids.json"
+SYNC_URL = os.getenv(
+    "WHO_KNOWS_SYNC_URL",
+    "https://script.google.com/macros/s/AKfycbyZoEqRH8XLJXZxqyyAOYVhJQMCPAAl8LDROW7nI_poke9YRepGQ1H2to96JRG5OsQ3Ow/exec",
+).strip()
+
+
+def log_system_error_to_sheet(detail: str) -> None:
+    if not SYNC_URL:
+        return
+    try:
+        r = requests.post(
+            SYNC_URL,
+            data=json.dumps({
+                "action": "log_event",
+                "event_type": "system_error",
+                "role": "אוטומציה בגיטהאב",
+                "alert_id": "",
+                "detail": detail[:180],
+                "device": "ענן",
+            }),
+            headers={"Content-Type": "text/plain;charset=utf-8"},
+            timeout=12,
+        )
+        print(f"Logged system_error to Sheet (HTTP {r.status_code}).", flush=True)
+    except Exception as exc:
+        print(f"Failed logging system_error to Sheet: {exc}", flush=True)
 
 
 def build_html_email(subject: str, alerts: list[dict], dashboard_url: str, mode_label: str) -> str:
@@ -78,9 +106,46 @@ def build_html_email(subject: str, alerts: list[dict], dashboard_url: str, mode_
 </html>"""
 
 
+def send_smtp_html(subject: str, html_body: str, recipients: list[str], smtp_host: str, smtp_port: int, smtp_user: str, smtp_pass: str) -> None:
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = subject
+    msg["From"] = smtp_user
+    msg["To"] = ", ".join(recipients)
+    msg.attach(MIMEText(html_body, "html", "utf-8"))
+    with smtplib.SMTP(smtp_host, smtp_port, timeout=20) as server:
+        server.starttls()
+        server.login(smtp_user, smtp_pass)
+        server.sendmail(smtp_user, recipients, msg.as_string())
+
+
 def main() -> None:
+    mode = os.getenv("DIGEST_MODE", "immediate").strip().lower()
+    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com").strip()
+    smtp_port = int(os.getenv("SMTP_PORT", "587").strip())
     smtp_user = os.getenv("SMTP_USER", "").strip()
     smtp_pass = os.getenv("SMTP_PASS", "").strip()
+    dashboard_url = os.getenv("DASHBOARD_URL", "").strip()
+
+    if mode == "health_alert":
+        now_il = datetime.now(timezone(timedelta(hours=2))).strftime("%d/%m/%Y %H:%M")
+        detail = f"כשל ב-3 ניסיונות איסוף בגיטהאב ({now_il})"
+        log_system_error_to_sheet(detail)
+        admin_raw = (os.getenv("ADMIN_ALERT_EMAIL", "") or os.getenv("ALERT_RECIPIENTS", "")).strip()
+        if smtp_user and smtp_pass and admin_raw:
+            recipients = [r.strip() for r in admin_raw.split(",") if r.strip()]
+            subject = "תקלה טכנית — כשל בעדכון לוח התרעות המזון"
+            body = f"""<!DOCTYPE html><html lang="he" dir="rtl"><body style="font-family:Arial;direction:rtl;text-align:right;padding:18px;">
+            <h3 style="color:#B91C1C;">תקלה בעדכון האוטומטי של מערכת התרעות המזון</h3>
+            <p>שלושה ניסיונות איסוף עוקבים נכשלו ({now_il}).</p>
+            <p>הנתונים הקודמים ממשיכים להיות מוצגים באתר (ללא מחיקה).</p>
+            <p>יש לבדוק את יומן הריצות בגיטהאב או בתצוגת המנהל הטכני.</p>
+            </body></html>"""
+            send_smtp_html(subject, body, recipients, smtp_host, smtp_port, smtp_user, smtp_pass)
+            print(f"Health alert email sent to {len(recipients)} recipient(s).")
+        else:
+            print("SMTP not configured — health alert logged to Sheet only.")
+        return
+
     recipients_raw = os.getenv("ALERT_RECIPIENTS", "").strip()
     if not (smtp_user and smtp_pass and recipients_raw):
         print("SMTP secrets not configured — skipping email dispatch.")
@@ -94,7 +159,6 @@ def main() -> None:
     alerts = data.get("alerts", [])
     notified = set(json.loads(NOTIFIED_JSON.read_text(encoding="utf-8"))) if NOTIFIED_JSON.exists() else set()
 
-    mode = os.getenv("DIGEST_MODE", "immediate").strip().lower()
     if mode == "daily":
         cutoff = (datetime.now(timezone.utc) - timedelta(hours=36)).strftime("%Y-%m-%d")
         selected = [a for a in alerts if a["severity"] in (1, 2) and a["date"] >= cutoff]
@@ -110,20 +174,15 @@ def main() -> None:
         return
 
     recipients = [r.strip() for r in recipients_raw.split(",") if r.strip()]
-    dashboard_url = os.getenv("DASHBOARD_URL", "").strip()
-    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com").strip()
-    smtp_port = int(os.getenv("SMTP_PORT", "587").strip())
-
-    msg = MIMEMultipart("alternative")
-    msg["Subject"] = subject
-    msg["From"] = smtp_user
-    msg["To"] = ", ".join(recipients)
-    msg.attach(MIMEText(build_html_email(subject, selected, dashboard_url, mode_label), "html", "utf-8"))
-
-    with smtplib.SMTP(smtp_host, smtp_port, timeout=20) as server:
-        server.starttls()
-        server.login(smtp_user, smtp_pass)
-        server.sendmail(smtp_user, recipients, msg.as_string())
+    send_smtp_html(
+        subject,
+        build_html_email(subject, selected, dashboard_url, mode_label),
+        recipients,
+        smtp_host,
+        smtp_port,
+        smtp_user,
+        smtp_pass,
+    )
 
     if mode != "daily":
         notified.update(a["id"] for a in selected)

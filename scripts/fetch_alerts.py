@@ -72,7 +72,7 @@ HEADERS = {
 }
 
 MAX_NEW_TRANSLATIONS = 280
-MAX_TOTAL_ALERTS = 140
+MAX_TOTAL_ALERTS = 160
 
 COUNTRY_HE = {
     "united states": "ארצות הברית",
@@ -508,48 +508,141 @@ def fetch_rappelconso() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     return alerts, {"code": "FR_RAPPELCONSO", "name_he": "צרפת", "status": "ok", "count": len(alerts)}
 
 
-def fetch_fda_rss() -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    url = "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml"
-    resp = requests.get(url, headers=HEADERS, timeout=18)
-    resp.raise_for_status()
-    root = ET.fromstring(resp.content)
-    alerts = []
-    non_food_kw = ("pet food", "dog food", "cat food", "tablets", "capsules", "injection", "medical device", "syringe", "ophthalmic", "drug", "supplement bottle")
-    for item in root.findall(".//item")[:25]:
-        title = strip_html(item.findtext("title") or "")
-        desc = strip_html(item.findtext("description") or "")
-        link = (item.findtext("link") or "").strip()
-        guid = (item.findtext("guid") or link or title).strip()
-        pub = (item.findtext("pubDate") or "").strip()
-        low_td = f"{title} {desc}".lower()
-        # Keep food/beverages/supplements/infant items; skip obvious pharma/medical/pet
-        if any(k in low_td for k in non_food_kw) and not any(w in low_td for w in ("food", "sauce", "milk", "cheese", "chocolate", "snack", "juice", "flour", "bread", "coffee", "spice", "fruit", "vegetable", "salad", "seafood", "fish", "honey", "nut", "cookie", "ice cream")):
-            continue
-        ref = hashlib.sha1(guid.encode("utf-8")).hexdigest()[:12]
-        brand = title.split("Issues")[0].split("Recalls")[0].strip()[:60] or "לא צוין"
-        cls = classify_alert(low_td, "US_FDA_RSS")
-        alerts.append({
-            "id": f"US_FDA_RSS:{ref}",
-            "source_code": "US_FDA_RSS",
-            "source_name_he": "ארה\"ב (התרעות מיידיות)",
-            "source_ref": ref,
-            "date": parse_date_iso(pub),
-            "title_orig": title,
-            "hazard_orig": desc[:260],
-            "brand": brand,
-            "manufacturer": brand,
-            "category_orig": "food / dietary",
-            "reporting_country_he": "ארצות הברית",
-            "origin_country_he": "ארצות הברית",
-            "origin_countries_orig": ["United States"],
-            "lot_info": "ראה פירוט אצוות בקישור",
-            "gtin": "",
-            "image_url": "",
-            "source_url": link or "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
-            "raw_class": "FDA Alert / Recall",
-            **cls,
-        })
-    return alerts, {"code": "US_FDA_RSS", "name_he": "ארה\"ב — התרעות", "status": "ok", "count": len(alerts)}
+def build_recommendation_he(alert: dict[str, Any]) -> str:
+    sev = int(alert.get("severity") or 3)
+    haz = str(alert.get("hazard_type_he") or "")
+    brand = str(alert.get("brand") or "")
+    raw_class = str(alert.get("raw_class") or "").lower()
+    sensitive = bool(alert.get("sensitive_pop"))
+    public_exp = bool(alert.get("public_exposure"))
+
+    if sensitive:
+        return "עדיפות עליונה (אוכלוסייה רגישה / מזון תינוקות): בדיקה מיידית בש.ה.מ, היערכות דוברות ובחינת עצירת שחרור בהסגר."
+    if sev == 1 and "מושחר" in brand:
+        return "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
+    if sev == 1 and haz == "ביולוגי":
+        return "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
+    if sev == 1 and haz == "אלרגני":
+        return "בדיקה דחופה בש.ה.מ לאיתור יבוא של המוצר/מותג והבטחת סימון אלרגנים או איסוף מהשוק במידה וישנה זיקה."
+    if sev == 1 and haz == "פיזיקלי":
+        return "בדיקת אצוות דחופה בש.ה.מ בגין סכנת גוף זר חד; במקרה זיקה — עצירת שחרור בהסגר ובקרת תלונות ציבור."
+    if sev == 1 and public_exp:
+        return "מותג מוכר עם חשיפה ציבורית גבוהה: בדיקה מיידית בש.ה.מ והכנת התייחסות מוקדמת מול הדוברות."
+    if sev == 1:
+        return "אירוע חמור: בדיקה דחופה בש.ה.מ והחלטה על פעולה מונעת בתחנות ההסגר."
+    if sev == 2 and "border" in raw_class:
+        return "דחיית גבול באירופה: הגברת ערנות ודיגום יזום בקבוצת המוצר/מדינת המקור במסלולי הייבוא."
+    if sev == 2 and haz == "כימי":
+        return "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
+    if sev == 2:
+        return "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    return "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+
+
+def fetch_fda_live() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    skip_non_food = (
+        "pet food", "dog food", "cat food", "tablets", "capsules", "injection",
+        "medical device", "syringe", "ophthalmic", "drug", "smart sock",
+        "catheter", "surgical", "wheelchair", "pacemaker", "blood", "lotion",
+        "cream", "ointment", "shampoo", "cosmetic", "hand sanitizer", "vape",
+    )
+    food_keep = (
+        "food", "sauce", "milk", "cheese", "chocolate", "snack", "juice",
+        "flour", "bread", "coffee", "spice", "fruit", "vegetable", "salad",
+        "seafood", "fish", "honey", "nut", "cookie", "ice cream", "hummus",
+        "relish", "soup", "pasta", "cereal", "yogurt", "butter", "oil", "tea",
+        "meat", "chicken", "beef", "pork", "egg", "nutrition", "infant formula",
+        "recalled food", "allergen", "undeclared", "salmonella", "listeria",
+    )
+
+    def _is_food_item(text: str) -> bool:
+        low = text.lower()
+        if any(k in low for k in skip_non_food) and not any(w in low for w in food_keep):
+            return False
+        return True
+
+    def _parse_rss(content: bytes, limit: int, strip_suffix: bool, strict_food: bool, tier_label: str) -> list[dict[str, Any]]:
+        root = ET.fromstring(content)
+        out: list[dict[str, Any]] = []
+        for item in root.findall(".//item"):
+            title = strip_html(item.findtext("title") or "")
+            if strip_suffix:
+                title = re.sub(r"\s*-\s*U\.S\. Food and Drug Administration\s*(\(\.gov\))?\s*$", "", title, flags=re.I)
+                title = re.sub(r"\s*-\s*FDA\s*$", "", title, flags=re.I)
+            desc = strip_html(item.findtext("description") or "")
+            link = (item.findtext("link") or "").strip()
+            guid = (item.findtext("guid") or link or title).strip()
+            pub = (item.findtext("pubDate") or "").strip()
+            low_td = f"{title} {desc}".lower()
+            if strict_food and not _is_food_item(low_td):
+                continue
+            ref = hashlib.sha1(guid.encode("utf-8")).hexdigest()[:12]
+            brand = title.split("Issues")[0].split("Voluntarily Recalls")[0].split("Recalls")[0].strip()[:60] or "לא צוין"
+            cls = classify_alert(low_td, "US_FDA_LIVE")
+            out.append({
+                "id": f"US_FDA_LIVE:{ref}",
+                "source_code": "US_FDA_LIVE",
+                "source_name_he": "FDA — פרסומים שוטפים",
+                "source_ref": ref,
+                "date": parse_date_iso(pub),
+                "title_orig": title,
+                "hazard_orig": (desc[:260] if desc else title[:240]),
+                "brand": brand,
+                "manufacturer": brand,
+                "category_orig": "food recall (live)",
+                "reporting_country_he": "ארצות הברית",
+                "origin_country_he": "ארצות הברית",
+                "origin_countries_orig": ["United States"],
+                "lot_info": "ראה פירוט אצוות בקישור",
+                "gtin": "",
+                "image_url": "",
+                "source_url": link or "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+                "raw_class": f"FDA Live ({tier_label})",
+                **cls,
+            })
+            if len(out) >= limit:
+                break
+        return out
+
+    tiers = [
+        (
+            "RSS מזון",
+            "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/food-safety-recalls/rss.xml",
+            20,
+            False,
+            True,
+        ),
+        (
+            "RSS כללי",
+            "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml",
+            25,
+            False,
+            True,
+        ),
+        (
+            "אינדקס שוטף",
+            "https://news.google.com/rss/search?q=site:fda.gov/safety/recalls-market-withdrawals-safety-alerts+when:30d&hl=en-US&gl=US&ceid=US:en",
+            20,
+            True,
+            True,
+        ),
+    ]
+
+    last_err = ""
+    for tier_label, url, lim, strip_suf, strict_food in tiers:
+        try:
+            resp = request_with_retry("GET", url, retries=2, backoff=(2, 5), headers=HEADERS, timeout=14)
+            parsed = _parse_rss(resp.content, lim, strip_suf, strict_food, tier_label)
+            if parsed:
+                return parsed, {
+                    "code": "US_FDA_LIVE",
+                    "name_he": "FDA — פרסומים שוטפים",
+                    "status": "ok",
+                    "count": len(parsed),
+                }
+        except Exception as exc:
+            last_err = f"{tier_label}: {exc}"
+    raise RuntimeError(last_err or "כל שלוש שכבות המשיכה של FDA לא החזירו נתונים")
 
 
 def fetch_openfda() -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -576,7 +669,7 @@ def fetch_openfda() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         alerts.append({
             "id": f"US_OPENFDA:{ref}",
             "source_code": "US_OPENFDA",
-            "source_name_he": "ארה\"ב (דוחות אכיפה)",
+            "source_name_he": "FDA — דוחות אכיפה",
             "source_ref": ref,
             "date": parse_date_iso(it.get("report_date", "")),
             "title_orig": f"{firm} — {prod[:110]}",
@@ -594,7 +687,7 @@ def fetch_openfda() -> tuple[list[dict[str, Any]], dict[str, Any]]:
             "raw_class": classification,
             **cls,
         })
-    return alerts, {"code": "US_OPENFDA", "name_he": "ארה\"ב — אכיפה", "status": "ok", "count": len(alerts)}
+    return alerts, {"code": "US_OPENFDA", "name_he": "FDA — דוחות אכיפה", "status": "ok", "count": len(alerts)}
 
 
 def fetch_cfia_rss() -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -687,7 +780,8 @@ def main() -> None:
     fetchers = [
         ("EU_RASFF", "האיחוד האירופי", fetch_eu_rasff),
         ("FR_RAPPELCONSO", "צרפת", fetch_rappelconso),
-        ("US_OPENFDA", "ארה\"ב — אכיפה", fetch_openfda),
+        ("US_FDA_LIVE", "FDA — פרסומים שוטפים", fetch_fda_live),
+        ("US_OPENFDA", "FDA — דוחות אכיפה", fetch_openfda),
         ("CA_CFIA", "קנדה", fetch_cfia_rss),
         ("UK_FSA", "בריטניה", fetch_uk_fsa),
     ]
@@ -843,6 +937,7 @@ def main() -> None:
             short_t = txt[:480]
             h = hashlib.sha256(short_t.encode("utf-8")).hexdigest()[:16]
             a[dst_f] = tr.cache.get(h, short_t)
+        a["recommendation_he"] = build_recommendation_he(a)
 
     tr.save()
     print(f"Translations: {tr.new_calls} new API call(s), cache size={len(tr.cache)}", flush=True)

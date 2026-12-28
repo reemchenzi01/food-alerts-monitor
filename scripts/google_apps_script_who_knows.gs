@@ -1,14 +1,14 @@
 /**
  * סנכרון משותף חי של לוח "מי יודע" + אימות קוד אישי (PIN) + טלמטריה ותצוגת על למנהל טכני.
- * Google Apps Script + Google Sheets (גרסה 4 — חינם לחלוטין).
+ * Google Apps Script + Google Sheets (גרסה 5 — חינם לחלוטין).
  *
- * לשונית 1: "מי יודע"      — עמודות: alert_id | role | status | note | updated_at | confirmed_by
+ * לשונית 1: "מי יודע"      — עמודות: alert_id | role | status | note | updated_at | confirmed_by | recommendation
  * לשונית 2: "הרשאות"       — עמודות: role | name | pin
  * לשונית 3: "יומן פעילות"  — עמודות: timestamp | event_type | role | alert_id | detail | device
  */
 
 const WHO_SHEET = "מי יודע";
-const WHO_HEADERS = ["alert_id", "role", "status", "note", "updated_at", "confirmed_by"];
+const WHO_HEADERS = ["alert_id", "role", "status", "note", "updated_at", "confirmed_by", "recommendation"];
 const AUTH_SHEET = "הרשאות";
 const AUTH_HEADERS = ["role", "name", "pin"];
 const LOG_SHEET = "יומן פעילות";
@@ -114,7 +114,7 @@ function buildAdminStats() {
   const whoVals = whoSh.getDataRange().getValues();
   const whoRows = [];
   for (let i = 1; i < whoVals.length; i++) {
-    const [alertId, role, status, note, updatedAt, confirmedBy] = whoVals[i];
+    const [alertId, role, status, note, updatedAt, confirmedBy, recommendation] = whoVals[i];
     if (!alertId || !role) continue;
     const rStr = String(role);
     const sStr = String(status || "");
@@ -124,7 +124,8 @@ function buildAdminStats() {
       status: sStr,
       note: String(note || ""),
       updated_at: String(updatedAt || ""),
-      confirmed_by: String(confirmedBy || rStr)
+      confirmed_by: String(confirmedBy || rStr),
+      recommendation: String(recommendation || "")
     });
     if (!byRole[rStr]) byRole[rStr] = { visits: 0, read: 0, check: 0, irrel: 0, source_clicks: 0 };
     if (sStr === "read") byRole[rStr].read++;
@@ -209,14 +210,15 @@ function doGet() {
   const values = sh.getDataRange().getValues();
   const state = {};
   for (let i = 1; i < values.length; i++) {
-    const [alertId, role, status, note, updatedAt, confirmedBy] = values[i];
+    const [alertId, role, status, note, updatedAt, confirmedBy, recommendation] = values[i];
     if (!alertId || !role) continue;
     if (!state[alertId]) state[alertId] = {};
     state[alertId][role] = {
       status: String(status || ""),
       note: String(note || ""),
       updated_at: String(updatedAt || ""),
-      confirmed_by: String(confirmedBy || role)
+      confirmed_by: String(confirmedBy || role),
+      recommendation: String(recommendation || "")
     };
   }
   return jsonOut({ ok: true, state });
@@ -282,12 +284,50 @@ function doPost(e) {
       return jsonOut({ ok: true, deleted });
     }
 
+    if (action === "save_recommendation") {
+      const alertId = String(body.alert_id || "").trim();
+      const role = String(body.role || "").trim();
+      const pin = String(body.pin || "").trim();
+      const recommendation = String(body.recommendation || "").trim().slice(0, 260);
+      if (!alertId || !role || !recommendation) {
+        return jsonOut({ ok: false, error: "missing_fields" });
+      }
+      const auth = verifyPin(role, pin);
+      if (!auth.valid) {
+        appendLog("pin_fail", role, alertId, "קוד אישי שגוי בשמירת המלצה", body.device || "");
+        return jsonOut({ ok: false, error: "invalid_pin" });
+      }
+      const sh = getOrCreateSheet(WHO_SHEET, WHO_HEADERS);
+      const values = sh.getDataRange().getValues();
+      const stamp = nowIL();
+      let updatedRow = -1;
+      let existingStatus = "read";
+      let existingNote = "";
+      for (let i = 1; i < values.length; i++) {
+        if (String(values[i][0]) === alertId && String(values[i][1]) === role) {
+          updatedRow = i + 1;
+          existingStatus = String(values[i][2] || "read");
+          existingNote = String(values[i][3] || "");
+          break;
+        }
+      }
+      if (updatedRow > 0) {
+        sh.getRange(updatedRow, 3, 1, 5).setValues([[existingStatus, existingNote, stamp, auth.name, recommendation]]);
+      } else {
+        sh.appendRow([alertId, role, "read", "", stamp, auth.name, recommendation]);
+      }
+      appendLog("recommendation_added", role, alertId, recommendation, body.device || "");
+      return jsonOut({ ok: true, status: existingStatus, note: existingNote, recommendation, updated_at: stamp, confirmed_by: auth.name });
+    }
+
     // Default: update_status
     const alertId = String(body.alert_id || "").trim();
     const role = String(body.role || "").trim();
     const pin = String(body.pin || "").trim();
     const status = String(body.status || "").trim();
     const note = String(body.note || "").trim().slice(0, 200);
+    const hasRec = body.recommendation !== undefined;
+    const incomingRec = hasRec ? String(body.recommendation || "").trim().slice(0, 260) : "";
 
     if (!alertId || !role || !status) {
       return jsonOut({ ok: false, error: "missing_fields" });
@@ -304,21 +344,24 @@ function doPost(e) {
     const stamp = nowIL();
 
     let updatedRow = -1;
+    let existingRec = "";
     for (let i = 1; i < values.length; i++) {
       if (String(values[i][0]) === alertId && String(values[i][1]) === role) {
         updatedRow = i + 1;
+        existingRec = String(values[i][6] || "");
         break;
       }
     }
+    const finalRec = hasRec ? incomingRec : existingRec;
 
     if (updatedRow > 0) {
-      sh.getRange(updatedRow, 3, 1, 4).setValues([[status, note, stamp, auth.name]]);
+      sh.getRange(updatedRow, 3, 1, 5).setValues([[status, note, stamp, auth.name, finalRec]]);
     } else {
-      sh.appendRow([alertId, role, status, note, stamp, auth.name]);
+      sh.appendRow([alertId, role, status, note, stamp, auth.name, finalRec]);
     }
 
     appendLog("status_update", role, alertId, status + (note ? " | " + note : ""), body.device || "");
-    return jsonOut({ ok: true, updated_at: stamp, confirmed_by: auth.name });
+    return jsonOut({ ok: true, updated_at: stamp, confirmed_by: auth.name, recommendation: finalRec });
   } catch (err) {
     return jsonOut({ ok: false, error: String(err) });
   } finally {

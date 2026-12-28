@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-28T10:51:28Z",
-    "generated_at_il": "28/12/2026 12:51",
+    "generated_at_utc": "2026-12-28T11:25:50Z",
+    "generated_at_il": "28/12/2026 13:25",
     "mode": "phase1_deterministic",
     "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
     "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
@@ -25,13 +25,6 @@
         "name_he": "צרפת",
         "status": "ok",
         "count": 30
-      },
-      {
-        "code": "US_FDA_RSS",
-        "name_he": "ארה\"ב — התרעות",
-        "status": "error",
-        "count": 0,
-        "error": "404 Client Error: Not Found for url: https://www.fda.gov/apology_objects/abuse-detection-apology.html"
       },
       {
         "code": "US_OPENFDA",

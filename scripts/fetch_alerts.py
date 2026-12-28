@@ -33,6 +33,35 @@ ALERTS_JSON = DATA_DIR / "alerts.json"
 ALERTS_JS = DATA_DIR / "alerts_inline.js"
 CACHE_JSON = DATA_DIR / "translations_cache.json"
 NOTIFIED_JSON = DATA_DIR / "notified_ids.json"
+RUNS_HISTORY_JSON = DATA_DIR / "runs_history.json"
+
+
+def request_with_retry(method: str, url: str, retries: int = 3, backoff: tuple[int, ...] = (3, 8, 15), **kwargs) -> requests.Response:
+    last_exc: Exception | None = None
+    for attempt in range(retries):
+        try:
+            resp = requests.request(method, url, **kwargs)
+            resp.raise_for_status()
+            return resp
+        except Exception as exc:
+            last_exc = exc
+            if attempt < retries - 1:
+                time.sleep(backoff[min(attempt, len(backoff) - 1)])
+    assert last_exc is not None
+    raise last_exc
+
+
+def clean_fr_lot(text: str) -> str:
+    if not text:
+        return "ראה קישור מקור"
+    s = str(text)
+    s = s.replace("tous les lots", "כל האצוות").replace("Tous les lots", "כל האצוות")
+    s = s.replace("date limite de consommation", "תאריך תפוגה")
+    s = s.replace("date de durabilité minimale", "עדיף להשתמש לפני")
+    s = re.sub(r"\$+", " | ", s)
+    s = re.sub(r"\s*\|\s*\|+\s*", " | ", s)
+    s = s.strip(" |,-")
+    return s[:180] if s else "ראה קישור מקור"
 
 HEADERS = {
     "User-Agent": (
@@ -368,13 +397,13 @@ class Translator:
 
 def fetch_eu_rasff() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     url = "https://webgate.ec.europa.eu/rasff-window/backend/public/notification/search/consolidated/"
-    resp = requests.post(
+    resp = request_with_retry(
+        "POST",
         url,
         headers={**HEADERS, "Content-Type": "application/json"},
         json={"parameters": {"pageNumber": 1, "itemsPerPage": 40}},
         timeout=18,
     )
-    resp.raise_for_status()
     items = resp.json().get("notifications", [])
     alerts = []
     for it in items:
@@ -428,8 +457,7 @@ def fetch_rappelconso() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         "?where=categorie_produit%3D%22alimentation%22"
         "&order_by=date_publication%20desc&limit=30"
     )
-    resp = requests.get(url, headers=HEADERS, timeout=18)
-    resp.raise_for_status()
+    resp = request_with_retry("GET", url, headers=HEADERS, timeout=18)
     items = resp.json().get("results", [])
     alerts = []
     for it in items:
@@ -470,7 +498,7 @@ def fetch_rappelconso() -> tuple[list[dict[str, Any]], dict[str, Any]]:
             "reporting_country_he": "צרפת",
             "origin_country_he": "צרפת (או מופץ בצרפת)",
             "origin_countries_orig": ["France"],
-            "lot_info": ident[:180] if ident else "ראה קישור מקור",
+            "lot_info": clean_fr_lot(ident),
             "gtin": gtin,
             "image_url": image_url,
             "source_url": src_url,
@@ -526,8 +554,7 @@ def fetch_fda_rss() -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
 def fetch_openfda() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     url = "https://api.fda.gov/food/enforcement.json?sort=report_date:desc&limit=25"
-    resp = requests.get(url, headers=HEADERS, timeout=18)
-    resp.raise_for_status()
+    resp = request_with_retry("GET", url, headers=HEADERS, timeout=18)
     items = resp.json().get("results", [])
     alerts = []
     for it in items:
@@ -572,8 +599,7 @@ def fetch_openfda() -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
 def fetch_cfia_rss() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     url = "https://recalls-rappels.canada.ca/en/feed/cfia-alerts-recalls"
-    resp = requests.get(url, headers=HEADERS, timeout=18)
-    resp.raise_for_status()
+    resp = request_with_retry("GET", url, headers=HEADERS, timeout=18)
     root = ET.fromstring(resp.content)
     alerts = []
     for item in root.findall(".//item")[:20]:
@@ -611,8 +637,7 @@ def fetch_cfia_rss() -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
 def fetch_uk_fsa() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     url = "https://data.food.gov.uk/food-alerts/id?_limit=20&_sort=-created"
-    resp = requests.get(url, headers=HEADERS, timeout=12)
-    resp.raise_for_status()
+    resp = request_with_retry("GET", url, headers=HEADERS, timeout=15)
     items = resp.json().get("items", [])
     alerts = []
     for it in items:
@@ -658,6 +683,7 @@ def fetch_uk_fsa() -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
 
 def main() -> None:
+    t_start = time.time()
     fetchers = [
         ("EU_RASFF", "האיחוד האירופי", fetch_eu_rasff),
         ("FR_RAPPELCONSO", "צרפת", fetch_rappelconso),
@@ -666,25 +692,83 @@ def main() -> None:
         ("UK_FSA", "בריטניה", fetch_uk_fsa),
     ]
 
+    # Load previous alerts as fallback cache if any single source fails temporarily
+    prev_by_source: dict[str, list[dict[str, Any]]] = {}
+    if ALERTS_JSON.exists():
+        try:
+            prev_payload = json.loads(ALERTS_JSON.read_text(encoding="utf-8"))
+            for pa in prev_payload.get("alerts", []):
+                sc = pa.get("source_code", "")
+                if sc:
+                    prev_by_source.setdefault(sc, []).append(pa)
+        except Exception:
+            prev_by_source = {}
+
     all_alerts: list[dict[str, Any]] = []
     sources_meta: list[dict[str, Any]] = []
+    ok_sources = 0
 
     for code, name_he, fn in fetchers:
         try:
             items, meta = fn()
             all_alerts.extend(items)
             sources_meta.append(meta)
+            ok_sources += 1
             print(f"[OK] {code}: {len(items)} alerts", flush=True)
         except Exception as exc:
             err_msg = str(exc)[:140]
-            sources_meta.append({
-                "code": code,
-                "name_he": name_he,
-                "status": "error",
-                "count": 0,
-                "error": err_msg,
-            })
-            print(f"[WARN] {code} failed: {err_msg}", flush=True)
+            fallback_items = prev_by_source.get(code, [])
+            if fallback_items:
+                all_alerts.extend(fallback_items)
+                sources_meta.append({
+                    "code": code,
+                    "name_he": name_he,
+                    "status": "stale",
+                    "count": len(fallback_items),
+                    "error": f"שמור מריצה קודמת: {err_msg}",
+                })
+                print(f"[STALE] {code} failed ({err_msg}) — kept {len(fallback_items)} previous alerts", flush=True)
+            else:
+                sources_meta.append({
+                    "code": code,
+                    "name_he": name_he,
+                    "status": "error",
+                    "count": 0,
+                    "error": err_msg,
+                })
+                print(f"[WARN] {code} failed: {err_msg}", flush=True)
+
+    # Load run history
+    runs_history: list[dict[str, Any]] = []
+    if RUNS_HISTORY_JSON.exists():
+        try:
+            runs_history = json.loads(RUNS_HISTORY_JSON.read_text(encoding="utf-8"))
+            if not isinstance(runs_history, list):
+                runs_history = []
+        except Exception:
+            runs_history = []
+
+    il_now = datetime.now(timezone(timedelta(hours=2))).strftime("%d/%m/%Y %H:%M")
+    utc_now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # If majority of sources failed (<3 OK), record failed run and exit non-zero so GitHub Actions retries & alerts
+    if ok_sources < 3:
+        dur = round(time.time() - t_start, 1)
+        runs_history.append({
+            "run_at_il": il_now,
+            "run_at_utc": utc_now,
+            "duration_sec": dur,
+            "status": "error",
+            "total_alerts": 0,
+            "ok_sources": ok_sources,
+            "total_sources": len(fetchers),
+            "new_translations": 0,
+            "sources": [{"code": s["code"], "status": s["status"], "count": s["count"]} for s in sources_meta],
+        })
+        runs_history = runs_history[-30:]
+        RUNS_HISTORY_JSON.write_text(json.dumps(runs_history, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"ERROR: Only {ok_sources}/{len(fetchers)} sources succeeded — exiting with code 2 for retry.", flush=True)
+        sys.exit(2)
 
     # Deduplicate by id
     seen: set[str] = set()
@@ -763,8 +847,21 @@ def main() -> None:
     tr.save()
     print(f"Translations: {tr.new_calls} new API call(s), cache size={len(tr.cache)}", flush=True)
 
-    # Build Israel timestamp string (UTC+2 winter / note standard offset)
-    il_now = datetime.now(timezone(timedelta(hours=2))).strftime("%d/%m/%Y %H:%M")
+    # Build run history entry and embed in metadata
+    dur = round(time.time() - t_start, 1)
+    runs_history.append({
+        "run_at_il": il_now,
+        "run_at_utc": utc_now,
+        "duration_sec": dur,
+        "status": "ok" if ok_sources == len(fetchers) else "partial",
+        "total_alerts": len(unique_alerts),
+        "ok_sources": ok_sources,
+        "total_sources": len(fetchers),
+        "new_translations": tr.new_calls,
+        "sources": [{"code": s["code"], "status": s["status"], "count": s["count"]} for s in sources_meta],
+    })
+    runs_history = runs_history[-30:]
+    RUNS_HISTORY_JSON.write_text(json.dumps(runs_history, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Summary counts
     counts = {
@@ -778,13 +875,14 @@ def main() -> None:
 
     payload = {
         "meta": {
-            "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "generated_at_utc": utc_now,
             "generated_at_il": il_now,
             "mode": "phase1_deterministic",
             "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
             "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
             "counts": counts,
             "sources": sources_meta,
+            "runs_history": list(reversed(runs_history)),
         },
         "alerts": unique_alerts,
     }

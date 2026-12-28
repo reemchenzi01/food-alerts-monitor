@@ -77,5 +77,47 @@
         "count": 20
       }
     ]
+  },
+  {
+    "run_at_il": "29/12/2026 01:20",
+    "run_at_utc": "2026-12-28T23:20:58Z",
+    "duration_sec": 19.3,
+    "status": "ok",
+    "total_alerts": 134,
+    "ok_sources": 6,
+    "total_sources": 6,
+    "new_translations": 60,
+    "sources": [
+      {
+        "code": "EU_RASFF",
+        "status": "ok",
+        "count": 36
+      },
+      {
+        "code": "FR_RAPPELCONSO",
+        "status": "ok",
+        "count": 30
+      },
+      {
+        "code": "US_FDA_LIVE",
+        "status": "ok",
+        "count": 20
+      },
+      {
+        "code": "US_OPENFDA",
+        "status": "ok",
+        "count": 25
+      },
+      {
+        "code": "CA_CFIA",
+        "status": "ok",
+        "count": 3
+      },
+      {
+        "code": "UK_FSA",
+        "status": "ok",
+        "count": 20
+      }
+    ]
   }
 ]

@@ -597,7 +597,6 @@
         <label style="font-size:12px;opacity:0.9;" for="activeRole">התפקיד שלי:</label>
         <select id="activeRole" class="role-select"></select>
         <button class="btn btn-ghost-light" id="pinBadgeBtn" type="button">קוד אישי</button>
-        <button class="btn btn-ghost-light" id="adminBtn" type="button">מנהל טכני</button>
       </div>
     </div>
   </header>
@@ -841,7 +840,8 @@
     </section>
 
     <div class="footer-note">
-      מערך רגולציה משקית מזון ותמרוקים • אב-טיפוס סוכן אזרחי שלב 1 • שער חד-כיווני בלבד
+      מערך רגולציה משקית מזון ותמרוקים • אב-טיפוס סוכן אזרחי שלב 1 • שער חד-כיווני בלבד •
+      <button id="adminBtn" type="button" style="background:none;border:none;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:0 4px;">כניסת מנהל טכני</button>
     </div>
   </main>
 
@@ -1369,28 +1369,45 @@
     }
 
     async function fetchAdminStats(pin) {
-      const res = await fetch(SYNC_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "admin_stats", pin, device: getDeviceLabel() })
-      });
-      const json = await res.json();
-      if (json && json.ok && json.stats) {
-        adminPin = pin;
-        adminStatsCache = json.stats;
-        document.getElementById("adminTabs").style.display = "flex";
-        renderAdminView();
-        switchView("admin");
-        closePinModal();
-        return true;
-      }
-      if (json && json.error === "invalid_pin") {
-        adminPin = "";
-        openPinModal("קוד מנהל טכני שגוי.", "admin");
+      const adminBtn = document.getElementById("adminBtn");
+      const refreshBtn = document.getElementById("refreshAdminBtn");
+      const origAdminText = adminBtn ? adminBtn.textContent : "כניסת מנהל טכני";
+      const origRefreshText = refreshBtn ? refreshBtn.textContent : "רענן נתוני מערכת";
+      if (adminBtn) { adminBtn.disabled = true; adminBtn.textContent = "טוען..."; }
+      if (refreshBtn) { refreshBtn.disabled = true; refreshBtn.textContent = "טוען..."; }
+      try {
+        const res = await fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "admin_stats", pin, device: getDeviceLabel() })
+        });
+        const json = await res.json();
+        if (json && json.ok && json.stats) {
+          adminPin = pin;
+          adminStatsCache = json.stats;
+          document.getElementById("adminTabs").style.display = "flex";
+          renderAdminView();
+          switchView("admin");
+          closePinModal();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return true;
+        }
+        if (json && json.error === "invalid_pin") {
+          adminPin = "";
+          document.getElementById("adminTabs").style.display = "none";
+          openPinModal("קוד מנהל טכני שגוי.", "admin");
+          return false;
+        }
+        openPinModal("שגיאה בטעינת נתוני מערכת.", "admin");
         return false;
+      } catch (e) {
+        console.warn("fetchAdminStats failed:", e);
+        openPinModal("שגיאת תקשורת בטעינת נתוני מערכת. נסה שוב.", "admin");
+        return false;
+      } finally {
+        if (adminBtn) { adminBtn.disabled = false; adminBtn.textContent = origAdminText; }
+        if (refreshBtn) { refreshBtn.disabled = false; refreshBtn.textContent = origRefreshText; }
       }
-      openPinModal("שגיאה בטעינת נתוני מערכת.", "admin");
-      return false;
     }
 
     async function adminClearRow(alertId, role) {
@@ -1531,10 +1548,10 @@
         });
       });
 
-      document.querySelectorAll(".kpi-card").forEach(card => {
+      document.querySelectorAll("#kpiGrid .kpi-card").forEach(card => {
         card.addEventListener("click", () => {
           const k = card.dataset.kpi;
-          document.querySelectorAll(".kpi-card").forEach(c => c.classList.remove("active"));
+          document.querySelectorAll("#kpiGrid .kpi-card").forEach(c => c.classList.remove("active"));
           card.classList.add("active");
           // Reset specific toggles
           sevFilter = "all";
@@ -1569,15 +1586,20 @@
       document.getElementById("refreshSyncBtn").addEventListener("click", fetchSharedState);
 
       // Admin buttons
-      document.getElementById("adminBtn").addEventListener("click", () => {
+      document.getElementById("adminBtn").addEventListener("click", async () => {
         if (adminPin) {
-          fetchAdminStats(adminPin);
+          switchView("admin");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          await fetchAdminStats(adminPin);
         } else {
           openPinModal("", "admin");
         }
       });
       document.getElementById("tabAlertsBtn").addEventListener("click", () => switchView("alerts"));
-      document.getElementById("tabAdminBtn").addEventListener("click", () => switchView("admin"));
+      document.getElementById("tabAdminBtn").addEventListener("click", () => {
+        if (!adminPin) { openPinModal("", "admin"); return; }
+        switchView("admin");
+      });
       document.getElementById("refreshAdminBtn").addEventListener("click", () => { if (adminPin) fetchAdminStats(adminPin); });
       document.getElementById("exportAdminCsvBtn").addEventListener("click", exportAdminCsv);
       document.getElementById("adminLogoutBtn").addEventListener("click", () => {
@@ -1608,15 +1630,23 @@
           openPinModal("יש להזין קוד אישי.", pinModalMode);
           return;
         }
-        if (pinModalMode === "admin") {
-          await fetchAdminStats(pin);
-        } else if (pendingAction) {
-          const act = pendingAction;
-          await setRoleStatus(act.alertId, act.status, act.note, pin);
-        } else {
-          setRolePin(activeRole, pin);
-          updatePinBadge();
-          closePinModal();
+        const submitBtn = document.getElementById("submitPinBtn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "מאמת...";
+        try {
+          if (pinModalMode === "admin") {
+            await fetchAdminStats(pin);
+          } else if (pendingAction) {
+            const act = pendingAction;
+            await setRoleStatus(act.alertId, act.status, act.note, pin);
+          } else {
+            setRolePin(activeRole, pin);
+            updatePinBadge();
+            closePinModal();
+          }
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "אמת ובצע";
         }
       });
       document.getElementById("pinInput").addEventListener("keydown", (ev) => {

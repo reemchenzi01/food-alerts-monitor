@@ -597,6 +597,7 @@
         <label style="font-size:12px;opacity:0.9;" for="activeRole">התפקיד שלי:</label>
         <select id="activeRole" class="role-select"></select>
         <button class="btn btn-ghost-light" id="pinBadgeBtn" type="button">קוד אישי</button>
+        <button class="btn btn-ghost-light admin-entry-btn" id="adminIconBtn" type="button" title="כניסת מנהל טכני" aria-label="כניסת מנהל טכני" style="padding:6px 9px;opacity:0.72;font-size:14px;line-height:1;">⚙</button>
       </div>
     </div>
   </header>
@@ -841,7 +842,7 @@
 
     <div class="footer-note">
       מערך רגולציה משקית מזון ותמרוקים • אב-טיפוס סוכן אזרחי שלב 1 • שער חד-כיווני בלבד •
-      <button id="adminBtn" type="button" style="background:none;border:none;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:0 4px;">כניסת מנהל טכני</button>
+      <button class="admin-entry-btn" id="adminBtn" type="button" style="background:none;border:none;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:0 4px;">כניסת מנהל טכני</button>
     </div>
   </main>
 
@@ -1369,10 +1370,12 @@
     }
 
     async function fetchAdminStats(pin) {
+      const adminIconBtn = document.getElementById("adminIconBtn");
       const adminBtn = document.getElementById("adminBtn");
       const refreshBtn = document.getElementById("refreshAdminBtn");
       const origAdminText = adminBtn ? adminBtn.textContent : "כניסת מנהל טכני";
       const origRefreshText = refreshBtn ? refreshBtn.textContent : "רענן נתוני מערכת";
+      if (adminIconBtn) adminIconBtn.disabled = true;
       if (adminBtn) { adminBtn.disabled = true; adminBtn.textContent = "טוען..."; }
       if (refreshBtn) { refreshBtn.disabled = true; refreshBtn.textContent = "טוען..."; }
       try {
@@ -1405,6 +1408,7 @@
         openPinModal("שגיאת תקשורת בטעינת נתוני מערכת. נסה שוב.", "admin");
         return false;
       } finally {
+        if (adminIconBtn) adminIconBtn.disabled = false;
         if (adminBtn) { adminBtn.disabled = false; adminBtn.textContent = origAdminText; }
         if (refreshBtn) { refreshBtn.disabled = false; refreshBtn.textContent = origRefreshText; }
       }
@@ -1586,14 +1590,16 @@
       document.getElementById("refreshSyncBtn").addEventListener("click", fetchSharedState);
 
       // Admin buttons
-      document.getElementById("adminBtn").addEventListener("click", async () => {
-        if (adminPin) {
-          switchView("admin");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          await fetchAdminStats(adminPin);
-        } else {
-          openPinModal("", "admin");
-        }
+      document.querySelectorAll(".admin-entry-btn").forEach(el => {
+        el.addEventListener("click", async () => {
+          if (adminPin) {
+            switchView("admin");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            await fetchAdminStats(adminPin);
+          } else {
+            openPinModal("", "admin");
+          }
+        });
       });
       document.getElementById("tabAlertsBtn").addEventListener("click", () => switchView("alerts"));
       document.getElementById("tabAdminBtn").addEventListener("click", () => {

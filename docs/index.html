@@ -963,10 +963,12 @@
             <div style="font-size:12px;color:var(--muted);">גישה מאומתת מול לשונית "הרשאות" • אין חשיפת קודי כניסה למשתמשים</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-navy" id="testDigestBtn" type="button">שלח מייל סיכום ניסיון</button>
             <button class="btn" id="exportAdminCsvBtn" type="button">ייצוא יומן פעילות לאקסל</button>
             <button class="btn btn-muted" id="adminLogoutBtn" type="button">נעל תצוגת מנהל</button>
           </div>
         </div>
+        <div id="adminDigestStatus" style="display:none;margin-top:8px;font-size:12.5px;padding:7px 10px;border-radius:8px;background:var(--green-bg);color:var(--green);border:1px solid #86EFAC;"></div>
       </div>
 
       <div class="kpi-grid" style="margin-bottom:14px;">
@@ -2127,6 +2129,51 @@
       });
       document.getElementById("refreshAdminBtn").addEventListener("click", () => { if (adminPin) fetchAdminStats(adminPin); });
       document.getElementById("exportAdminCsvBtn").addEventListener("click", exportAdminCsv);
+      if (document.getElementById("testDigestBtn")) {
+        document.getElementById("testDigestBtn").addEventListener("click", async () => {
+          if (!adminPin) { openPinModal("", "admin"); return; }
+          const btn = document.getElementById("testDigestBtn");
+          const stEl = document.getElementById("adminDigestStatus");
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = "שולח...";
+          stEl.style.display = "none";
+          try {
+            const res = await fetch(SYNC_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: "admin_test_digest", pin: adminPin, device: getDeviceLabel() })
+            });
+            const json = await res.json();
+            if (json && json.ok) {
+              const sentList = (json.sent_to || []).join(", ");
+              stEl.style.background = "var(--green-bg)";
+              stEl.style.color = "var(--green)";
+              stEl.style.borderColor = "#86EFAC";
+              stEl.textContent = sentList
+                ? `נשלח מייל סיכום בהצלחה אל: ${sentList} (${json.total_alerts} התרעות, ${json.red_count} אדומות)`
+                : "לא נמצאו כתובות מייל פעילות לשליחה בגיליון הרשאות.";
+              stEl.style.display = "block";
+              await fetchAdminStats(adminPin);
+            } else {
+              stEl.style.background = "var(--red-bg)";
+              stEl.style.color = "var(--red)";
+              stEl.style.borderColor = "#F5C2C0";
+              stEl.textContent = "שגיאה בשליחת מייל סיכום ניסיון.";
+              stEl.style.display = "block";
+            }
+          } catch (e) {
+            stEl.style.background = "var(--red-bg)";
+            stEl.style.color = "var(--red)";
+            stEl.style.borderColor = "#F5C2C0";
+            stEl.textContent = "שגיאת תקשורת בשליחת מייל הניסיון.";
+            stEl.style.display = "block";
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+      }
       document.getElementById("adminLogoutBtn").addEventListener("click", () => {
         adminPin = "";
         adminStatsCache = null;

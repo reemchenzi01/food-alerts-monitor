@@ -236,7 +236,7 @@ function setupDailyDigestTrigger() {
   Logger.log("Daily digest trigger installed (07:00-08:00 Asia/Jerusalem)");
 }
 
-function buildDigestHtml(payload, role, name, pendingRedCount, redAlerts, recentAlerts, isTest) {
+function buildDigestHtml(payload, role, name, pendingFocusCount, focusAlerts, isTest) {
   const meta = payload.meta || {};
   const counts = meta.counts || {};
   const alerts = payload.alerts || [];
@@ -247,33 +247,23 @@ function buildDigestHtml(payload, role, name, pendingRedCount, redAlerts, recent
     return `<span style="display:inline-block;margin:2px 0 2px 10px;font-size:12px;color:#334155;"><span style="color:${col};">${icon}</span> ${escapeHtmlGas(s.name_he)} (${s.count})</span>`;
   }).join("");
 
-  const pickList = [];
-  const seenIds = {};
-  for (let i = 0; i < recentAlerts.length && pickList.length < 8; i++) {
-    const a = recentAlerts[i];
-    if (a.severity === 1 && !seenIds[a.id]) {
-      pickList.push(a);
-      seenIds[a.id] = true;
-    }
-  }
-  for (let i = 0; i < redAlerts.length && pickList.length < 8; i++) {
-    const a = redAlerts[i];
-    if (!seenIds[a.id]) {
-      pickList.push(a);
-      seenIds[a.id] = true;
-    }
-  }
+  const cat12Count = alerts.filter(a => Number(a.priority_group || 7) <= 2).length;
+  const cat3Count = alerts.filter(a => Number(a.priority_group || 7) === 3).length;
+  const cat456Count = alerts.filter(a => { const pg = Number(a.priority_group || 7); return pg >= 4 && pg <= 6; }).length;
+
+  const pickList = focusAlerts.slice(0, 8);
 
   const rowsHtml = pickList.map(a => {
-    const sevColor = a.severity === 1 ? "#B91C1C" : (a.severity === 2 ? "#B45309" : "#475569");
-    const sevBg = a.severity === 1 ? "#FDECEA" : (a.severity === 2 ? "#FFF8E1" : "#F1F5F9");
+    const pg = Number(a.priority_group || 7);
+    const pgColor = pg === 1 ? "#9D174D" : (pg === 2 ? "#6D28D9" : (pg === 3 ? "#065F46" : "#1E40AF"));
+    const pgBg = pg === 1 ? "#FCE7F3" : (pg === 2 ? "#F3E8FF" : (pg === 3 ? "#ECFDF5" : "#EFF6FF"));
     const title = escapeHtmlGas(a.title_he || a.title_orig || "");
-    const pGroup = escapeHtmlGas(a.priority_group_he || "");
-    const rec = escapeHtmlGas(a.recommendation_he || "בדיקה והערכת מצב בלוח");
+    const pGroup = escapeHtmlGas(a.priority_group_he || "כל היתר");
+    const rec = escapeHtmlGas(String(a.recommendation_he || "בדיקה והערכת מצב בלוח").replace("התרעה אדומה עם מותג מושחר", "התרעה עם מותג מושחר"));
     const url = escapeHtmlGas(a.source_url || DASHBOARD_URL);
     return `<tr>
       <td style="padding:8px;border:1px solid #D5DFEA;font-size:12px;white-space:nowrap;vertical-align:top;">${escapeHtmlGas(a.date || "")}</td>
-      <td style="padding:8px;border:1px solid #D5DFEA;font-size:11px;font-weight:bold;color:${sevColor};background:${sevBg};white-space:nowrap;vertical-align:top;">רמה ${a.severity}${pGroup ? `<br/><span style="color:#334155;font-weight:normal;">${pGroup}</span>` : ""}</td>
+      <td style="padding:8px;border:1px solid #D5DFEA;font-size:11.5px;font-weight:bold;color:${pgColor};background:${pgBg};vertical-align:top;">${pGroup}</td>
       <td style="padding:8px;border:1px solid #D5DFEA;font-size:12px;vertical-align:top;">${escapeHtmlGas(a.source_name_he || "")}</td>
       <td style="padding:8px;border:1px solid #D5DFEA;font-size:12.5px;vertical-align:top;"><b>${title}</b><br/><span style="color:#475569;font-size:11.5px;">${escapeHtmlGas(a.hazard_he || a.hazard_orig || "")}</span></td>
       <td style="padding:8px;border:1px solid #D5DFEA;font-size:11.5px;color:#1E3A5F;vertical-align:top;">${rec}</td>
@@ -282,11 +272,11 @@ function buildDigestHtml(payload, role, name, pendingRedCount, redAlerts, recent
   }).join("");
 
   const roleLine = role === "מנהל טכני"
-    ? `סה"כ <b>${redAlerts.length}</b> התרעות אדומות פעילות במעקב (מתוך ${alerts.length} התרעות פתוחות).`
-    : `ממתינות לאישורך <b>${pendingRedCount}</b> התרעות אדומות פעילות בלוח "מי יודע".`;
+    ? `סה"כ <b>${focusAlerts.length}</b> התרעות בקטגוריות המיקוד (1–6) מתוך ${alerts.length} התרעות פתוחות.`
+    : `ממתינות לאישורך <b>${pendingFocusCount}</b> התרעות בקטגוריות המיקוד (1–6) בלוח "מי יודע".`;
 
   const testBanner = isTest
-    ? `<div style="background:#FFF8E1;border:1px solid #FDE68A;border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:12.5px;color:#78350F;"><b>מייל ניסיון יזום:</b> בדיקת תקינות לתפוצת הבוקר האוטומטית (07:00–08:00 שעון ישראל).</div>`
+    ? `<div style="background:#EEF2FF;border:1px solid #C7D2FE;border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:12.5px;color:#1E3A5F;"><b>מייל ניסיון יזום:</b> בדיקת תקינות לתפוצת הבוקר האוטומטית (07:00–08:00 שעון ישראל).</div>`
     : "";
 
   return `<div dir="rtl" style="direction:rtl;text-align:right;font-family:Arial,sans-serif;background:#F3F6FA;padding:18px;color:#0F172A;">
@@ -305,29 +295,29 @@ function buildDigestHtml(payload, role, name, pendingRedCount, redAlerts, recent
               <div style="font-size:11px;color:#475569;font-weight:bold;">סה"כ פעילות</div>
               <div style="font-size:22px;font-weight:bold;color:#1B365D;">${counts.total || alerts.length}</div>
             </td>
-            <td style="width:25%;background:#FFF9F8;border:1px solid #F5C2C0;border-radius:10px;padding:10px;text-align:center;">
-              <div style="font-size:11px;color:#B91C1C;font-weight:bold;">רמה 1 — אדום</div>
-              <div style="font-size:22px;font-weight:bold;color:#B91C1C;">${counts.severity_1 || redAlerts.length}</div>
-            </td>
-            <td style="width:25%;background:#FFFDF5;border:1px solid #FDE68A;border-radius:10px;padding:10px;text-align:center;">
-              <div style="font-size:11px;color:#B45309;font-weight:bold;">רמה 2 — כתום</div>
-              <div style="font-size:22px;font-weight:bold;color:#B45309;">${counts.severity_2 || 0}</div>
-            </td>
             <td style="width:25%;background:#FBF8FF;border:1px solid #DDD6FE;border-radius:10px;padding:10px;text-align:center;">
-              <div style="font-size:11px;color:#6D28D9;font-weight:bold;">חשיפה ציבורית</div>
-              <div style="font-size:22px;font-weight:bold;color:#6D28D9;">${counts.public_exposure || 0}</div>
+              <div style="font-size:11px;color:#6D28D9;font-weight:bold;">תינוקות ומותגים (1–2)</div>
+              <div style="font-size:22px;font-weight:bold;color:#6D28D9;">${cat12Count}</div>
+            </td>
+            <td style="width:25%;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-size:11px;color:#065F46;font-weight:bold;">פירות וירקות (3)</div>
+              <div style="font-size:22px;font-weight:bold;color:#065F46;">${cat3Count}</div>
+            </td>
+            <td style="width:25%;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:10px;text-align:center;">
+              <div style="font-size:11px;color:#1E40AF;font-weight:bold;">חלב, קפואים ותבלינים (4–6)</div>
+              <div style="font-size:22px;font-weight:bold;color:#1E40AF;">${cat456Count}</div>
             </td>
           </tr>
         </table>
         <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 12px;margin-bottom:14px;">
           <b style="font-size:12px;color:#1B365D;">סטטוס מקורות:</b> ${srcList}
         </div>
-        <div style="font-size:13.5px;font-weight:bold;color:#1B365D;margin:0 0 8px 0;">התרעות אדומות מובילות וחדשות (עד 8):</div>
+        <div style="font-size:13.5px;font-weight:bold;color:#1B365D;margin:0 0 8px 0;">התרעות מובילות לפי סדר הקטגוריות (עד 8):</div>
         <table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:16px;">
           <thead>
             <tr style="background:#1B365D;color:#FFFFFF;">
               <th style="padding:7px 8px;border:1px solid #1B365D;font-size:11.5px;text-align:right;">תאריך</th>
-              <th style="padding:7px 8px;border:1px solid #1B365D;font-size:11.5px;text-align:right;">רמה</th>
+              <th style="padding:7px 8px;border:1px solid #1B365D;font-size:11.5px;text-align:right;">קטגוריה</th>
               <th style="padding:7px 8px;border:1px solid #1B365D;font-size:11.5px;text-align:right;">מקור</th>
               <th style="padding:7px 8px;border:1px solid #1B365D;font-size:11.5px;text-align:right;">מוצר ומפגע</th>
               <th style="padding:7px 8px;border:1px solid #1B365D;font-size:11.5px;text-align:right;">המלצה מוצעת</th>
@@ -359,18 +349,13 @@ function sendDailyDigest(isTest) {
   }
   const payload = JSON.parse(fetchRes.getContentText("UTF-8"));
   const alerts = payload.alerts || [];
-  const redAlerts = alerts.filter(a => Number(a.severity) === 1).sort((a, b) => (Number(a.priority_group || 7) - Number(b.priority_group || 7)) || String(b.date).localeCompare(String(a.date)));
+  const focusAlerts = alerts
+    .filter(a => Number(a.priority_group || 7) <= 6)
+    .sort((a, b) => (Number(a.priority_group || 7) - Number(b.priority_group || 7)) || String(b.date).localeCompare(String(a.date)));
 
   const nowMs = Date.now();
-  const ms48h = 48 * 60 * 60 * 1000;
   const ms24h = 24 * 60 * 60 * 1000;
-  const recentAlerts = alerts.filter(a => {
-    const m = String(a.date || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (!m) return false;
-    const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
-    return (nowMs - dt) <= ms48h;
-  });
-  const red24h = redAlerts.filter(a => {
+  const focus24h = focusAlerts.filter(a => {
     const m = String(a.date || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return false;
     const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
@@ -399,14 +384,14 @@ function sendDailyDigest(isTest) {
     const email = String(authVals[i][3] || "").trim();
     const mode = String(authVals[i][4] || "off").trim().toLowerCase();
     if (!email || email.indexOf("@") === -1) continue;
-    if (mode !== "daily" && mode !== "red_only") continue;
-    if (mode === "red_only" && !isTest && red24h.length === 0) continue;
+    if (mode !== "daily" && mode !== "red_only" && mode !== "focus_only") continue;
+    if ((mode === "red_only" || mode === "focus_only") && !isTest && focus24h.length === 0) continue;
 
     const confMap = confirmedByRole[role] || {};
-    const pendingRedCount = redAlerts.filter(a => !confMap[a.id]).length;
+    const pendingFocusCount = focusAlerts.filter(a => !confMap[a.id]).length;
     const subjectPrefix = isTest ? "[ניסיון] " : "";
-    const subject = subjectPrefix + "סיכום בוקר מערך התרעות מזון (" + todayStr + ") — " + redAlerts.length + " אדומות פעילות";
-    const htmlBody = buildDigestHtml(payload, role, name, pendingRedCount, redAlerts, recentAlerts, !!isTest);
+    const subject = subjectPrefix + "סיכום בוקר מערך התרעות מזון (" + todayStr + ") — " + focusAlerts.length + " התרעות בקטגוריות המיקוד";
+    const htmlBody = buildDigestHtml(payload, role, name, pendingFocusCount, focusAlerts, !!isTest);
 
     MailApp.sendEmail({
       to: email,
@@ -418,7 +403,7 @@ function sendDailyDigest(isTest) {
     appendLog(isTest ? "test_digest_sent" : "daily_digest_sent", role, "", "נשלח אל " + email, "ענן");
   }
 
-  return { ok: true, sent_to: sentTo, total_alerts: alerts.length, red_count: redAlerts.length };
+  return { ok: true, sent_to: sentTo, total_alerts: alerts.length, focus_count: focusAlerts.length };
 }
 
 function doGet() {

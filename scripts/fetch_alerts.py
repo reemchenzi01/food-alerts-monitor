@@ -1055,7 +1055,7 @@ def build_recommendation_he(alert: dict[str, Any]) -> str:
     if sensitive:
         return "עדיפות עליונה (אוכלוסייה רגישה / מזון תינוקות): בדיקה מיידית בש.ה.מ, היערכות דוברות ובחינת עצירת שחרור בהסגר."
     if sev == 1 and "מושחר" in brand:
-        return "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
+        return "התרעה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     if sev == 1 and haz == "ביולוגי":
         return "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
     if sev == 1 and haz == "אלרגני":
@@ -1826,8 +1826,8 @@ def main() -> None:
     if len(unique_alerts) < before_merge:
         print(f"Merged cross-source duplicates: {before_merge} -> {len(unique_alerts)} alerts", flush=True)
 
-    # Sort by Dorit priority group first, then severity, then newest date
-    unique_alerts.sort(key=lambda x: (x.get("priority_group", 7), x["severity"], -int((x.get("date") or "0000-00-00").replace("-", "")[:8] or "0")))
+    # Sort by Dorit priority group first, then newest date (category-first, no severity ranking)
+    unique_alerts.sort(key=lambda x: (x.get("priority_group", 7), -int((x.get("date") or "0000-00-00").replace("-", "")[:8] or "0")))
     unique_alerts = unique_alerts[:MAX_TOTAL_ALERTS]
 
     # Translate title & hazard_summary into Hebrew with persistent v2 cache (parallel for speed)

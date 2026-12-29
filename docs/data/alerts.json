@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-29T11:41:37Z",
-    "generated_at_il": "29/12/2026 13:41",
+    "generated_at_utc": "2026-12-29T13:47:03Z",
+    "generated_at_il": "29/12/2026 15:47",
     "mode": "phase1_deterministic",
     "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
     "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
     "counts": {
-      "total": 184,
+      "total": 183,
       "severity_1": 15,
-      "severity_2": 115,
+      "severity_2": 114,
       "severity_3": 54,
       "public_exposure": 3,
       "sensitive_pop": 1
@@ -46,7 +46,7 @@
         "code": "HK_CFS",
         "name_he": "הונג קונג",
         "status": "ok",
-        "count": 15,
+        "count": 14,
         "is_dorit_core": true
       },
       {
@@ -86,6 +86,68 @@
       }
     ],
     "runs_history": [
+      {
+        "run_at_il": "29/12/2026 15:47",
+        "run_at_utc": "2026-12-29T13:47:03Z",
+        "duration_sec": 18.1,
+        "status": "ok",
+        "total_alerts": 183,
+        "ok_sources": 10,
+        "total_sources": 10,
+        "new_translations": 5,
+        "sources": [
+          {
+            "code": "EU_RASFF",
+            "status": "ok",
+            "count": 35
+          },
+          {
+            "code": "US_FDA_LIVE",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "US_OPENFDA",
+            "status": "ok",
+            "count": 17
+          },
+          {
+            "code": "IE_FSAI",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "HK_CFS",
+            "status": "ok",
+            "count": 14
+          },
+          {
+            "code": "SG_SFA",
+            "status": "ok",
+            "count": 18
+          },
+          {
+            "code": "KR_MFDS",
+            "status": "ok",
+            "count": 10
+          },
+          {
+            "code": "FR_RAPPELCONSO",
+            "status": "ok",
+            "count": 30
+          },
+          {
+            "code": "UK_FSA",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "CA_CFIA",
+            "status": "ok",
+            "count": 3
+          }
+        ]
+      },
       {
         "run_at_il": "29/12/2026 13:41",
         "run_at_utc": "2026-12-29T11:41:37Z",
@@ -749,6 +811,47 @@
       "title_he": "Sugar Plum Sweetery מתנת הזהב Milk Chocolate Bueno שהוכרז שגוי אגוזי לוז בקבוצות ספציפיות של Sugar Plum Sweetery מתנת הזהב Milk Chocolate Bueno",
       "hazard_he": "התראת אלרגנים: Sugar Plum Sweetery The Golden Gift Milk Chocolate Bueno שהוכרז בצורה שגויה אגוזי לוז בקבוצות ספציפיות של Sugar Plum Sweetery The Golden Gift Milk Chocolate Bueno",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    },
+    {
+      "id": "FR_RAPPELCONSO:2026-12-0267",
+      "source_code": "FR_RAPPELCONSO",
+      "source_name_he": "צרפת",
+      "source_ref": "2026-12-0267",
+      "date": "2026-12-29",
+      "title_orig": "sans marque — gummies 30 mg thc, parfums fraise, myrtille et pomme",
+      "hazard_orig": "non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc.. présence de substance interdite",
+      "brand": "sans marque",
+      "manufacturer": "sans marque",
+      "category_orig": "produits sucrés",
+      "reporting_country_he": "צרפת",
+      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "origin_countries_orig": [
+        "France"
+      ],
+      "lot_info": "כל האצוות | non concerné",
+      "gtin": "",
+      "image_url": "https://rappel.conso.gouv.fr/image/e30c245c-53bb-4c57-a1ab-c73dd4ea6a67.jpg",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24500/interne",
+      "raw_class": "volontaire (sans arrêté préfectoral)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "priority_group": 3,
+      "priority_group_he": "פירות וירקות טריים",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": true,
+      "growing_region_he": "צרפת",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "FR_RAPPELCONSO"
+      ],
+      "title_he": "לא ממותג - 30 מ\"ג גומי THC, טעמי תות, אוכמניות ותפוחים",
+      "hazard_he": "אי התאמה של מוצרים עקב רמת THC גבוהה מדי המובילה לחריגת מינון הייחוס החריף של דלתא 9 THC. נוכחות של חומר אסור",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
       "id": "FR_RAPPELCONSO:2026-12-0278",
@@ -1717,47 +1820,6 @@
       "gtin": "3352430005290",
       "image_url": "https://rappel.conso.gouv.fr/image/fe826ea9-1454-4993-8b02-5bb26c0f90dc.jpg",
       "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24522/interne",
-      "raw_class": "volontaire (sans arrêté préfectoral)",
-      "hazard_type_he": "אלרגני",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
-      "priority_group": 4,
-      "priority_group_he": "גבינות ומוצרי חלב",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": true,
-      "growing_region_he": "צרפת",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "FR_RAPPELCONSO"
-      ],
-      "title_he": "fromagerie verdannet - גבינה לרקלט טבע עז פרוסה מעושנת punnet 500 גרם ls verdannet",
-      "hazard_he": "שגיאת תיוג. חומרים אלרגניים לא מסומנים",
-      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
-    },
-    {
-      "id": "FR_RAPPELCONSO:2026-12-0272",
-      "source_code": "FR_RAPPELCONSO",
-      "source_name_he": "צרפת",
-      "source_ref": "2026-12-0272",
-      "date": "2026-12-28",
-      "title_orig": "fromagerie verdannet — fromage pour raclette nature chevre fumee tranche barquette 500g ls verdannet",
-      "hazard_orig": "erreur d'étiquetage. substances allergisantes non déclarées",
-      "brand": "fromagerie verdannet",
-      "manufacturer": "fromagerie verdannet",
-      "category_orig": "lait et produits laitiers",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "צרפת (או מופץ בצרפת)",
-      "origin_countries_orig": [
-        "France"
-      ],
-      "lot_info": "13352430005297 | 01634583 | עדיף להשתמש לפני | 2027-02-04",
-      "gtin": "01634583",
-      "image_url": "https://rappel.conso.gouv.fr/image/992cf1e7-bfd5-403f-ad0c-c15f25e24dfc.jpg",
-      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24505/interne",
       "raw_class": "volontaire (sans arrêté préfectoral)",
       "hazard_type_he": "אלרגני",
       "severity": 2,
@@ -3765,6 +3827,47 @@
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
+      "id": "FR_RAPPELCONSO:2026-12-0266",
+      "source_code": "FR_RAPPELCONSO",
+      "source_name_he": "צרפת",
+      "source_ref": "2026-12-0266",
+      "date": "2026-12-29",
+      "title_orig": "sans marque, vrac — gummies 10 mg thc, parfums coca et ananas",
+      "hazard_orig": "présence de thc (delta-9-tétrahydrocannabinol) : denrée alimentaire contenant des cannabinoïdes, non autorisée à la vente.. présence de substance interdite",
+      "brand": "sans marque, vrac",
+      "manufacturer": "sans marque, vrac",
+      "category_orig": "produits sucrés",
+      "reporting_country_he": "צרפת",
+      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "origin_countries_orig": [
+        "France"
+      ],
+      "lot_info": "כל האצוות | non concerné",
+      "gtin": "",
+      "image_url": "https://rappel.conso.gouv.fr/image/34f72d66-396a-476e-b4cf-3c81c9e14940.jpg",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24499/interne",
+      "raw_class": "volontaire (sans arrêté préfectoral)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "צרפת",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "FR_RAPPELCONSO"
+      ],
+      "title_he": "לא ממותג, בתפזורת - 10 מ\"ג גומי THC, טעמי קולה ואננס",
+      "hazard_he": "נוכחות של THC (delta-9-tetrahydrocannabinol): מזון המכיל קנבינואידים, אינו מורשה למכירה. נוכחות של חומר אסור",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
       "id": "FR_RAPPELCONSO:2026-12-0281",
       "source_code": "FR_RAPPELCONSO",
       "source_name_he": "צרפת",
@@ -5567,47 +5670,6 @@
       "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
     },
     {
-      "id": "FR_RAPPELCONSO:2026-12-0245",
-      "source_code": "FR_RAPPELCONSO",
-      "source_name_he": "צרפת",
-      "source_ref": "2026-12-0245",
-      "date": "2026-12-24",
-      "title_orig": "evialis — tradicoq fit dem ini ini",
-      "hazard_orig": "teneur en aflatoxine b1 supérieure à la limite réglementaire dans une matière première utilisée dans la fabrication du produit.. aflatoxines",
-      "brand": "evialis",
-      "manufacturer": "evialis",
-      "category_orig": "aliments pour animaux d'élevage",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "צרפת (או מופץ בצרפת)",
-      "origin_countries_orig": [
-        "France"
-      ],
-      "lot_info": "47612040060001 | עדיף להשתמש לפני | 2027-08-31",
-      "gtin": "",
-      "image_url": "https://rappel.conso.gouv.fr/image/d939ed29-2709-4e82-b3c8-f0ae06d8d6d4.jpg",
-      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24478/interne",
-      "raw_class": "volontaire (sans arrêté préfectoral)",
-      "hazard_type_he": "כימי",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "צרפת",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "FR_RAPPELCONSO"
-      ],
-      "title_he": "evialis - tradicoq fit demi ini ini",
-      "hazard_he": "תכולת אפלטוקסין b1 גבוהה מהמגבלה הרגולטורית בחומר גלם המשמש לייצור המוצר. אפלטוקסינים",
-      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
-    },
-    {
       "id": "CA_CFIA:83184",
       "source_code": "CA_CFIA",
       "source_name_he": "קנדה",
@@ -5769,6 +5831,47 @@
       ],
       "title_he": "שקדים אלרגניים לא מוזכרים על התווית של קינוח קפוא מבלגיה",
       "hazard_he": "הודעת התראה | רְצִינִי",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    },
+    {
+      "id": "US_FDA_LIVE:51ef2c17abff",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "51ef2c17abff",
+      "date": "2026-12-22",
+      "title_orig": "Superior Foods Company Issues Allergy Alert on Undeclared Egg in Hy-Vee Brand Ranch Dip",
+      "hazard_orig": "Superior Foods Company Issues Allergy Alert on Undeclared Egg in Hy-Vee Brand Ranch Dip U.S. Food and Drug Administration (.gov)",
+      "brand": "Superior Foods Company",
+      "manufacturer": "Superior Foods Company",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxObjdMeGlOZkFKMWszbHBBdTljTmFfWlE4eUtXYnVjVTZuRldPX24tb0p6WnR3dThodTB0MEZJV3VXanRaU0ZLN0JJVHNpX1lrV3M0ZUpXeXhpOWZJckRNNTgzVXZ4dWh6alVoZ1ZfejRZUjU4MVR3bjZ6dUJQcVlRdXBPdVVUX0ZmVzRKRXFHSWxacXRlZUZndnJZZl82NGx0ZjNiUW1oTm9XQXhIUkhIaVlPRHNkR2hZWVp5eEtmSUt5T19VOG1kS2V1NHZ4bW5BSDhuQ1cyTFplcGVmNENHMG9KZw?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "אלרגני",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "ארצות הברית",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "US_FDA_LIVE"
+      ],
+      "title_he": "חברת סופיריור פודס מנפיקה התראת אלרגיה על ביצה לא מסומנת בטבילת ה-Hy-Vee Brand Ranch",
+      "hazard_he": "חברת Superior Foods מנפיקה התראת אלרגיה על ביצה לא מסומנת ב-Hy-Vee Brand Ranch Dip, מנהל המזון והתרופות האמריקאי (.gov)",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
@@ -6433,47 +6536,6 @@
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
-      "id": "HK_CFS:536c44047159",
-      "source_code": "HK_CFS",
-      "source_name_he": "הונג קונג",
-      "source_ref": "536c44047159",
-      "date": "2026-12-16",
-      "title_orig": "CFS urges public not to consume batch of prepackaged frozen coral clams",
-      "hazard_orig": "CFS urges public not to consume batch of prepackaged frozen coral clams",
-      "brand": "ראה כותרת",
-      "manufacturer": "ראה מקור",
-      "category_orig": "food alert",
-      "reporting_country_he": "הונג קונג",
-      "origin_country_he": "הונג קונג (או מיובא)",
-      "origin_countries_orig": [
-        "Hong Kong"
-      ],
-      "lot_info": "ראה קישור מקור",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE01S3VjMF9oN21wMWZBYWNHQlYyYTM5ZFpiMVBHQVdZUU5aVVUwMV9nb1VvZW5TMDlkRlJOc25qZGNTQXZrMjBCUWUzc3JsREtraFNjZWNWdGxtcE9NbVZMRnFKQTEwM1U?oc=5",
-      "raw_class": "CFS Live",
-      "hazard_type_he": "סימון ואיכות",
-      "severity": 3,
-      "severity_he": "צהוב — אופק",
-      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "הונג קונג",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "HK_CFS"
-      ],
-      "title_he": "CFS קורא לציבור לא לצרוך אצווה של צדפות אלמוגים קפואות ארוזות מראש",
-      "hazard_he": "CFS קורא לציבור לא לצרוך אצווה של צדפות אלמוגים קפואות ארוזות מראש",
-      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
-    },
-    {
       "id": "UK_FSA:FSA-AA-60-2026",
       "source_code": "UK_FSA",
       "source_name_he": "בריטניה",
@@ -6718,47 +6780,6 @@
       "title_he": "Iyasa Holistics LLC מבצעת ריקול של 8 אונקיות של אבקת עלי נים אורגני (חלקה מס' 25247) עקב סיכון אפשרי לבריאות סלמונלה",
       "hazard_he": "Iyasa Holistics LLC מבצעת ריקול של אבקת עלי נים אורגנית בנפח 8 אונקיות (חלקה מס' 25247) עקב סיכון אפשרי לבריאות סלמונלה, מנהל המזון והתרופות האמריקאי (.gov)",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
-    },
-    {
-      "id": "US_FDA_LIVE:3021a16582e1",
-      "source_code": "US_FDA_LIVE",
-      "source_name_he": "FDA — פרסומים שוטפים",
-      "source_ref": "3021a16582e1",
-      "date": "2026-12-10",
-      "title_orig": "Nuwati Herbals Recalls Toxaway Tea Because of Possible Health Risk",
-      "hazard_orig": "Nuwati Herbals Recalls Toxaway Tea Because of Possible Health Risk U.S. Food and Drug Administration (.gov)",
-      "brand": "Nuwati Herbals",
-      "manufacturer": "Nuwati Herbals",
-      "category_orig": "food recall (live)",
-      "reporting_country_he": "ארצות הברית",
-      "origin_country_he": "ארצות הברית",
-      "origin_countries_orig": [
-        "United States"
-      ],
-      "lot_info": "ראה פירוט אצוות בקישור",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb1NkVDNhNTB2TnZlMDg4bVF2NktGdVNBWkRqdUhPY3BSUVVIRldSSnN3cnhVMHhuSFo0eVU0cjNibzBWbW5WU00zNTNja2JFOW5VVXFYNGNrT19SUl9lRC1JaTNaY1pWV25LeXNCWURjOWxCSmxYa08wS3o4QXotei0yWnFfbWtON2dqdHBXdjFNbGdhNVNXeks3RHNUcmZHNEFBZXJvbjY5cTR0OS1BU2ZvNDlQQVN1aF9mMF8xRWhmUVJJVFpTQTE2SQ?oc=5",
-      "raw_class": "FDA Live (אינדקס שוטף)",
-      "hazard_type_he": "סימון ואיכות",
-      "severity": 3,
-      "severity_he": "צהוב — אופק",
-      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "ארצות הברית",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "US_FDA_LIVE"
-      ],
-      "title_he": "Nuwati Herbals מנפיקה הזכרת מזון עבור תה Toxaway בגלל סיכון בריאותי אפשרי",
-      "hazard_he": "Nuwati Herbals מבצעת ריקול של תה Toxaway בגלל סיכון בריאותי אפשרי מנהל המזון והתרופות האמריקאי (.gov)",
-      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
       "id": "US_OPENFDA:100259",

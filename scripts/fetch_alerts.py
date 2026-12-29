@@ -15,6 +15,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
@@ -71,7 +72,7 @@ HEADERS = {
     "Accept": "application/json, application/xml, text/xml, */*",
 }
 
-MAX_NEW_TRANSLATIONS = 380
+MAX_NEW_TRANSLATIONS = 460
 MAX_TOTAL_ALERTS = 280
 
 COUNTRY_HE = {
@@ -255,7 +256,7 @@ PRODUCE_KW = (
     "orange", "lemon", "lime", "melon", "watermelon", "avocado", "mango",
     "banana", "potato", "onion", "garlic", "carrot", "broccoli", "cauliflower",
     "cabbage", "celery", "peach", "plum", "cherry", "kiwi", "pomegranate",
-    "fig", "date", "fresh herb", "fruit", "vegetable", "produce", "légume",
+    "fig", "medjool date", "dried dates", "fresh dates", "deglet", "fresh herb", "fruit", "vegetable", "fresh produce", "légume",
     "legume", "fruits", "salade", "tomate", "pomme", "poire", "fraise",
     "농산물", "과일", "채소",
 )
@@ -440,7 +441,7 @@ def classify_priority_group(combined_text: str, brand: str = "", category_orig: 
         and "pepperoni" not in low
     ):
         pg = 6
-    elif any(re.search(rf"(?<![a-z]){re.escape(pk)}(?![a-z])", low) if len(pk) <= 5 and pk.isascii() else pk in low for pk in PRODUCE_KW):
+    elif any(re.search(rf"(?<![a-z]){re.escape(pk)}(?![a-z])", low) if pk.isascii() else pk in low for pk in PRODUCE_KW):
         pg = 3
     elif any(dk in low for dk in DAIRY_CHEESE_KW):
         pg = 4
@@ -569,6 +570,313 @@ def save_cache(cache: dict[str, str]) -> None:
     CACHE_JSON.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+SOURCE_LANG_MAP = {
+    "FR_RAPPELCONSO": "fr",
+    "KR_MFDS": "ko",
+}
+
+_PROTECT_TERMS = (
+    "Walnut Whip",
+    "KitKat",
+    "Kit Kat",
+    "Kinder",
+    "Toblerone",
+    "Milka",
+    "Haribo",
+    "Biscoff",
+    "Nutella",
+    "Pringles",
+    "Doritos",
+    "Cheetos",
+    "Snickers",
+    "Twix",
+    "Oreo",
+    "Cheerios",
+)
+
+
+def prepare_text_for_translation(text: str, sl: str) -> tuple[str, dict[str, str]]:
+    s = (text or "").strip()
+    placeholders: dict[str, str] = {}
+    if sl == "en":
+        for idx, term in enumerate(_PROTECT_TERMS):
+            pat = re.compile(rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z0-9])", re.I)
+            if pat.search(s):
+                token = f"ZXQPT{idx}QXZ"
+                placeholders[token] = term
+                s = pat.sub(token, s)
+        s = re.sub(r"\bvoluntarily\s+recalls\b", "issues voluntary food recall for", s, flags=re.I)
+        s = re.sub(r"\brecalls\b", "issues food recall for", s, flags=re.I)
+        s = re.sub(r"\brecalling\b", "issuing food recall for", s, flags=re.I)
+        s = re.sub(r"\brecalled\b", "subject to food recall", s, flags=re.I)
+        s = re.sub(r"\bBest\s+by\s+Date\b", "Best before", s, flags=re.I)
+        s = re.sub(r"\b(\d+)\s*CT\b", r"\1 units", s, flags=re.I)
+        s = re.sub(r"\bBulk\s+(\d+)\s*units\b", r"pack of \1 units", s, flags=re.I)
+    return s, placeholders
+
+
+def postprocess_hebrew(text: str, placeholders: dict[str, str]) -> str:
+    s = (text or "").strip()
+    for token, orig in placeholders.items():
+        s = re.sub(re.escape(token), orig, s, flags=re.I)
+    repls = (
+        (r"נזכרת\s+ב(?=\S)", "מבצעת ריקול של "),
+        (r"נזכר\s+ב(?=\S)", "מבצעת ריקול של "),
+        (r"מנפיקה\s+החזרת\s+מזון\s+מרצון\s+עבור", "מבצעת ריקול יזום של "),
+        (r"מנפיק\s+החזרת\s+מזון\s+מרצון\s+עבור", "מבצעת ריקול יזום של "),
+        (r"מנפיקה\s+זכירת\s+מזון\s+מרצון\s+ל", "מבצעת ריקול יזום של "),
+        (r"מנפיקה\s+החזרה\s+מרצון\s+על", "מבצעת ריקול יזום של "),
+        (r"מנפיקה\s+ריקול\s+מרצון\s+של", "מבצעת ריקול יזום של "),
+        (r"מנפיקה\s+החזרת\s+מזון\s+עבור", "מבצעת ריקול של "),
+        (r"מנפיק\s+החזרת\s+מזון\s+עבור", "מבצעת ריקול של "),
+        (r"מנפיקה\s+ריקול\s+מזון\s+עבור", "מבצעת ריקול של "),
+        (r"מנפיק\s+ריקול\s+מזון\s+עבור", "מבצעת ריקול של "),
+        (r"מנפיקים\s+ריקול\s+מזון\s+עבור", "מבצעים ריקול של "),
+        (r"מבצעת\s+ריקול\s+ל(?:\s+|(?=\S))", "מבצעת ריקול של "),
+        (r"זכירת\s+מזון", "ריקול מזון"),
+        (r"זכירה\s+של", "ריקול של"),
+        (r"בכפוף\s+להחזרת\s+מזון", "בהחזרה יזומה (ריקול)"),
+        (r"הנתונים\s+להחזרת\s+מזון", "בהחזרה יזומה (ריקול)"),
+        (r"הכפופות\s+להחזרת\s+מזון", "שבהחזרה יזומה"),
+        (r"הכפוף\s+להחזרת\s+מזון", "שבהחזרה יזומה"),
+        (r"ביסקוויטים\s+נזכרים", "ביסקוויטים בהחזרה יזומה"),
+        (r"מוצרים\s+נזכרים", "מוצרים בהחזרה יזומה"),
+        (r"נוצר\s+כריך\s+טרי,\s*ארוחת\s+בוקר", "כריך ארוחת בוקר (Created Fresh)"),
+        (r"שוטי\s+אגוז", "חטיף Walnut Whip"),
+        (r"שוט\s+אגוז", "חטיף Walnut Whip"),
+        (r"לא\s+מוכרזת", "לא מסומנת"),
+        (r"לא\s+מוכרזים", "לא מסומנים"),
+        (r"לא\s+מוכרז", "לא מסומן"),
+        (r"(\d+)\s*קראט", r"\1 יח'"),
+        (r"הכי\s+טוב\s+לפי\s+תאריך", "עדיף לפני"),
+        (r"הכי\s+טוב\s+עד\s+תאריך", "עדיף לפני"),
+        (r"הטוב\s+ביותר\s+לפי\s+תאריך", "עדיף לפני"),
+        (r"יריות\s+במבוק", "נצרי במבוק"),
+    )
+    for pat, repl in repls:
+        s = re.sub(pat, repl, s)
+    s = re.sub(r"\bWalnut Whip\s+Walnut Whip\b", "Walnut Whip", s, flags=re.I)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    return s
+
+
+def _translation_cache_key(sl: str, short_t: str) -> str:
+    return hashlib.sha256(f"v2|{sl}|{short_t}".encode("utf-8")).hexdigest()[:16]
+
+
+def _norm_ascii(s: str) -> str:
+    if not s:
+        return ""
+    decomposed = unicodedata.normalize("NFKD", str(s))
+    stripped = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+    return re.sub(r"\s+", " ", stripped).strip().lower()
+
+
+_STOPWORDS = {
+    "recall", "recalls", "recalled", "undeclared", "unlabelled", "unlabeled",
+    "presence", "pack", "packs", "product", "products", "food", "foods",
+    "alert", "alerts", "due", "because", "possible", "potential",
+    "contamination", "contaminated", "contains", "batch", "batches", "certain",
+    "allergy", "allergen", "issues", "voluntarily", "company", "inc", "ltd",
+    "llc", "corp", "brand", "with", "from", "the", "and", "for", "not", "may",
+    "contain", "update", "extension", "notice", "warning", "market",
+    "withdrawal", "safety", "public", "health", "risk", "number", "item",
+    "items", "various", "selected", "affected", "issue", "issuing",
+}
+
+_GENERIC_BRAND_PLACEHOLDERS = {
+    "", "ראה כותרת", "לא צוין", "מושחר בפורטל האירופי", "ראה מקור",
+}
+
+
+def _content_tokens(text: str) -> set[str]:
+    norm = _norm_ascii(text)
+    words = re.findall(r"[a-z0-9]{3,}", norm)
+    return {w for w in words if w not in _STOPWORDS and not w.isdigit()}
+
+
+def _parse_iso_dt(date_str: str) -> datetime | None:
+    try:
+        return datetime.strptime((date_str or "")[:10], "%Y-%m-%d")
+    except Exception:
+        return None
+
+
+_GENERIC_OVERLAP_IGNORE = {
+    "salmonella", "listeria", "infantis", "monocytogenes", "coli", "botulinum",
+    "aflatoxin", "ochratoxin", "histamine", "pesticide", "pesticides",
+    "chicken", "beef", "pork", "meat", "fish", "egg", "eggs", "milk", "cheese",
+    "frozen", "fresh", "raw", "dried", "organic", "sauce", "cream", "butter",
+    "cat", "dog", "pet", "poultry", "water", "juice", "oil", "flour", "sugar",
+}
+
+
+def _alerts_match_cross_source(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    if a.get("source_code") == b.get("source_code"):
+        return False
+    if a.get("hazard_type_he") != b.get("hazard_type_he"):
+        return False
+    da, db = _parse_iso_dt(a.get("date", "")), _parse_iso_dt(b.get("date", ""))
+    if da and db and abs((da - db).days) > 21:
+        return False
+
+    ta = _content_tokens(a.get("title_orig", ""))
+    tb = _content_tokens(b.get("title_orig", ""))
+    inter = ta & tb
+
+    gba = _norm_ascii(a.get("matched_global_brand", ""))
+    gbb = _norm_ascii(b.get("matched_global_brand", ""))
+    if gba and gba == gbb and len(inter) >= 1:
+        # Exclude trivial match where the only shared token IS the brand name itself
+        non_brand_inter = {tok for tok in inter if tok not in gba}
+        if non_brand_inter:
+            return True
+
+    ba = str(a.get("brand") or "").strip()
+    bb = str(b.get("brand") or "").strip()
+    if ba not in _GENERIC_BRAND_PLACEHOLDERS and bb not in _GENERIC_BRAND_PLACEHOLDERS:
+        if _norm_ascii(ba) == _norm_ascii(bb) and len(inter) >= 2:
+            return True
+
+    specific_inter = {tok for tok in inter if tok not in _GENERIC_OVERLAP_IGNORE}
+    if ta and tb and len(inter) >= 3 and len(specific_inter) >= 2:
+        overlap = len(inter) / min(len(ta), len(tb))
+        if overlap >= 0.65:
+            return True
+    return False
+
+
+def merge_cross_source_alerts(alerts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    n = len(alerts)
+    parent = list(range(n))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(x: int, y: int) -> None:
+        rx, ry = find(x), find(y)
+        if rx != ry:
+            parent[ry] = rx
+
+    for i in range(n):
+        for j in range(i + 1, n):
+            if _alerts_match_cross_source(alerts[i], alerts[j]):
+                union(i, j)
+
+    groups: dict[int, list[dict[str, Any]]] = {}
+    for idx, a in enumerate(alerts):
+        groups.setdefault(find(idx), []).append(a)
+
+    merged: list[dict[str, Any]] = []
+    for cluster in groups.values():
+        if len(cluster) == 1:
+            one = dict(cluster[0])
+            one["also_reported_by"] = []
+            one["all_source_codes"] = [one["source_code"]]
+            merged.append(one)
+            continue
+
+        cluster.sort(
+            key=lambda x: (
+                0 if x.get("source_code") in DORIT_CORE_SOURCES else 1,
+                0 if x.get("image_url") else 1,
+                int(x.get("severity") or 3),
+                int(x.get("priority_group") or 7),
+                -len(str(x.get("title_orig") or "")),
+            )
+        )
+        primary = dict(cluster[0])
+        min_sev = min(int(x.get("severity") or 3) for x in cluster)
+        if min_sev < int(primary.get("severity") or 3):
+            primary["severity"] = min_sev
+            primary["severity_he"] = (
+                "אדום — קריטי" if min_sev == 1 else ("כתום — בינוני" if min_sev == 2 else "צהוב — אופק")
+            )
+        min_pg = min(int(x.get("priority_group") or 7) for x in cluster)
+        if min_pg < int(primary.get("priority_group") or 7):
+            primary["priority_group"] = min_pg
+            primary["priority_group_he"] = PRIORITY_GROUP_LABELS[min_pg]
+
+        also: list[dict[str, Any]] = []
+        seen_src_codes = {primary["source_code"]}
+        for sib in cluster[1:]:
+            if not primary.get("image_url") and sib.get("image_url"):
+                primary["image_url"] = sib["image_url"]
+            if not primary.get("gtin") and sib.get("gtin"):
+                primary["gtin"] = sib["gtin"]
+            sc = sib.get("source_code", "")
+            if sc and sc not in seen_src_codes:
+                seen_src_codes.add(sc)
+                also.append({
+                    "source_code": sc,
+                    "source_name_he": sib.get("source_name_he", sc),
+                    "source_url": sib.get("source_url", ""),
+                    "date": sib.get("date", ""),
+                    "title_orig": sib.get("title_orig", ""),
+                })
+        primary["also_reported_by"] = also
+        primary["all_source_codes"] = [primary["source_code"], *[s["source_code"] for s in also]]
+        merged.append(primary)
+    return merged
+
+
+def clean_openfda_product(prod: str) -> str:
+    raw = strip_html(prod or "")
+    s = raw
+    s = re.sub(r"\bItem\s*#?\s*[\w\-]+", " ", s, flags=re.I)
+    s = re.sub(r"\b\d+/\d+\s*(?:CT|CS|PK|OZ|LB)\b", " ", s, flags=re.I)
+    s = re.sub(r"\bBulk\s+\d+\s*(?:CT|CS|PK)\b", " ", s, flags=re.I)
+    s = re.sub(r"\b(?:Best\s+by|Use\s+by|Sell\s+by|Exp(?:iration)?)\s*(?:Date)?[:\s].*$", " ", s, flags=re.I)
+    s = re.sub(r"\bUPC[:\s#]*[\d\-\s]+", " ", s, flags=re.I)
+    s = re.sub(r"\bCase\s+\d+.*$", " ", s, flags=re.I)
+    s = re.sub(r"\bNet\s+Wt\.?.*$", " ", s, flags=re.I)
+    s = re.sub(r"\bKeep\s+(?:refrigerated|frozen).*$", " ", s, flags=re.I)
+    s = re.sub(r"\bDistributed\s+by.*$", " ", s, flags=re.I)
+    s = re.sub(r"\bPackaged\s+in.*$", " ", s, flags=re.I)
+    s = re.sub(r"\bManufactured\s+(?:by|for).*$", " ", s, flags=re.I)
+    s = re.sub(r"[,;:\-\s]+$", "", s)
+    s = re.sub(r"^\s*[,;:\-]+", "", s)
+    s = re.sub(r"\s*,\s*,+", ", ", s)
+    s = re.sub(r"\s{2,}", " ", s).strip(" ,;:-")
+    if len(s) < 6:
+        return raw[:100].strip()
+    return s
+
+
+def _summarize_openfda_group_title(clean_prods: list[str]) -> str:
+    unique_p: list[str] = []
+    seen_p: set[str] = set()
+    for p in clean_prods:
+        k = p.lower()
+        if k not in seen_p:
+            seen_p.add(k)
+            unique_p.append(p)
+    if not unique_p:
+        return "מוצר מזון"
+    if len(unique_p) == 1:
+        return unique_p[0][:100]
+    split_words = [p.split() for p in unique_p]
+    prefix_words: list[str] = []
+    for col in zip(*split_words):
+        if len({w.lower() for w in col}) == 1:
+            prefix_words.append(col[0])
+        else:
+            break
+    if len(prefix_words) >= 3:
+        plen = len(prefix_words)
+        suffixes = [" ".join(ws[plen:]) for ws in split_words if len(ws) > plen]
+        prefix = " ".join(prefix_words).strip(" ,;:-")
+        if suffixes:
+            joined = f"{prefix} ({', '.join(suffixes[:3])})"
+            if len(joined) <= 105:
+                return joined
+        return prefix[:95]
+    return unique_p[0][:95]
+
+
 class Translator:
     def __init__(self) -> None:
         self.cache = load_cache()
@@ -576,7 +884,7 @@ class Translator:
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": HEADERS["User-Agent"]})
 
-    def to_he(self, text: str) -> str:
+    def to_he(self, text: str, sl: str = "en") -> str:
         clean = (text or "").strip()
         if not clean:
             return ""
@@ -585,20 +893,21 @@ class Translator:
         if he_chars > len(clean) * 0.4:
             return clean
         clean_short = clean[:480]
-        h = hashlib.sha256(clean_short.encode("utf-8")).hexdigest()[:16]
+        h = _translation_cache_key(sl, clean_short)
         if h in self.cache:
             return self.cache[h]
         if self.new_calls >= MAX_NEW_TRANSLATIONS:
             return clean_short
+        prep, placeholders = prepare_text_for_translation(clean_short, sl)
         try:
             resp = self.session.get(
                 "https://translate.googleapis.com/translate_a/single",
                 params={
                     "client": "gtx",
-                    "sl": "auto",
-                    "tl": "iw",
+                    "sl": sl,
+                    "tl": "he",
                     "dt": "t",
-                    "q": clean_short,
+                    "q": prep,
                 },
                 timeout=6,
             )
@@ -607,9 +916,10 @@ class Translator:
                 data = resp.json()
                 translated = "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
                 if translated:
-                    self.cache[h] = translated
+                    polished = postprocess_hebrew(translated, placeholders)
+                    self.cache[h] = polished
                     time.sleep(0.12)
-                    return translated
+                    return polished
         except Exception:
             pass
         return clean_short
@@ -783,6 +1093,8 @@ def fetch_fda_live() -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
     def _is_food_item(text: str) -> bool:
         low = text.lower()
+        if any(pk in low for pk in ("pet food", "dog food", "cat food", "animal feed")):
+            return False
         if any(k in low for k in skip_non_food) and not any(w in low for w in food_keep):
             return False
         return True
@@ -872,33 +1184,81 @@ def fetch_fda_live() -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
 
 def fetch_openfda() -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    url = "https://api.fda.gov/food/enforcement.json?sort=report_date:desc&limit=25"
+    url = "https://api.fda.gov/food/enforcement.json?sort=report_date:desc&limit=40"
     resp = request_with_retry("GET", url, headers=HEADERS, timeout=18)
     items = resp.json().get("results", [])
-    alerts = []
+
+    def _class_rank(cls_str: str) -> int:
+        c = (cls_str or "").lower()
+        if "class i" in c and "class ii" not in c and "class iii" not in c:
+            return 1
+        if "class ii" in c and "class iii" not in c:
+            return 2
+        if "class iii" in c:
+            return 3
+        return 4
+
+    grouped: dict[str, list[dict[str, Any]]] = {}
     for it in items:
-        ref = str(it.get("recall_number") or it.get("event_id") or "")
+        ref = str(it.get("recall_number") or it.get("event_id") or "").strip()
         if not ref:
             continue
-        firm = (it.get("recalling_firm") or "לא צוין").strip()
-        prod = strip_html(it.get("product_description") or "")[:200]
-        reason = strip_html(it.get("reason_for_recall") or "")[:240]
-        classification = (it.get("classification") or "").strip()
-        country = (it.get("country") or "United States").strip()
         event_id = str(it.get("event_id") or "").strip()
-        code_info = strip_html(it.get("code_info") or "")[:180]
+        firm = (it.get("recalling_firm") or "לא צוין").strip()
+        reason = strip_html(it.get("reason_for_recall") or "")[:240]
+        rdate = parse_date_iso(it.get("report_date", ""))
+        gkey = f"EV:{event_id}" if event_id else f"FB:{firm.lower()}|{reason[:80].lower()}|{rdate}"
+        grouped.setdefault(gkey, []).append(it)
+
+    alerts = []
+    for gkey, rows in grouped.items():
+        first = rows[0]
+        firm = (first.get("recalling_firm") or "לא צוין").strip()
+        event_id = str(first.get("event_id") or "").strip()
+        ref = str(event_id or first.get("recall_number") or "")
+        if len(rows) == 1:
+            ref = str(first.get("recall_number") or event_id)
+        reason = strip_html(first.get("reason_for_recall") or "")[:240]
+        country = (first.get("country") or "United States").strip()
+        rdate = max(parse_date_iso(r.get("report_date", "")) for r in rows)
+        best_cls_str = min((str(r.get("classification") or "").strip() for r in rows), key=_class_rank)
+
+        clean_prods = [clean_openfda_product(r.get("product_description") or "") for r in rows]
+        summary_prod = _summarize_openfda_group_title(clean_prods)
+        title_orig = f"{firm} — {summary_prod}"
+
+        lot_parts: list[str] = []
+        seen_lots: set[str] = set()
+        for r, cp in zip(rows, clean_prods):
+            rnum = str(r.get("recall_number") or "").strip()
+            ci = strip_html(r.get("code_info") or "")[:100]
+            part = f"{rnum}: {cp[:45]}" if len(rows) > 1 else (ci or "לא צוין")
+            if len(rows) > 1 and ci:
+                part += f" [{ci[:45]}]"
+            if part not in seen_lots:
+                seen_lots.add(part)
+                lot_parts.append(part)
+        lot_info = " | ".join(lot_parts)[:260] or "לא צוין"
+
         src_url = (
             f"https://www.accessdata.fda.gov/scripts/ires/?Event={event_id}"
             if event_id else "https://open.fda.gov/apis/food/enforcement/"
         )
-        cls = classify_alert(f"{prod} {reason}", "US_OPENFDA", source_class=classification, brand=firm, origin_country_he=translate_country(country))
+        cls_text = f"{' '.join(clean_prods)} {reason}"
+        cls = classify_alert(
+            cls_text,
+            "US_OPENFDA",
+            source_class=best_cls_str,
+            brand=firm,
+            origin_country_he=translate_country(country),
+        )
         alerts.append({
             "id": f"US_OPENFDA:{ref}",
             "source_code": "US_OPENFDA",
             "source_name_he": "FDA — דוחות אכיפה",
             "source_ref": ref,
-            "date": parse_date_iso(it.get("report_date", "")),
-            "title_orig": f"{firm} — {prod[:110]}",
+            "date": rdate,
+            "title_orig": title_orig,
             "hazard_orig": reason,
             "brand": firm,
             "manufacturer": firm,
@@ -906,11 +1266,12 @@ def fetch_openfda() -> tuple[list[dict[str, Any]], dict[str, Any]]:
             "reporting_country_he": "ארצות הברית",
             "origin_country_he": translate_country(country),
             "origin_countries_orig": [country],
-            "lot_info": code_info or "לא צוין",
+            "lot_info": lot_info,
             "gtin": "",
             "image_url": "",
             "source_url": src_url,
-            "raw_class": classification,
+            "raw_class": best_cls_str,
+            "sku_count": len(rows),
             **cls,
         })
     return alerts, {"code": "US_OPENFDA", "name_he": "FDA — דוחות אכיפה", "status": "ok", "count": len(alerts)}
@@ -1451,7 +1812,7 @@ def main() -> None:
         print(f"ERROR: Only {ok_sources}/{len(fetchers)} sources succeeded — exiting with code 2 for retry.", flush=True)
         sys.exit(2)
 
-    # Deduplicate by id
+    # Deduplicate by id, then merge cross-source duplicates into unified alerts
     seen: set[str] = set()
     unique_alerts: list[dict[str, Any]] = []
     for a in all_alerts:
@@ -1460,16 +1821,22 @@ def main() -> None:
         seen.add(a["id"])
         unique_alerts.append(a)
 
+    before_merge = len(unique_alerts)
+    unique_alerts = merge_cross_source_alerts(unique_alerts)
+    if len(unique_alerts) < before_merge:
+        print(f"Merged cross-source duplicates: {before_merge} -> {len(unique_alerts)} alerts", flush=True)
+
     # Sort by Dorit priority group first, then severity, then newest date
     unique_alerts.sort(key=lambda x: (x.get("priority_group", 7), x["severity"], -int((x.get("date") or "0000-00-00").replace("-", "")[:8] or "0")))
     unique_alerts = unique_alerts[:MAX_TOTAL_ALERTS]
 
-    # Translate title & hazard_summary into Hebrew with persistent cache (parallel for speed)
+    # Translate title & hazard_summary into Hebrew with persistent v2 cache (parallel for speed)
     from concurrent.futures import ThreadPoolExecutor, as_completed
     tr = Translator()
-    pending_texts: list[str] = []
-    seen_txt: set[str] = set()
+    pending_items: list[tuple[str, str, str]] = []
+    seen_keys: set[str] = set()
     for a in unique_alerts:
+        sl = SOURCE_LANG_MAP.get(a.get("source_code", ""), "en")
         for field in ("title_orig", "hazard_orig"):
             txt = (a.get(field) or "").strip()
             if not txt:
@@ -1478,21 +1845,22 @@ def main() -> None:
             if he_chars > len(txt) * 0.4:
                 continue
             short_t = txt[:480]
-            h = hashlib.sha256(short_t.encode("utf-8")).hexdigest()[:16]
-            if h not in tr.cache and h not in seen_txt:
-                seen_txt.add(h)
-                pending_texts.append(short_t)
+            h = _translation_cache_key(sl, short_t)
+            if h not in tr.cache and h not in seen_keys:
+                seen_keys.add(h)
+                pending_items.append((h, sl, short_t))
 
-    to_fetch = pending_texts[:MAX_NEW_TRANSLATIONS]
+    to_fetch = pending_items[:MAX_NEW_TRANSLATIONS]
     if to_fetch:
-        print(f"Translating {len(to_fetch)} unique text(s) to Hebrew...", flush=True)
+        print(f"Translating {len(to_fetch)} unique text(s) to Hebrew (v2)...", flush=True)
 
-        def _translate_one(t: str) -> tuple[str, str | None]:
-            h_key = hashlib.sha256(t.encode("utf-8")).hexdigest()[:16]
+        def _translate_one(item: tuple[str, str, str]) -> tuple[str, str | None]:
+            h_key, sl, t = item
+            prep, placeholders = prepare_text_for_translation(t, sl)
             try:
                 r = requests.get(
                     "https://translate.googleapis.com/translate_a/single",
-                    params={"client": "gtx", "sl": "auto", "tl": "iw", "dt": "t", "q": t},
+                    params={"client": "gtx", "sl": sl, "tl": "he", "dt": "t", "q": prep},
                     headers={"User-Agent": HEADERS["User-Agent"]},
                     timeout=6,
                 )
@@ -1500,14 +1868,14 @@ def main() -> None:
                     data = r.json()
                     out = "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
                     if out:
-                        return h_key, out
+                        return h_key, postprocess_hebrew(out, placeholders)
             except Exception:
                 pass
             return h_key, None
 
         done = 0
         with ThreadPoolExecutor(max_workers=6) as pool:
-            futs = [pool.submit(_translate_one, t) for t in to_fetch]
+            futs = [pool.submit(_translate_one, it) for it in to_fetch]
             for fut in as_completed(futs):
                 hk, val = fut.result()
                 done += 1
@@ -1519,11 +1887,15 @@ def main() -> None:
         tr.new_calls = len(to_fetch)
 
     for a in unique_alerts:
+        sl = SOURCE_LANG_MAP.get(a.get("source_code", ""), "en")
         for src_f, dst_f in (("title_orig", "title_he"), ("hazard_orig", "hazard_he")):
             txt = (a.get(src_f) or "").strip()
             short_t = txt[:480]
-            h = hashlib.sha256(short_t.encode("utf-8")).hexdigest()[:16]
-            a[dst_f] = tr.cache.get(h, short_t)
+            h = _translation_cache_key(sl, short_t)
+            cached = tr.cache.get(h, short_t)
+            a[dst_f] = postprocess_hebrew(cached, {}) if h in tr.cache else cached
+        if int(a.get("sku_count") or 1) > 1 and "פריטים באירוע" not in a["title_he"]:
+            a["title_he"] = f"{a['title_he']} ({int(a['sku_count'])} פריטים באירוע)"
         a["recommendation_he"] = build_recommendation_he(a)
 
     tr.save()

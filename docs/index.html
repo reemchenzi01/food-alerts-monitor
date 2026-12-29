@@ -1242,7 +1242,11 @@
     }
 
     function getSourceScopedAlerts() {
-      return (rawData.alerts || []).filter(a => !enabledSources.size || enabledSources.has(a.source_code));
+      return (rawData.alerts || []).filter(a =>
+        !enabledSources.size ||
+        enabledSources.has(a.source_code) ||
+        (Array.isArray(a.all_source_codes) && a.all_source_codes.some(c => enabledSources.has(c)))
+      );
     }
 
     function renderSidebarCounts() {
@@ -1314,7 +1318,8 @@
         if (unreadOnly && !isUnreadByMe(a.id)) return false;
         if (recOnly && !getAlertRecs(a.id).length) return false;
         if (q) {
-          const hay = [a.title_he, a.title_orig, a.hazard_he, a.brand, a.origin_country_he, a.growing_region_he, a.source_name_he, a.priority_group_he, a.gtin].join(" ").toLowerCase();
+          const alsoSrcNames = (a.also_reported_by || []).map(x => x.source_name_he).join(" ");
+          const hay = [a.title_he, a.title_orig, a.hazard_he, a.brand, a.origin_country_he, a.growing_region_he, a.source_name_he, alsoSrcNames, a.priority_group_he, a.gtin].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1352,6 +1357,7 @@
             <span class="badge ${sevCls}">רמה ${a.severity}</span>
             <span class="badge ${pgCls}">${escapeHtml(pgLabel)}</span>
             <span class="badge b-src">${escapeHtml(a.source_name_he)}</span>
+            ${(Array.isArray(a.also_reported_by) && a.also_reported_by.length) ? a.also_reported_by.map(x => `<span class="badge b-src" title="אירוע זהה שדווח גם ב-${escapeHtml(x.source_name_he)}">+ ${escapeHtml(x.source_name_he)}</span>`).join("") : ""}
             ${showRegion ? `<span class="badge b-region">מקור/גידול: ${escapeHtml(regionTxt)}</span>` : ""}
             <span class="date-tag">${escapeHtml(a.date)}</span>
           </div>
@@ -1465,6 +1471,7 @@
             <span class="badge ${sevCls}">רמה ${a.severity} — ${escapeHtml(a.severity_he)}</span>
             <span class="badge ${pgCls}">${escapeHtml(a.priority_group_he || "כל היתר")}</span>
             <span class="badge b-src">${escapeHtml(a.source_name_he)}</span>
+            ${(Array.isArray(a.also_reported_by) && a.also_reported_by.length) ? a.also_reported_by.map(x => `<span class="badge b-src" title="אירוע זהה שדווח גם ב-${escapeHtml(x.source_name_he)}">+ ${escapeHtml(x.source_name_he)}</span>`).join("") : ""}
             <span class="badge b-haz">${escapeHtml(a.hazard_type_he)}</span>
             <span class="date-tag">${escapeHtml(a.date)}</span>
           </div>
@@ -1483,8 +1490,9 @@
               ${a.gtin ? `<span><strong>ברקוד:</strong> ${escapeHtml(a.gtin)}</span>` : ""}
               <span><strong>אצווה:</strong> ${escapeHtml(a.lot_info || "ראה מקור")}</span>
             </div>
-            <div style="margin-top:8px;">
-              <a class="btn btn-sm" href="${escapeHtml(a.source_url)}" target="_blank" rel="noopener noreferrer" onclick="logEvent('source_link_click','${escapeHtml(a.id)}','${escapeHtml(a.source_name_he)}')" style="color:var(--blue);">פתיחת המקור הרשמי ↗</a>
+            <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
+              <a class="btn btn-sm" href="${escapeHtml(a.source_url)}" target="_blank" rel="noopener noreferrer" onclick="logEvent('source_link_click','${escapeHtml(a.id)}','${escapeHtml(a.source_name_he)}')" style="color:var(--blue);">פתיחת המקור הרשמי (${escapeHtml(a.source_name_he)}) ↗</a>
+              ${(Array.isArray(a.also_reported_by) && a.also_reported_by.length) ? a.also_reported_by.map(x => `<a class="btn btn-sm" href="${escapeHtml(x.source_url)}" target="_blank" rel="noopener noreferrer" onclick="logEvent('source_link_click','${escapeHtml(a.id)}','${escapeHtml(x.source_name_he)}')" style="color:var(--blue);">מקור נוסף: ${escapeHtml(x.source_name_he)} ↗</a>`).join("") : ""}
             </div>
           </div>
           ${a.image_url ? `<img class="ev-thumb" src="${escapeHtml(a.image_url)}" alt="תמונת מוצר" onerror="this.style.display='none'" />` : ""}

@@ -466,5 +466,67 @@
         "count": 3
       }
     ]
+  },
+  {
+    "run_at_il": "29/12/2026 19:14",
+    "run_at_utc": "2026-12-29T17:14:15Z",
+    "duration_sec": 77.0,
+    "status": "partial",
+    "total_alerts": 183,
+    "ok_sources": 9,
+    "total_sources": 10,
+    "new_translations": 15,
+    "sources": [
+      {
+        "code": "EU_RASFF",
+        "status": "ok",
+        "count": 35
+      },
+      {
+        "code": "US_FDA_LIVE",
+        "status": "ok",
+        "count": 20
+      },
+      {
+        "code": "US_OPENFDA",
+        "status": "ok",
+        "count": 17
+      },
+      {
+        "code": "IE_FSAI",
+        "status": "ok",
+        "count": 20
+      },
+      {
+        "code": "HK_CFS",
+        "status": "ok",
+        "count": 14
+      },
+      {
+        "code": "SG_SFA",
+        "status": "ok",
+        "count": 18
+      },
+      {
+        "code": "KR_MFDS",
+        "status": "stale",
+        "count": 8
+      },
+      {
+        "code": "FR_RAPPELCONSO",
+        "status": "ok",
+        "count": 30
+      },
+      {
+        "code": "UK_FSA",
+        "status": "ok",
+        "count": 20
+      },
+      {
+        "code": "CA_CFIA",
+        "status": "ok",
+        "count": 3
+      }
+    ]
   }
 ]

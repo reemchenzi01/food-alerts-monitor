@@ -218,14 +218,15 @@
     }
     .kpi-card:hover { transform: translateY(-1px); border-color: #94A3B8; }
     .kpi-card.active { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(27,54,93,0.16); }
-    .kpi-red { background: #FFF9F8; border-color: var(--red-border); }
-    .kpi-orange { background: #FFFDF5; border-color: var(--orange-border); }
-    .kpi-yellow { background: #FAFCFE; border-color: var(--yellow-border); }
+    .kpi-cat-pink { background: #FDF2F8; border-color: #FBCFE8; }
+    .kpi-cat-blue { background: #EFF6FF; border-color: #BFDBFE; }
+    .kpi-cat-green { background: #ECFDF5; border-color: #A7F3D0; }
     .kpi-purple { background: #FBF8FF; border-color: #DDD6FE; }
     .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
     .kpi-num { font-size: 26px; font-weight: 700; margin-top: 2px; color: var(--navy); }
-    .kpi-red .kpi-num { color: var(--red); }
-    .kpi-orange .kpi-num { color: var(--orange); }
+    .kpi-cat-pink .kpi-num { color: #9D174D; }
+    .kpi-cat-blue .kpi-num { color: #1E40AF; }
+    .kpi-cat-green .kpi-num { color: #065F46; }
     .kpi-purple .kpi-num { color: var(--purple); }
     .kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
     .kpi-pending {
@@ -235,11 +236,13 @@
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
-      background: #FEF2F2;
-      color: #B91C1C;
-      border: 1px solid #FECACA;
+      background: #EEF2FF;
+      color: #3730A3;
+      border: 1px solid #C7D2FE;
     }
-    .kpi-pending.p-orange { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+    .kpi-pending.p-pink { background: #FCE7F3; color: #9D174D; border-color: #FBCFE8; }
+    .kpi-pending.p-blue { background: #DBEAFE; color: #1E40AF; border-color: #93C5FD; }
+    .kpi-pending.p-green { background: #D1FAE5; color: #065F46; border-color: #6EE7B7; }
     .kpi-pending.p-neutral { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
     .kpi-pending.p-purple { background: #F5F3FF; color: #6D28D9; border-color: #DDD6FE; }
     .kpi-pending.p-done { background: #E6F4EA; color: #15803D; border-color: #86EFAC; }
@@ -337,9 +340,6 @@
       white-space: nowrap;
     }
     .pill-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .pill-btn.sev1.active { background: var(--red); border-color: var(--red); }
-    .pill-btn.sev2.active { background: var(--orange); border-color: var(--orange); }
-    .pill-btn.sev3.active { background: #475569; border-color: #475569; }
     .check-label {
       display: flex;
       align-items: center;
@@ -418,8 +418,6 @@
       transition: border-color 0.14s, transform 0.08s, box-shadow 0.14s;
     }
     .compact-card:hover { border-color: #64748B; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,23,42,0.08); }
-    .compact-card.sev-1 { border-color: var(--red-border); background: #FFFCFB; }
-    .compact-card.sev-2 { border-color: var(--orange-border); background: #FFFDF9; }
     .compact-thumb {
       width: 66px;
       height: 66px;
@@ -439,9 +437,6 @@
       font-weight: 700;
       border: 1px solid transparent;
     }
-    .b-sev1 { background: var(--red); color: #fff; }
-    .b-sev2 { background: var(--orange); color: #fff; }
-    .b-sev3 { background: #64748B; color: #fff; }
     .b-pg { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
     .b-pg1 { background: #FCE7F3; color: #9D174D; border-color: #FBCFE8; }
     .b-pg2 { background: #F3E8FF; color: #6D28D9; border-color: #DDD6FE; }
@@ -764,36 +759,36 @@
         </div>
       </section>
 
-      <!-- KPI Cards -->
+      <!-- KPI Cards (Category-First — No Severity Levels/Colors) -->
       <section class="kpi-grid" id="kpiGrid">
         <div class="kpi-card active" data-kpi="all">
           <div class="kpi-label">סה"כ התרעות פעילות</div>
           <div class="kpi-num" id="kpiTotal">0</div>
           <div class="kpi-sub">לפי המקורות הדלוקים</div>
         </div>
-        <div class="kpi-card kpi-red" data-kpi="sev1">
-          <div class="kpi-label">רמה 1 — אדום</div>
-          <div class="kpi-num" id="kpiSev1">0</div>
-          <div class="kpi-sub">קריטי ממוקד בלבד</div>
-          <div class="kpi-pending" id="kpiSev1Pending">ממתין: 0</div>
+        <div class="kpi-card kpi-cat-pink" data-kpi="cat_1">
+          <div class="kpi-label">1. תינוקות וייעודי</div>
+          <div class="kpi-num" id="kpiCat1">0</div>
+          <div class="kpi-sub">מזון רגיש וייעודי</div>
+          <div class="kpi-pending p-pink" id="kpiCat1Pending">ממתין: 0</div>
         </div>
-        <div class="kpi-card kpi-orange" data-kpi="sev2">
-          <div class="kpi-label">רמה 2 — כתום</div>
-          <div class="kpi-num" id="kpiSev2">0</div>
-          <div class="kpi-sub">בינוני / אלרגנים / גבול</div>
-          <div class="kpi-pending p-orange" id="kpiSev2Pending">ממתין: 0</div>
+        <div class="kpi-card kpi-purple" data-kpi="cat_2">
+          <div class="kpi-label">2. מותגים גלובליים</div>
+          <div class="kpi-num" id="kpiCat2">0</div>
+          <div class="kpi-sub">מותגים בינלאומיים מוכרים</div>
+          <div class="kpi-pending p-purple" id="kpiCat2Pending">ממתין: 0</div>
         </div>
-        <div class="kpi-card kpi-yellow" data-kpi="sev3">
-          <div class="kpi-label">רמה 3 — צהוב</div>
-          <div class="kpi-num" id="kpiSev3">0</div>
-          <div class="kpi-sub">סימון / אופק</div>
-          <div class="kpi-pending p-neutral" id="kpiSev3Pending">ממתין: 0</div>
+        <div class="kpi-card kpi-cat-green" data-kpi="cat_3">
+          <div class="kpi-label">3. פירות וירקות טריים</div>
+          <div class="kpi-num" id="kpiCat3">0</div>
+          <div class="kpi-sub">כולל מקור ואזור גידול</div>
+          <div class="kpi-pending p-green" id="kpiCat3Pending">ממתין: 0</div>
         </div>
-        <div class="kpi-card kpi-purple" data-kpi="infant_global">
-          <div class="kpi-label">תינוקות ומותגים גלובליים</div>
-          <div class="kpi-num" id="kpiFocusTop">0</div>
-          <div class="kpi-sub">קבוצות 1–2 של דורית</div>
-          <div class="kpi-pending p-purple" id="kpiPubPending">ממתין: 0</div>
+        <div class="kpi-card kpi-cat-blue" data-kpi="cat_456">
+          <div class="kpi-label">4–6. חלב, קפואים ותבלינים</div>
+          <div class="kpi-num" id="kpiCat456">0</div>
+          <div class="kpi-sub">קבוצות מיקוד נוספות</div>
+          <div class="kpi-pending p-blue" id="kpiCat456Pending">ממתין: 0</div>
         </div>
         <div class="kpi-card" data-kpi="unread">
           <div class="kpi-label" id="kpiUnreadLabel">ממתין לאישור שלי</div>
@@ -827,15 +822,6 @@
             <div class="cat-list" id="catList"></div>
           </div>
           <div>
-            <div class="sb-title">רמת חומרה</div>
-            <div class="pill-group" id="sevPills">
-              <button class="pill-btn active" data-sev="all" type="button">הכל</button>
-              <button class="pill-btn sev1" data-sev="1" type="button">אדום</button>
-              <button class="pill-btn sev2" data-sev="2" type="button">כתום</button>
-              <button class="pill-btn sev3" data-sev="3" type="button">צהוב</button>
-            </div>
-          </div>
-          <div>
             <div class="sb-title">סוג מפגע</div>
             <select class="sb-select" id="hazardFilter"><option value="all">כל המפגעים</option></select>
           </div>
@@ -854,15 +840,14 @@
             <div class="sort-controls">
               <label for="groupSelect">קיבוץ:</label>
               <select id="groupSelect">
-                <option value="priority">לפי סדר עדיפות דורית</option>
-                <option value="severity">לפי רמת חומרה</option>
+                <option value="priority">לפי קטגוריות (סדר דורית)</option>
                 <option value="source">לפי מקור רשמי</option>
+                <option value="hazard">לפי סוג מפגע</option>
                 <option value="none">רשימה רציפה (ללא קיבוץ)</option>
               </select>
               <label for="sortSelect">מיון:</label>
               <select id="sortSelect">
-                <option value="dorit">עדיפות דורית + חומרה</option>
-                <option value="severity_date">דחוף קודם (אדום)</option>
+                <option value="dorit">סדר קטגוריות + חדש קודם</option>
                 <option value="date_desc">החדש ביותר קודם</option>
                 <option value="unread_first">טרם אושר קודם</option>
               </select>
@@ -881,15 +866,15 @@
       </div>
 
       <div class="kpi-grid-4">
-        <div class="kpi-card kpi-red">
-          <div class="kpi-label">התרעות אדומות פעילות</div>
-          <div class="kpi-num" id="woRedTotal">0</div>
-          <div class="kpi-sub">רמה 1 ממוקדת בלבד</div>
+        <div class="kpi-card">
+          <div class="kpi-label">סה"כ התרעות פעילות</div>
+          <div class="kpi-num" id="woTotal">0</div>
+          <div class="kpi-sub">לפי כלל המקורות הפעילים</div>
         </div>
-        <div class="kpi-card kpi-orange">
-          <div class="kpi-label">אדומות ללא אף מענה</div>
-          <div class="kpi-num" id="woRedUnacked">0</div>
-          <div class="kpi-sub">אף תפקידן עדיין לא אישר</div>
+        <div class="kpi-card kpi-cat-blue">
+          <div class="kpi-label">בקטגוריות המיקוד (1–6)</div>
+          <div class="kpi-num" id="woFocusTotal">0</div>
+          <div class="kpi-sub">ללא קבוצת "כל היתר"</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">אירועים בבדיקה פנימית</div>
@@ -914,7 +899,7 @@
                 <th>אושרה קריאה</th>
                 <th>בבדיקה פנימית</th>
                 <th>לא רלוונטי</th>
-                <th>אדומות ממתינות</th>
+                <th>ממתינות במיקוד (1–6)</th>
                 <th>המלצות שניתנו</th>
               </tr>
             </thead>
@@ -927,7 +912,7 @@
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
           <h3 class="panel-title" style="margin:0;">מטריצת אירועים וסטטוס תגובות</h3>
           <div class="pill-group" id="woFilterPills" style="flex:none;">
-            <button class="pill-btn active" data-wo="red" type="button">כל האדומות</button>
+            <button class="pill-btn active" data-wo="focus" type="button">קטגוריות מיקוד (1–6)</button>
             <button class="pill-btn" data-wo="unacked" type="button">ללא אף אישור</button>
             <button class="pill-btn" data-wo="check" type="button">בבדיקה פנימית</button>
             <button class="pill-btn" data-wo="recs" type="button">עם המלצות הנהלה</button>
@@ -972,9 +957,9 @@
         <div class="kpi-card"><div class="kpi-label">סה"כ כניסות</div><div class="kpi-num" id="admVisits">0</div><div class="kpi-sub" id="admVisitsSub">7 ימים: 0</div></div>
         <div class="kpi-card"><div class="kpi-label">כניסות ב־24 שעות</div><div class="kpi-num" id="admVisits24">0</div><div class="kpi-sub" id="admDevices">מחשב: 0 | נייד: 0</div></div>
         <div class="kpi-card"><div class="kpi-label">קליקים למקור</div><div class="kpi-num" id="admClicks">0</div><div class="kpi-sub" id="admExports">ייצואים: 0</div></div>
-        <div class="kpi-card kpi-orange"><div class="kpi-label">שיעור "לא רלוונטי"</div><div class="kpi-num" id="admNoise">0%</div><div class="kpi-sub">מדד רעש לטיוב</div></div>
-        <div class="kpi-card kpi-red"><div class="kpi-label">קודים שגויים</div><div class="kpi-num" id="admPinFails">0</div><div class="kpi-sub">ניסיונות שנכשלו</div></div>
-        <div class="kpi-card kpi-red"><div class="kpi-label">תקלות מערכת</div><div class="kpi-num" id="admSysErr">0</div><div class="kpi-sub">כשלי ענן</div></div>
+        <div class="kpi-card kpi-cat-blue"><div class="kpi-label">שיעור "לא רלוונטי"</div><div class="kpi-num" id="admNoise">0%</div><div class="kpi-sub">מדד רעש לטיוב</div></div>
+        <div class="kpi-card kpi-cat-pink"><div class="kpi-label">קודים שגויים</div><div class="kpi-num" id="admPinFails">0</div><div class="kpi-sub">ניסיונות שנכשלו</div></div>
+        <div class="kpi-card kpi-cat-pink"><div class="kpi-label">תקלות מערכת</div><div class="kpi-num" id="admSysErr">0</div><div class="kpi-sub">כשלי ענן</div></div>
       </div>
 
       <div class="panel" style="margin-bottom:12px;">
@@ -982,7 +967,7 @@
         <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
         <div class="admin-table-wrap">
           <table class="admin-table">
-            <thead><tr><th>תפקיד</th><th>כניסות</th><th>אושרה קריאה</th><th>בבדיקה פנימית</th><th>לא רלוונטי</th><th>אדומות ממתינות</th><th>קליקים למקור</th></tr></thead>
+            <thead><tr><th>תפקיד</th><th>כניסות</th><th>אושרה קריאה</th><th>בבדיקה פנימית</th><th>לא רלוונטי</th><th>ממתינות במיקוד (1–6)</th><th>קליקים למקור</th></tr></thead>
             <tbody id="admRolesBody"></tbody>
           </table>
         </div>
@@ -1129,9 +1114,8 @@
     let adminStatsCache = null;
 
     let enabledSources = new Set();
-    let activeCat = "all"; // "all" | "1".."7"
-    let sevFilter = "all";
-    let woFilter = "red";
+    let activeCat = "all"; // "all" | "1".."7" | "456"
+    let woFilter = "focus";
     let openEventId = "";
     let collapsedGroups = new Set();
 
@@ -1148,11 +1132,10 @@
         .map(([role, e]) => ({ role, recommendation: String(e.recommendation).trim(), updated_at: String(e.updated_at || "") }));
     }
     function getAutoRec(a) {
-      if (a.recommendation_he) return a.recommendation_he;
+      if (a.recommendation_he) return String(a.recommendation_he).replace("התרעה אדומה עם מותג מושחר", "התרעה עם מותג מושחר");
       if ((a.priority_group || 7) === 1) return "עדיפות עליונה (מזון לתינוקות / ייעודי): בדיקה מיידית בש.ה.מ, היערכות דוברות ובחינת עצירת שחרור בהסגר.";
-      if (a.severity === 1) return "אירוע קריטי: בדיקה דחופה בש.ה.מ והחלטה על פעולה מונעת בתחנות ההסגר.";
-      if (a.severity === 2) return "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה.";
-      return "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות.";
+      if ((a.priority_group || 7) === 2) return "מותג בינלאומי גלובלי: בדיקה דחופה בש.ה.מ והיערכות מונעת מול הדוברות ותחנות ההסגר.";
+      return "מעקב ובדיקה ממוקדת לפי קטגוריית המוצר וארץ המקור.";
     }
     function isUnreadByMe(alertId) {
       if (isGuest()) return !whoState[alertId] || Object.keys(whoState[alertId]).length === 0;
@@ -1282,24 +1265,24 @@
 
     function renderKPIs() {
       const scoped = getSourceScopedAlerts();
-      const s1 = scoped.filter(a => a.severity === 1);
-      const s2 = scoped.filter(a => a.severity === 2);
-      const s3 = scoped.filter(a => a.severity === 3);
-      const topFocus = scoped.filter(a => (a.priority_group || 7) <= 2);
+      const c1 = scoped.filter(a => (a.priority_group || 7) === 1);
+      const c2 = scoped.filter(a => (a.priority_group || 7) === 2);
+      const c3 = scoped.filter(a => (a.priority_group || 7) === 3);
+      const c456 = scoped.filter(a => { const pg = a.priority_group || 7; return pg >= 4 && pg <= 6; });
 
       document.getElementById("kpiTotal").textContent = scoped.length;
-      document.getElementById("kpiSev1").textContent = s1.length;
-      document.getElementById("kpiSev2").textContent = s2.length;
-      document.getElementById("kpiSev3").textContent = s3.length;
-      document.getElementById("kpiFocusTop").textContent = topFocus.length;
+      document.getElementById("kpiCat1").textContent = c1.length;
+      document.getElementById("kpiCat2").textContent = c2.length;
+      document.getElementById("kpiCat3").textContent = c3.length;
+      document.getElementById("kpiCat456").textContent = c456.length;
       document.getElementById("kpiUnread").textContent = scoped.filter(a => isUnreadByMe(a.id)).length;
       document.getElementById("kpiUnreadLabel").textContent = isGuest() ? "ללא אישור צוות" : "ממתין לאישור שלי";
       document.getElementById("kpiRoleSub").textContent = isGuest() ? "מצב אורח — צפייה בלבד" : `עבור: ${activeRole}`;
 
-      setPendingChip("kpiSev1Pending", s1.filter(a => isUnreadByMe(a.id)).length, "");
-      setPendingChip("kpiSev2Pending", s2.filter(a => isUnreadByMe(a.id)).length, "p-orange");
-      setPendingChip("kpiSev3Pending", s3.filter(a => isUnreadByMe(a.id)).length, "p-neutral");
-      setPendingChip("kpiPubPending", topFocus.filter(a => isUnreadByMe(a.id)).length, "p-purple");
+      setPendingChip("kpiCat1Pending", c1.filter(a => isUnreadByMe(a.id)).length, "p-pink");
+      setPendingChip("kpiCat2Pending", c2.filter(a => isUnreadByMe(a.id)).length, "p-purple");
+      setPendingChip("kpiCat3Pending", c3.filter(a => isUnreadByMe(a.id)).length, "p-green");
+      setPendingChip("kpiCat456Pending", c456.filter(a => isUnreadByMe(a.id)).length, "p-blue");
     }
 
     function getFilteredAlerts() {
@@ -1311,9 +1294,12 @@
 
       const list = getSourceScopedAlerts().filter(a => {
         const pg = a.priority_group || 7;
-        if (activeCat !== "all" && String(pg) !== activeCat) return false;
+        if (activeCat === "456") {
+          if (pg < 4 || pg > 6) return false;
+        } else if (activeCat !== "all" && String(pg) !== activeCat) {
+          return false;
+        }
         if (focusOnly && pg > 6) return false;
-        if (sevFilter !== "all" && String(a.severity) !== sevFilter) return false;
         if (haz !== "all" && a.hazard_type_he !== haz) return false;
         if (unreadOnly && !isUnreadByMe(a.id)) return false;
         if (recOnly && !getAlertRecs(a.id).length) return false;
@@ -1327,19 +1313,16 @@
 
       const sortMode = document.getElementById("sortSelect").value;
       if (sortMode === "dorit") {
-        list.sort((a, b) => ((a.priority_group || 7) - (b.priority_group || 7)) || (a.severity - b.severity) || String(b.date).localeCompare(String(a.date)));
-      } else if (sortMode === "severity_date") {
-        list.sort((a, b) => (a.severity - b.severity) || ((a.priority_group || 7) - (b.priority_group || 7)) || String(b.date).localeCompare(String(a.date)));
+        list.sort((a, b) => ((a.priority_group || 7) - (b.priority_group || 7)) || String(b.date).localeCompare(String(a.date)));
       } else if (sortMode === "date_desc") {
-        list.sort((a, b) => String(b.date).localeCompare(String(a.date)) || (a.severity - b.severity));
+        list.sort((a, b) => String(b.date).localeCompare(String(a.date)) || ((a.priority_group || 7) - (b.priority_group || 7)));
       } else if (sortMode === "unread_first") {
-        list.sort((a, b) => (Number(isUnreadByMe(b.id)) - Number(isUnreadByMe(a.id))) || ((a.priority_group || 7) - (b.priority_group || 7)) || (a.severity - b.severity));
+        list.sort((a, b) => (Number(isUnreadByMe(b.id)) - Number(isUnreadByMe(a.id))) || ((a.priority_group || 7) - (b.priority_group || 7)) || String(b.date).localeCompare(String(a.date)));
       }
       return list;
     }
 
     function renderCompactCard(a) {
-      const sevCls = a.severity === 1 ? "b-sev1" : (a.severity === 2 ? "b-sev2" : "b-sev3");
       const pg = a.priority_group || 7;
       const pgCls = pg === 1 ? "b-pg1" : (pg === 2 ? "b-pg2" : "b-pg");
       const pgLabel = a.priority_group_he || "כל היתר";
@@ -1350,14 +1333,14 @@
       const regionTxt = a.growing_region_he || a.origin_country_he || "";
       const showRegion = (pg === 3 || pg === 6) && regionTxt && regionTxt !== "לא צוין";
 
-      return `<article class="compact-card sev-${a.severity}" onclick="openEventModal('${escapeHtml(a.id)}')">
+      return `<article class="compact-card" onclick="openEventModal('${escapeHtml(a.id)}')">
         ${a.image_url ? `<img class="compact-thumb" src="${escapeHtml(a.image_url)}" alt="תמונת מוצר" loading="lazy" onerror="this.style.display='none'" />` : ""}
         <div class="compact-main">
           <div class="badge-row">
-            <span class="badge ${sevCls}">רמה ${a.severity}</span>
             <span class="badge ${pgCls}">${escapeHtml(pgLabel)}</span>
             <span class="badge b-src">${escapeHtml(a.source_name_he)}</span>
             ${(Array.isArray(a.also_reported_by) && a.also_reported_by.length) ? a.also_reported_by.map(x => `<span class="badge b-src" title="אירוע זהה שדווח גם ב-${escapeHtml(x.source_name_he)}">+ ${escapeHtml(x.source_name_he)}</span>`).join("") : ""}
+            <span class="badge b-haz">${escapeHtml(a.hazard_type_he || "מידע")}</span>
             ${showRegion ? `<span class="badge b-region">מקור/גידול: ${escapeHtml(regionTxt)}</span>` : ""}
             <span class="date-tag">${escapeHtml(a.date)}</span>
           </div>
@@ -1399,9 +1382,10 @@
           const pg = a.priority_group || 7;
           key = `pg_${pg}`;
           label = `${pg}. ${a.priority_group_he || "כל היתר"}`;
-        } else if (groupMode === "severity") {
-          key = `sev_${a.severity}`;
-          label = a.severity === 1 ? "רמה 1 — אדום (קריטי)" : (a.severity === 2 ? "רמה 2 — כתום (בינוני)" : "רמה 3 — צהוב (אופק)");
+        } else if (groupMode === "hazard") {
+          const hz = a.hazard_type_he || "אחר";
+          key = `haz_${hz}`;
+          label = hz;
         } else {
           key = `src_${a.source_code}`;
           label = a.source_name_he || a.source_code;
@@ -1411,13 +1395,11 @@
       });
 
       container.innerHTML = [...groups.values()].map(g => {
-        const redCnt = g.items.filter(x => x.severity === 1).length;
         const isCol = collapsedGroups.has(g.key);
         return `<div class="group-section${isCol ? " collapsed" : ""}" data-group="${escapeHtml(g.key)}">
           <div class="group-header" onclick="toggleGroup('${escapeHtml(g.key)}')">
             <span>${isCol ? "◂" : "▾"} ${escapeHtml(g.label)}</span>
             <span class="group-meta">
-              ${redCnt ? `<span class="badge b-sev1">${redCnt} אדומות</span>` : ""}
               <span class="badge b-src">${g.items.length} התרעות</span>
             </span>
           </div>
@@ -1446,7 +1428,6 @@
     }
 
     function renderEventModal(a) {
-      const sevCls = a.severity === 1 ? "b-sev1" : (a.severity === 2 ? "b-sev2" : "b-sev3");
       const pg = a.priority_group || 7;
       const pgCls = pg === 1 ? "b-pg1" : (pg === 2 ? "b-pg2" : "b-pg");
       const myEntry = getRoleEntry(a.id, activeRole);
@@ -1468,7 +1449,6 @@
       document.getElementById("eventModalContent").innerHTML = `
         <div class="ev-head">
           <div class="badge-row">
-            <span class="badge ${sevCls}">רמה ${a.severity} — ${escapeHtml(a.severity_he)}</span>
             <span class="badge ${pgCls}">${escapeHtml(a.priority_group_he || "כל היתר")}</span>
             <span class="badge b-src">${escapeHtml(a.source_name_he)}</span>
             ${(Array.isArray(a.also_reported_by) && a.also_reported_by.length) ? a.also_reported_by.map(x => `<span class="badge b-src" title="אירוע זהה שדווח גם ב-${escapeHtml(x.source_name_he)}">+ ${escapeHtml(x.source_name_he)}</span>`).join("") : ""}
@@ -1627,13 +1607,13 @@
     /* ===== GENERAL "WHO KNOWS" OVERVIEW VIEW ===== */
     function renderWhoOverview() {
       const alerts = rawData.alerts || [];
-      const redAlerts = alerts.filter(a => a.severity === 1);
-      const redUnacked = redAlerts.filter(a => !whoState[a.id] || !Object.keys(whoState[a.id]).length);
+      const focusAlerts = alerts.filter(a => (a.priority_group || 7) <= 6);
+      const unackedAll = alerts.filter(a => !whoState[a.id] || !Object.keys(whoState[a.id]).length);
       const inCheck = alerts.filter(a => Object.values(whoState[a.id] || {}).some(e => e && e.status === "check"));
       const withRecs = alerts.filter(a => getAlertRecs(a.id).length > 0);
 
-      document.getElementById("woRedTotal").textContent = redAlerts.length;
-      document.getElementById("woRedUnacked").textContent = redUnacked.length;
+      document.getElementById("woTotal").textContent = alerts.length;
+      document.getElementById("woFocusTotal").textContent = focusAlerts.length;
       document.getElementById("woInCheck").textContent = inCheck.length;
       document.getElementById("woWithRecs").textContent = withRecs.length;
 
@@ -1647,19 +1627,19 @@
           else if (e.status === "irrel") irrC++;
           if (String(e.recommendation || "").trim()) recC++;
         });
-        const pendingRed = redAlerts.filter(a => !getRoleEntry(a.id, r)).length;
+        const pendingFocus = focusAlerts.filter(a => !getRoleEntry(a.id, r)).length;
         return `<tr>
           <td><strong>${escapeHtml(r)}</strong></td>
           <td style="color:var(--green);font-weight:700;">${readC}</td>
           <td style="color:var(--blue);font-weight:700;">${chkC}</td>
           <td>${irrC}</td>
-          <td style="color:${pendingRed ? "var(--red)" : "var(--green)"};font-weight:700;">${pendingRed}</td>
+          <td style="color:${pendingFocus ? "var(--navy)" : "var(--green)"};font-weight:700;">${pendingFocus}</td>
           <td style="color:#3730A3;font-weight:700;">${recC}</td>
         </tr>`;
       }).join("");
 
-      let list = redAlerts;
-      if (woFilter === "unacked") list = redUnacked;
+      let list = focusAlerts;
+      if (woFilter === "unacked") list = unackedAll;
       else if (woFilter === "check") list = inCheck;
       else if (woFilter === "recs") list = withRecs;
 
@@ -1756,12 +1736,12 @@
       document.getElementById("admNoise").textContent = totAct ? `${Math.round((irrAct / totAct) * 100)}%` : "0%";
 
       const alerts = rawData.alerts || [];
-      const redAlerts = alerts.filter(a => a.severity === 1);
+      const focusAlerts = alerts.filter(a => (a.priority_group || 7) <= 6);
       const guestStats = (st.by_role && st.by_role[GUEST_ROLE]) || { visits: 0, source_clicks: 0 };
       document.getElementById("admRolesBody").innerHTML = ROLES.map(r => {
         const b = (st.by_role && st.by_role[r]) || { visits: 0, read: 0, check: 0, irrel: 0, source_clicks: 0 };
-        const pendingRed = redAlerts.filter(a => !getRoleEntry(a.id, r)).length;
-        return `<tr><td><strong>${escapeHtml(r)}</strong></td><td>${b.visits}</td><td style="color:var(--green);font-weight:700;">${b.read}</td><td style="color:var(--blue);font-weight:700;">${b.check}</td><td>${b.irrel}</td><td style="color:${pendingRed ? "var(--red)" : "var(--green)"};font-weight:700;">${pendingRed}</td><td>${b.source_clicks}</td></tr>`;
+        const pendingFocus = focusAlerts.filter(a => !getRoleEntry(a.id, r)).length;
+        return `<tr><td><strong>${escapeHtml(r)}</strong></td><td>${b.visits}</td><td style="color:var(--green);font-weight:700;">${b.read}</td><td style="color:var(--blue);font-weight:700;">${b.check}</td><td>${b.irrel}</td><td style="color:${pendingFocus ? "var(--navy)" : "var(--green)"};font-weight:700;">${pendingFocus}</td><td>${b.source_clicks}</td></tr>`;
       }).join("") + `<tr><td><strong>אורח (צפייה בלבד)</strong></td><td>${guestStats.visits}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>${guestStats.source_clicks}</td></tr>`;
 
       const runs = (rawData.meta && rawData.meta.runs_history) || [];
@@ -1778,7 +1758,7 @@
         <div>• <strong>התרעות מותגים גלובליים (מילון ~130):</strong> ${globalCount}</div>
         <div>• <strong>התרעות עם ברקוד (GTIN):</strong> ${gtinCount}</div>
         <div>• <strong>התרעות עם תמונת מוצר:</strong> ${imgCount}</div>
-        <div>• <strong>התרעות אדומות ממוקדות:</strong> ${redAlerts.length} מתוך ${alerts.length}</div>
+        <div>• <strong>התרעות בקטגוריות מיקוד (1–6):</strong> ${focusAlerts.length} מתוך ${alerts.length}</div>
       `;
 
       const whoRows = st.who_rows || [];
@@ -1829,8 +1809,8 @@
     function exportCsv() {
       logEvent("export_click", "", "CSV");
       const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const headers = ["מזהה", "תאריך", "רמת חומרה", "קטגוריית עדיפות", "מקור", "סוג מפגע", "כותרת", "מותג", "ארץ מקור/גידול", "ברקוד", "המלצה מוצעת", "קישור"];
-      const lines = [headers.map(esc).join(","), ...getFilteredAlerts().map(a => [a.id, a.date, a.severity_he, a.priority_group_he, a.source_name_he, a.hazard_type_he, a.title_he, a.brand, a.growing_region_he || a.origin_country_he, a.gtin, getAutoRec(a), a.source_url].map(esc).join(","))];
+      const headers = ["מזהה", "תאריך", "קטגוריה", "מקור", "סוג מפגע", "כותרת", "מותג", "ארץ מקור/גידול", "ברקוד", "המלצה מוצעת", "קישור"];
+      const lines = [headers.map(esc).join(","), ...getFilteredAlerts().map(a => [a.id, a.date, a.priority_group_he, a.source_name_he, a.hazard_type_he, a.title_he, a.brand, a.growing_region_he || a.origin_country_he, a.gtin, getAutoRec(a), a.source_url].map(esc).join(","))];
       downloadFile("food_alerts_export.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
     }
     function exportAdminCsv() {
@@ -1894,43 +1874,29 @@
       document.getElementById("groupSelect").addEventListener("change", renderAlerts);
       document.getElementById("sortSelect").addEventListener("change", renderAlerts);
 
-      document.querySelectorAll("#sevPills .pill-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          sevFilter = btn.dataset.sev;
-          document.querySelectorAll("#sevPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.sev === sevFilter));
-          renderAlerts();
-        });
-      });
-
       document.querySelectorAll("#kpiGrid .kpi-card").forEach(card => {
         card.addEventListener("click", () => {
           const k = card.dataset.kpi;
           document.querySelectorAll("#kpiGrid .kpi-card").forEach(c => c.classList.remove("active"));
           card.classList.add("active");
-          sevFilter = "all"; activeCat = "all";
+          activeCat = "all";
           document.getElementById("unreadOnly").checked = false;
-          if (k === "sev1") sevFilter = "1";
-          else if (k === "sev2") sevFilter = "2";
-          else if (k === "sev3") sevFilter = "3";
+          if (k === "cat_1") activeCat = "1";
+          else if (k === "cat_2") activeCat = "2";
+          else if (k === "cat_3") activeCat = "3";
+          else if (k === "cat_456") activeCat = "456";
           else if (k === "unread") document.getElementById("unreadOnly").checked = true;
-          else if (k === "infant_global") {
-            activeCat = "all";
-            document.getElementById("groupSelect").value = "priority";
-            document.getElementById("sortSelect").value = "dorit";
-          }
-          document.querySelectorAll("#sevPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.sev === sevFilter));
           renderAll();
         });
       });
 
       document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-        activeCat = "all"; sevFilter = "all";
+        activeCat = "all";
         document.getElementById("searchInput").value = "";
         document.getElementById("hazardFilter").value = "all";
         document.getElementById("focusOnly").checked = false;
         document.getElementById("unreadOnly").checked = false;
         document.getElementById("recOnly").checked = false;
-        document.querySelectorAll("#sevPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.sev === "all"));
         renderAll();
       });
 

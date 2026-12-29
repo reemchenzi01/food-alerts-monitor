@@ -72,7 +72,7 @@ HEADERS = {
 }
 
 MAX_NEW_TRANSLATIONS = 380
-MAX_TOTAL_ALERTS = 260
+MAX_TOTAL_ALERTS = 280
 
 COUNTRY_HE = {
     "united states": "ארצות הברית",
@@ -144,6 +144,7 @@ COUNTRY_HE = {
     "ecuador": "אקוודור",
     "australia": "אוסטרליה",
     "new zealand": "ניו זילנד",
+    "singapore": "סינגפור",
     "unknown": "לא צוין",
     "not specified": "לא צוין",
 }
@@ -311,7 +312,7 @@ REGION_HINTS = {
     "ecuador": "אקוודור",
 }
 
-DORIT_CORE_SOURCES = {"EU_RASFF", "US_FDA_LIVE", "US_OPENFDA", "IE_FSAI", "HK_CFS", "KR_MFDS"}
+DORIT_CORE_SOURCES = {"EU_RASFF", "US_FDA_LIVE", "US_OPENFDA", "IE_FSAI", "HK_CFS", "SG_SFA"}
 
 
 def strip_html(text: Any) -> str:
@@ -350,6 +351,13 @@ def parse_date_iso(raw: str) -> str:
     m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", s)
     if m:
         return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    # DD Mon YYYY ... (Singapore SFA RSS: "29 Dec 2026 05:31 PM")
+    m = re.match(r"^(\d{1,2}\s+[A-Za-z]{3}\s+\d{4})", s)
+    if m:
+        try:
+            return datetime.strptime(m.group(1), "%d %b %Y").strftime("%Y-%m-%d")
+        except Exception:
+            pass
     # RFC 2822 (RSS)
     try:
         dt = parsedate_to_datetime(s)
@@ -1266,6 +1274,87 @@ def fetch_kr_mfds() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     return alerts, {"code": "KR_MFDS", "name_he": "דרום קוריאה", "status": "ok", "count": len(alerts)}
 
 
+def fetch_sg_sfa() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    alerts: list[dict[str, Any]] = []
+    # Tier 1: Official Singapore Food Agency Food Alerts RSS
+    try:
+        rss_url = "https://www.sfa.gov.sg/rss/annual-listing-food-alerts"
+        resp = request_with_retry("GET", rss_url, retries=2, backoff=(2, 5), headers=HEADERS, timeout=14)
+        root = ET.fromstring(resp.content)
+        for item in root.findall(".//item")[:20]:
+            title = strip_html(item.findtext("title") or "")
+            desc = strip_html(item.findtext("description") or "")
+            link = (item.findtext("link") or "").strip()
+            pub = (item.findtext("pubDate") or "").strip()
+            if not title:
+                continue
+            ref = hashlib.sha1((link or title).encode("utf-8")).hexdigest()[:12]
+            brand = title.split("brand")[0].replace("Recall of", "").strip()[:50] if "brand" in title.lower() else "ראה כותרת"
+            cls = classify_alert(f"{title} {desc}", "SG_SFA", source_class="SFA Food Alert", brand=brand, origin_country_he="סינגפור")
+            alerts.append({
+                "id": f"SG_SFA:{ref}",
+                "source_code": "SG_SFA",
+                "source_name_he": "סינגפור",
+                "source_ref": ref,
+                "date": parse_date_iso(pub),
+                "title_orig": title,
+                "hazard_orig": (desc[:240] if desc else title[:240]),
+                "brand": brand or "ראה כותרת",
+                "manufacturer": "ראה מקור",
+                "category_orig": "food alert",
+                "reporting_country_he": "סינגפור",
+                "origin_country_he": "סינגפור (או מיובא)",
+                "origin_countries_orig": ["Singapore"],
+                "lot_info": "ראה קישור מקור",
+                "gtin": "",
+                "image_url": "",
+                "source_url": link or "https://www.sfa.gov.sg/news-publications/newsroom",
+                "raw_class": "SFA Food Alert",
+                **cls,
+            })
+    except Exception:
+        pass
+
+    # Tier 2 fallback: Google News site:sfa.gov.sg recalls
+    if not alerts:
+        g_url = "https://news.google.com/rss/search?q=site:sfa.gov.sg+recall+when:60d&hl=en-SG&gl=SG&ceid=SG:en"
+        resp = request_with_retry("GET", g_url, retries=2, backoff=(2, 5), headers=HEADERS, timeout=14)
+        root = ET.fromstring(resp.content)
+        for item in root.findall(".//item")[:18]:
+            title = re.sub(r"\s*-\s*Singapore Food Agency.*$", "", strip_html(item.findtext("title") or ""), flags=re.I)
+            link = (item.findtext("link") or "").strip()
+            pub = (item.findtext("pubDate") or "").strip()
+            if not title:
+                continue
+            ref = hashlib.sha1((link or title).encode("utf-8")).hexdigest()[:12]
+            cls = classify_alert(title, "SG_SFA", source_class="SFA Live", origin_country_he="סינגפור")
+            alerts.append({
+                "id": f"SG_SFA:{ref}",
+                "source_code": "SG_SFA",
+                "source_name_he": "סינגפור",
+                "source_ref": ref,
+                "date": parse_date_iso(pub),
+                "title_orig": title,
+                "hazard_orig": title[:240],
+                "brand": "ראה כותרת",
+                "manufacturer": "ראה מקור",
+                "category_orig": "food alert",
+                "reporting_country_he": "סינגפור",
+                "origin_country_he": "סינגפור (או מיובא)",
+                "origin_countries_orig": ["Singapore"],
+                "lot_info": "ראה קישור מקור",
+                "gtin": "",
+                "image_url": "",
+                "source_url": link or "https://www.sfa.gov.sg/news-publications/newsroom",
+                "raw_class": "SFA Live",
+                **cls,
+            })
+
+    if not alerts:
+        raise RuntimeError("Singapore SFA returned 0 alerts")
+    return alerts, {"code": "SG_SFA", "name_he": "סינגפור", "status": "ok", "count": len(alerts)}
+
+
 def main() -> None:
     t_start = time.time()
     fetchers = [
@@ -1274,6 +1363,7 @@ def main() -> None:
         ("US_OPENFDA", "FDA — דוחות אכיפה", fetch_openfda),
         ("IE_FSAI", "אירלנד", fetch_ie_fsai),
         ("HK_CFS", "הונג קונג", fetch_hk_cfs),
+        ("SG_SFA", "סינגפור", fetch_sg_sfa),
         ("KR_MFDS", "דרום קוריאה", fetch_kr_mfds),
         ("FR_RAPPELCONSO", "צרפת", fetch_rappelconso),
         ("UK_FSA", "בריטניה", fetch_uk_fsa),

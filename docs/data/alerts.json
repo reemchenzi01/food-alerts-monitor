@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-29T17:14:15Z",
-    "generated_at_il": "29/12/2026 19:14",
+    "generated_at_utc": "2026-12-29T22:43:13Z",
+    "generated_at_il": "30/12/2026 00:43",
     "mode": "phase1_deterministic",
     "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
     "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
@@ -59,10 +59,9 @@
       {
         "code": "KR_MFDS",
         "name_he": "דרום קוריאה",
-        "status": "stale",
-        "count": 8,
-        "is_dorit_core": false,
-        "error": "שמור מריצה קודמת: South Korea MFDS returned 0 alerts"
+        "status": "ok",
+        "count": 10,
+        "is_dorit_core": false
       },
       {
         "code": "FR_RAPPELCONSO",
@@ -87,6 +86,68 @@
       }
     ],
     "runs_history": [
+      {
+        "run_at_il": "30/12/2026 00:43",
+        "run_at_utc": "2026-12-29T22:43:13Z",
+        "duration_sec": 17.0,
+        "status": "ok",
+        "total_alerts": 183,
+        "ok_sources": 10,
+        "total_sources": 10,
+        "new_translations": 2,
+        "sources": [
+          {
+            "code": "EU_RASFF",
+            "status": "ok",
+            "count": 35
+          },
+          {
+            "code": "US_FDA_LIVE",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "US_OPENFDA",
+            "status": "ok",
+            "count": 17
+          },
+          {
+            "code": "IE_FSAI",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "HK_CFS",
+            "status": "ok",
+            "count": 14
+          },
+          {
+            "code": "SG_SFA",
+            "status": "ok",
+            "count": 18
+          },
+          {
+            "code": "KR_MFDS",
+            "status": "ok",
+            "count": 10
+          },
+          {
+            "code": "FR_RAPPELCONSO",
+            "status": "ok",
+            "count": 30
+          },
+          {
+            "code": "UK_FSA",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "CA_CFIA",
+            "status": "ok",
+            "count": 3
+          }
+        ]
+      },
       {
         "run_at_il": "29/12/2026 19:14",
         "run_at_utc": "2026-12-29T17:14:15Z",
@@ -2023,7 +2084,7 @@
       "all_source_codes": [
         "EU_RASFF"
       ],
-      "title_he": "High levels of E. coli in cheese from Austria",
+      "title_he": "רמות גבוהות של E. coli בגבינה מאוסטריה",
       "hazard_he": "הודעת מידע למעקב | פוטנציאלי רציני",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
@@ -2064,7 +2125,7 @@
       "all_source_codes": [
         "EU_RASFF"
       ],
-      "title_he": "Detection of Salmonella spp in sheep's cheese",
+      "title_he": "זיהוי של סלמונלה בגבינת צאן",
       "hazard_he": "הודעת התראה | רְצִינִי",
       "recommendation_he": "התרעה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },

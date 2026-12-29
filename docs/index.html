@@ -33,10 +33,7 @@
     }
 
     * { box-sizing: border-box; }
-    html, body {
-      max-width: 100%;
-      overflow-x: clip;
-    }
+    html, body { max-width: 100%; overflow-x: clip; }
     body {
       margin: 0;
       font-family: Arial, "Segoe UI", Tahoma, sans-serif;
@@ -47,65 +44,47 @@
       line-height: 1.45;
     }
 
-    /* Official Header */
+    /* Header */
     .topbar {
       background: linear-gradient(135deg, var(--navy) 0%, #122645 100%);
       color: #fff;
-      padding: 16px 24px 18px;
+      padding: 14px 20px 16px;
       border-bottom: 3px solid #3B82F6;
     }
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1380px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
-    .brand-kicker {
-      font-size: 12px;
-      opacity: 0.88;
-      letter-spacing: 0.2px;
-    }
-    .brand-title {
-      font-size: 22px;
-      font-weight: 700;
-      margin: 2px 0 4px;
-    }
-    .brand-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .brand-kicker { font-size: 11.5px; opacity: 0.88; }
+    .brand-title { font-size: 21px; font-weight: 700; margin: 2px 0 5px; }
+    .brand-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .top-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11.5px;
-      padding: 3px 10px;
+      font-size: 11px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.24);
     }
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .role-select {
-      background: #fff;
-      color: var(--navy);
-      border: 1px solid rgba(255,255,255,0.4);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 13px;
+    .top-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .role-chip {
+      font-size: 12px;
       font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
+      padding: 6px 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #fff;
     }
+    .role-chip.is-verified { background: rgba(22, 163, 74, 0.24); border-color: #86EFAC; color: #DCFCE7; }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -124,152 +103,15 @@
     }
     .btn:hover { background: #F8FAFC; border-color: #94A3B8; }
     .btn:active { transform: translateY(1px); }
-    .btn-ghost-light {
-      background: rgba(255,255,255,0.12);
-      border-color: rgba(255,255,255,0.3);
-      color: #fff;
-    }
+    .btn:disabled { opacity: 0.65; cursor: wait; }
+    .btn-ghost-light { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.3); color: #fff; }
     .btn-ghost-light:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.5); }
     .btn-navy { background: var(--navy); border-color: var(--navy); color: #fff; }
     .btn-navy:hover { background: var(--navy-light); }
     .btn-ok { background: var(--green-bg); border-color: #86EFAC; color: var(--green); }
     .btn-warn { background: var(--orange-bg); border-color: #FCD34D; color: var(--orange); }
     .btn-muted { background: #F1F5F9; border-color: #CBD5E1; color: #334155; }
-
-    .container {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 16px 20px 44px;
-    }
-
-    /* Source Health Strip */
-    .source-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-      font-size: 12.5px;
-    }
-    .src-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .dot {
-      width: 8px; height: 8px; border-radius: 50%; display: inline-block;
-    }
-    .dot-ok { background: #16A34A; }
-    .dot-err { background: #D97706; }
-    .sync-status {
-      margin-right: auto;
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
-    }
-    .kpi-card:hover { transform: translateY(-1px); border-color: #94A3B8; }
-    .kpi-card.active { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(27,54,93,0.16); }
-    .kpi-red { background: #FFF9F8; border-color: var(--red-border); }
-    .kpi-orange { background: #FFFDF5; border-color: var(--orange-border); }
-    .kpi-yellow { background: #FAFCFE; border-color: var(--yellow-border); }
-    .kpi-purple { background: #FBF8FF; border-color: #DDD6FE; }
-    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .kpi-num { font-size: 28px; font-weight: 700; margin-top: 4px; color: var(--navy); }
-    .kpi-red .kpi-num { color: var(--red); }
-    .kpi-orange .kpi-num { color: var(--orange); }
-    .kpi-purple .kpi-num { color: var(--purple); }
-    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .kpi-pending {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #FEF2F2;
-      color: #B91C1C;
-      border: 1px solid #FECACA;
-    }
-    .kpi-pending.p-orange { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
-    .kpi-pending.p-neutral { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
-    .kpi-pending.p-purple { background: #F5F3FF; color: #6D28D9; border-color: #DDD6FE; }
-    .kpi-pending.p-done { background: #E6F4EA; color: #15803D; border-color: #86EFAC; }
-
-    /* Admin Super-View */
-    .admin-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .admin-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-    .admin-table th {
-      background: var(--navy);
-      color: #fff;
-      padding: 8px 10px;
-      text-align: right;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .admin-table td {
-      padding: 7px 10px;
-      border-bottom: 1px solid #E2E8F0;
-      vertical-align: middle;
-    }
-    .admin-table tr:nth-child(even) td { background: #F8FAFC; }
-    .admin-table-wrap {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      display: block;
-      border: 1px solid #E2E8F0;
-      border-radius: 8px;
-    }
-    .mobile-scroll-hint {
-      display: none;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
+    .btn-sm { padding: 4px 9px; font-size: 11.5px; border-radius: 7px; }
     .btn-danger-outline {
       background: #fff;
       border: 1px solid #FCA5A5;
@@ -282,6 +124,369 @@
       font-weight: 700;
     }
     .btn-danger-outline:hover { background: #FEE2E2; }
+
+    .container { max-width: 1380px; margin: 0 auto; padding: 14px 18px 42px; }
+
+    /* Primary Navigation Tabs */
+    .main-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .main-tabs .btn { padding: 8px 14px; font-size: 13px; }
+
+    /* Interactive Source Strip */
+    .source-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .src-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      font-weight: 700;
+      font-size: 11.5px;
+      font-family: inherit;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .src-chip:hover { border-color: var(--navy); }
+    .src-chip.is-off {
+      background: #F1F5F9;
+      color: #94A3B8;
+      border-color: #E2E8F0;
+      text-decoration: line-through;
+    }
+    .src-chip.is-off .dot { opacity: 0.35; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-ok { background: #16A34A; }
+    .dot-err { background: #D97706; }
+    .src-presets { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+    .sync-status {
+      margin-right: auto;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
+      min-width: 0;
+    }
+    .kpi-card:hover { transform: translateY(-1px); border-color: #94A3B8; }
+    .kpi-card.active { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(27,54,93,0.16); }
+    .kpi-red { background: #FFF9F8; border-color: var(--red-border); }
+    .kpi-orange { background: #FFFDF5; border-color: var(--orange-border); }
+    .kpi-yellow { background: #FAFCFE; border-color: var(--yellow-border); }
+    .kpi-purple { background: #FBF8FF; border-color: #DDD6FE; }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .kpi-num { font-size: 26px; font-weight: 700; margin-top: 2px; color: var(--navy); }
+    .kpi-red .kpi-num { color: var(--red); }
+    .kpi-orange .kpi-num { color: var(--orange); }
+    .kpi-purple .kpi-num { color: var(--purple); }
+    .kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+    .kpi-pending {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+    .kpi-pending.p-orange { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+    .kpi-pending.p-neutral { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+    .kpi-pending.p-purple { background: #F5F3FF; color: #6D28D9; border-color: #DDD6FE; }
+    .kpi-pending.p-done { background: #E6F4EA; color: #15803D; border-color: #86EFAC; }
+
+    /* Security Note */
+    .security-note {
+      background: #FFF8E1;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12px;
+      color: #78350F;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Main Board Layout: Sticky Sidebar + Alert Stream */
+    .board-layout {
+      display: grid;
+      grid-template-columns: 262px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+    .sb-title { font-size: 12px; font-weight: 700; color: var(--navy); margin: 0 0 5px; }
+    .sb-input, .sb-select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .cat-list { display: flex; flex-direction: column; gap: 4px; }
+    .cat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.12s;
+    }
+    .cat-btn:hover { background: #EEF4FB; border-color: #BFDBFE; }
+    .cat-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .cat-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: #334155;
+      flex-shrink: 0;
+    }
+    .cat-btn.active .cat-count { background: rgba(255,255,255,0.22); color: #fff; }
+    .pill-group { display: flex; gap: 5px; flex-wrap: wrap; }
+    .pill-btn {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .pill-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .pill-btn.sev1.active { background: var(--red); border-color: var(--red); }
+    .pill-btn.sev2.active { background: var(--orange); border-color: var(--orange); }
+    .pill-btn.sev3.active { background: #475569; border-color: #475569; }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    /* Mobile quick category strip (hidden on desktop) */
+    .mobile-cat-strip { display: none; }
+    .mobile-filter-toggle { display: none; }
+
+    /* Sort & Group Bar */
+    .sort-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 11px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .sort-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .sort-controls label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .sort-controls select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Group Header */
+    .group-section { margin-bottom: 14px; }
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #EAF0F7;
+      border: 1px solid #C8D6E6;
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+    .group-header:hover { background: #E1EAF4; }
+    .group-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; }
+    .group-items { display: flex; flex-direction: column; gap: 8px; }
+    .group-section.collapsed .group-items { display: none; }
+
+    /* Compact Scannable Alert Row Card (NO internal vertical colored stripes!) */
+    .compact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: border-color 0.14s, transform 0.08s, box-shadow 0.14s;
+    }
+    .compact-card:hover { border-color: #64748B; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,23,42,0.08); }
+    .compact-card.sev-1 { border-color: var(--red-border); background: #FFFCFB; }
+    .compact-card.sev-2 { border-color: var(--orange-border); background: #FFFDF9; }
+    .compact-thumb {
+      width: 66px;
+      height: 66px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      flex-shrink: 0;
+      background: #F8FAFC;
+    }
+    .compact-main { flex: 1; min-width: 0; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .b-sev1 { background: var(--red); color: #fff; }
+    .b-sev2 { background: var(--orange); color: #fff; }
+    .b-sev3 { background: #64748B; color: #fff; }
+    .b-pg { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
+    .b-pg1 { background: #FCE7F3; color: #9D174D; border-color: #FBCFE8; }
+    .b-pg2 { background: #F3E8FF; color: #6D28D9; border-color: #DDD6FE; }
+    .b-src { background: #fff; color: var(--navy); border-color: #CBD5E1; }
+    .b-region { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+    .b-rec { background: #DBEAFE; color: #1E40AF; border-color: #93C5FD; }
+    .b-haz { background: var(--blue-bg); color: var(--blue); border-color: #BFDBFE; }
+    .date-tag { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .compact-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 5px 0 2px;
+      line-height: 1.3;
+    }
+    .compact-sub {
+      font-size: 12px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .compact-foot {
+      margin-top: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .compact-who-sum { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--muted); font-weight: 700; }
+
+    /* Shared Panels & Tables */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      max-width: 100%;
+    }
+    .panel-title { font-size: 13.5px; font-weight: 700; color: var(--navy); margin: 0 0 9px; }
     .admin-grid-2 {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -289,513 +494,75 @@
       margin-bottom: 14px;
     }
     @media (max-width: 960px) { .admin-grid-2 { grid-template-columns: minmax(0, 1fr); } }
-
-    /* Mini Analytics */
-    .analytics-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 820px) { .analytics-row { grid-template-columns: minmax(0, 1fr); } }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      box-shadow: var(--shadow);
-      min-width: 0;
+    #admQualityBox { overflow-wrap: anywhere; word-break: break-word; }
+    .admin-table-wrap {
+      width: 100%;
       max-width: 100%;
-    }
-    #adminView, #adminView .panel {
-      min-width: 0;
-      max-width: 100%;
-    }
-    #admQualityBox {
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-    .role-chip {
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 11px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      color: #fff;
-    }
-    .role-chip.is-verified {
-      background: rgba(22, 163, 74, 0.24);
-      border-color: #86EFAC;
-      color: #DCFCE7;
-    }
-    .entry-divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 10px 0 12px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .entry-divider::before,
-    .entry-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: #E2E8F0;
-    }
-    .guest-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      display: block;
+      border: 1px solid #E2E8F0;
       border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 700;
     }
-    .panel-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 0 0 10px;
-    }
-    .bar-row {
-      display: grid;
-      grid-template-columns: 135px 1fr 38px;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-size: 12px;
-    }
-    .bar-track {
-      height: 10px;
-      background: #E8EEF5;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .admin-table th {
       background: var(--navy);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .filter-bar input[type="text"],
-    .filter-bar select {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 13px;
-      font-family: inherit;
-      background: #fff;
-      color: var(--text);
-    }
-    .filter-bar input[type="text"] { min-width: 240px; flex: 1; }
-    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill-btn {
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #F8FAFC;
-      color: var(--text);
-      font-size: 12px;
+      color: #fff;
+      padding: 8px 9px;
+      text-align: right;
       font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .pill-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .pill-btn.sev1.active { background: var(--red); border-color: var(--red); }
-    .pill-btn.sev2.active { background: var(--orange); border-color: var(--orange); }
-    .pill-btn.sev3.active { background: #475569; border-color: #475569; }
-    .check-label {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
       white-space: nowrap;
     }
+    .admin-table td { padding: 7px 9px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+    .admin-table tr:nth-child(even) td { background: #F8FAFC; }
+    .mobile-scroll-hint { display: none; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
 
-    /* Notice strip */
-    .security-note {
-      background: #FFF8E1;
-      border: 1px solid #FDE68A;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 12px;
-      color: #78350F;
-      margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Alerts list */
-    .results-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 13px;
-      color: var(--muted);
-      gap: 10px;
-    }
-    .alerts-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* Alert Card (NO internal vertical accent stripes inside rounded card!) */
-    .alert-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .alert-card.sev-1 { border-color: var(--red-border); }
-    .alert-card.sev-2 { border-color: var(--orange-border); }
-    .alert-card-head {
-      padding: 10px 14px;
-      background: #F8FAFC;
-      border-bottom: 1px solid #E5ECF3;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .alert-card.sev-1 .alert-card-head { background: var(--red-bg); border-bottom-color: var(--red-border); }
-    .alert-card.sev-2 .alert-card-head { background: var(--orange-bg); border-bottom-color: var(--orange-border); }
-
-    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .badge {
-      display: inline-block;
-      padding: 2.5px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      border: 1px solid transparent;
-    }
-    .b-sev1 { background: var(--red); color: #fff; }
-    .b-sev2 { background: var(--orange); color: #fff; }
-    .b-sev3 { background: #64748B; color: #fff; }
-    .b-src { background: #fff; color: var(--navy); border-color: #CBD5E1; }
-    .b-haz { background: var(--blue-bg); color: var(--blue); border-color: #BFDBFE; }
-    .b-pub { background: var(--purple-bg); color: var(--purple); border-color: #DDD6FE; }
-    .b-inf { background: #FCE7F3; color: #BE185D; border-color: #FBCFE8; }
-    .date-tag { font-size: 12px; color: var(--muted); font-weight: 700; }
-
-    .alert-body {
-      padding: 14px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    @media (max-width: 680px) { .alert-body { flex-direction: column; } }
-    .alert-main { flex: 1; min-width: 0; }
-    .alert-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 0 0 4px;
-      line-height: 1.35;
-    }
-    .alert-orig {
-      font-size: 11.5px;
-      color: #64748B;
-      direction: ltr;
-      text-align: left;
-      margin-bottom: 8px;
-      word-break: break-word;
-    }
-    .alert-hazard {
-      font-size: 13.5px;
-      color: var(--text);
-      margin: 0 0 10px;
-    }
-    .meta-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .meta-grid strong { color: var(--text); }
-    .alert-thumb {
-      width: 96px;
-      height: 96px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid #E2E8F0;
-      flex-shrink: 0;
-      background: #F8FAFC;
-    }
-
-    /* Who Knows Bar */
-    .who-bar {
-      padding: 10px 14px 12px;
-      background: #F9FBFD;
-      border-top: 1px solid #E5ECF3;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .who-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .who-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-left: 4px;
-    }
+    /* Pills & Boxes inside Event Modal */
     .role-pill {
-      font-size: 11.5px;
-      padding: 2.5px 8px;
+      font-size: 11px;
+      padding: 2.5px 7px;
       border-radius: 999px;
       border: 1px solid #E2E8F0;
       background: #FFFFFF;
       color: #64748B;
+      display: inline-block;
     }
     .role-pill.st-read { background: var(--green-bg); border-color: #86EFAC; color: var(--green); font-weight: 700; }
     .role-pill.st-check { background: var(--blue-bg); border-color: #93C5FD; color: var(--blue); font-weight: 700; }
     .role-pill.st-irrel { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
     .role-pill.is-me { box-shadow: 0 0 0 1.5px var(--navy); }
-
-    .who-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .note-input {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 12px;
-      font-family: inherit;
-      min-width: 210px;
-      flex: 1;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      max-width: 560px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(15,23,42,0.2);
-    }
-    .modal h3 { margin: 0 0 8px; color: var(--navy); font-size: 17px; }
-    .modal p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
-    .modal input {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      direction: ltr;
-      text-align: left;
-      margin-bottom: 12px;
-    }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-start; }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 20px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
-    }
-    .footer-note {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 26px;
-    }
-
-    /* Mobile-First Responsive Polish (phones 360px–640px) */
-    @media (max-width: 640px) {
-      .topbar { padding: 12px 12px 14px; }
-      .topbar-inner { gap: 10px; }
-      .brand-kicker { font-size: 11px; }
-      .brand-title { font-size: 17px; line-height: 1.3; }
-      .top-badge { font-size: 10.5px; padding: 2px 8px; }
-
-      .top-controls { width: 100%; gap: 6px; }
-      #activeRoleChip { flex: 1; justify-content: center; font-size: 12px; min-height: 40px; }
-      #switchRoleBtn, #adminIconBtn { min-height: 40px; }
-
-      .mobile-scroll-hint { display: block; }
-      .admin-table { font-size: 11.5px; }
-      .admin-table th, .admin-table td { padding: 6px 8px; }
-      .guest-bar .btn { width: 100%; justify-content: center; min-height: 40px; }
-      #entryModal select, #entryModal input { font-size: 16px; min-height: 42px; }
-
-      .container { padding: 10px 10px 32px; }
-      .source-strip { padding: 9px 10px; gap: 6px; font-size: 11.5px; }
-      .src-chip { padding: 3px 8px; font-size: 11px; }
-      .sync-status {
-        margin-right: 0;
-        width: 100%;
-        justify-content: space-between;
-        border-top: 1px solid #EEF2F6;
-        padding-top: 6px;
-      }
-
-      .kpi-grid { gap: 8px; }
-      .kpi-card { padding: 10px 10px; }
-      .kpi-label { font-size: 11px; }
-      .kpi-num { font-size: 24px; }
-      .kpi-sub { font-size: 10.5px; }
-      .kpi-pending { font-size: 10.5px; padding: 2px 6px; }
-
-      .panel { padding: 11px 12px; }
-      .bar-row { grid-template-columns: 102px 1fr 28px; gap: 6px; font-size: 11.5px; }
-
-      .security-note { padding: 9px 11px; font-size: 11.5px; }
-      .security-note > div { width: 100%; }
-      .security-note .btn { flex: 1; justify-content: center; min-height: 38px; }
-
-      .filter-bar { padding: 10px; gap: 8px; }
-      .filter-bar input[type="text"] {
-        min-width: 0;
-        width: 100%;
-        flex: 1 1 100%;
-        font-size: 16px;
-        min-height: 40px;
-      }
-      .pill-group { width: 100%; }
-      .pill-btn { flex: 1; text-align: center; padding: 8px 6px; font-size: 12.5px; }
-      .filter-bar select {
-        flex: 1 1 calc(50% - 4px);
-        min-width: 0;
-        font-size: 16px;
-        min-height: 40px;
-      }
-      #sortSelect { flex: 1 1 100%; }
-      .check-label { font-size: 12px; min-height: 32px; }
-      #resetFiltersBtn { width: 100%; justify-content: center; min-height: 38px; }
-
-      .alert-card-head { padding: 9px 11px; gap: 6px; }
-      .alert-body { padding: 11px; gap: 10px; }
-      .alert-title { font-size: 15px; }
-      .alert-hazard { font-size: 13px; }
-      .meta-grid { gap: 5px 12px; font-size: 12px; }
-      .alert-thumb {
-        width: 100%;
-        max-width: 220px;
-        height: auto;
-        max-height: 160px;
-        object-fit: contain;
-        background: #fff;
-      }
-
-      .who-bar { padding: 10px 11px; }
-      .role-pill { font-size: 10.5px; padding: 2px 7px; }
-      .who-actions { gap: 6px; }
-      .who-actions .btn { flex: 1 1 auto; justify-content: center; min-height: 40px; font-size: 12.5px; }
-      .note-input {
-        flex: 1 1 100%;
-        width: 100%;
-        min-width: 0;
-        font-size: 16px;
-        min-height: 40px;
-      }
-
-      .admin-tabs .btn { flex: 1 1 auto; justify-content: center; min-height: 38px; }
-      .modal { padding: 16px; }
-      .modal input { font-size: 16px; min-height: 42px; }
-      #pinInput { font-size: 22px; }
-      .modal-actions { flex-wrap: wrap; }
-      .modal-actions .btn { flex: 1 1 auto; justify-content: center; min-height: 42px; }
-
-      .rec-input { flex: 1 1 100%; width: 100%; min-width: 0; font-size: 16px; min-height: 40px; }
-      .rec-save-btn { width: 100%; justify-content: center; min-height: 40px; }
-      .rec-preset-btn { padding: 5px 8px; font-size: 11.5px; }
-    }
-
-    /* Event Recommendations (NO internal vertical colored stripes!) */
     .auto-rec-box {
       background: #F0F6FC;
       border: 1px solid #BFDBFE;
       border-radius: 9px;
-      padding: 8px 11px;
+      padding: 9px 12px;
       font-size: 12.5px;
       color: #1E3A5F;
-      margin-top: 10px;
       line-height: 1.5;
+      margin: 10px 0;
     }
     .mgmt-recs-box {
       background: #EEF2FF;
       border: 1px solid #C7D2FE;
       border-radius: 9px;
-      padding: 8px 11px;
+      padding: 9px 12px;
       font-size: 12.5px;
       color: #1E1B4B;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      margin: 8px 0;
     }
-    .mgmt-recs-title {
-      font-weight: 700;
-      color: #3730A3;
-      font-size: 12px;
-    }
+    .mgmt-recs-title { font-weight: 700; color: #3730A3; font-size: 12px; }
     .rec-composer {
-      border-top: 1px dashed #DCE4EE;
-      padding-top: 8px;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 10px;
+      margin-top: 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
-    .rec-composer-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .rec-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .rec-presets { display: flex; flex-wrap: wrap; gap: 5px; }
     .rec-preset-btn {
       background: #fff;
       border: 1px solid #CBD5E1;
@@ -808,22 +575,147 @@
       cursor: pointer;
     }
     .rec-preset-btn:hover { background: #EAF2FB; border-color: #93C5FD; }
-    .rec-input-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .rec-input {
+    .rec-input-row, .who-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .note-input, .rec-input {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 9px;
+      padding: 7px 10px;
       font-size: 12.5px;
       font-family: inherit;
-      min-width: 220px;
       flex: 1;
+      min-width: 190px;
       background: #fff;
       color: var(--text);
+    }
+    .guest-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      max-width: 520px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 18px 20px;
+      box-shadow: 0 14px 36px rgba(15,23,42,0.24);
+    }
+    .modal-lg { max-width: 780px; }
+    .modal h3 { margin: 0 0 8px; color: var(--navy); font-size: 17px; }
+    .modal p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+    .modal input[type="password"], .modal select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 10px;
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-start; flex-wrap: wrap; }
+    .entry-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .entry-divider::before, .entry-divider::after { content: ""; flex: 1; height: 1px; background: #E2E8F0; }
+    .ev-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .ev-body-top { display: flex; gap: 14px; align-items: flex-start; }
+    .ev-thumb {
+      width: 124px;
+      height: 124px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #E2E8F0;
+      flex-shrink: 0;
+      background: #F8FAFC;
+    }
+    .ev-orig { font-size: 11.5px; color: #64748B; direction: ltr; text-align: left; margin-bottom: 8px; word-break: break-word; }
+    .meta-grid { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--muted); margin: 8px 0; }
+    .meta-grid strong { color: var(--text); }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+    .footer-note { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 24px; }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 960px) {
+      .board-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .sidebar { display: none; position: static; }
+      .sidebar.mobile-open { display: flex; }
+      .mobile-cat-strip {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        margin-bottom: 8px;
+      }
+      .mobile-cat-strip .cat-btn { width: auto; flex-shrink: 0; white-space: nowrap; }
+      .mobile-filter-toggle { display: inline-flex; width: 100%; justify-content: center; margin-bottom: 8px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: 12px 12px 14px; }
+      .brand-title { font-size: 17px; line-height: 1.3; }
+      .top-controls { width: 100%; gap: 6px; }
+      #activeRoleChip { flex: 1; justify-content: center; font-size: 11.5px; min-height: 38px; }
+      #switchRoleBtn, #adminIconBtn { min-height: 38px; }
+      .container { padding: 10px 10px 32px; }
+      .main-tabs .btn { flex: 1 1 auto; justify-content: center; font-size: 12px; padding: 7px 9px; }
+      .sync-status { margin-right: 0; width: 100%; justify-content: space-between; border-top: 1px solid #EEF2F6; padding-top: 6px; }
+      .mobile-scroll-hint { display: block; }
+      .compact-thumb { width: 54px; height: 54px; }
+      .ev-body-top { flex-direction: column; }
+      .ev-thumb { width: 100%; max-width: 240px; height: auto; max-height: 180px; object-fit: contain; background: #fff; }
+      .sb-input, .sb-select, .note-input, .rec-input, .modal input, .modal select { font-size: 16px; min-height: 40px; }
+      .who-actions .btn, .rec-save-btn, .guest-bar .btn { width: 100%; justify-content: center; min-height: 40px; }
+      .modal { padding: 14px; max-height: 94vh; }
+      .sort-controls { width: 100%; }
+      .sort-controls select { flex: 1; min-width: 0; font-size: 14px; }
     }
   </style>
 </head>
@@ -842,121 +734,226 @@
       <div class="top-controls">
         <span class="top-badge role-chip" id="activeRoleChip">מצב: אורח (צפייה בלבד)</span>
         <button class="btn btn-ghost-light" id="switchRoleBtn" type="button">החלף תפקיד</button>
-        <button class="btn btn-ghost-light admin-entry-btn" id="adminIconBtn" type="button" title="כניסת מנהל טכני" aria-label="כניסת מנהל טכני" style="padding:6px 9px;opacity:0.72;font-size:14px;line-height:1;">⚙</button>
+        <button class="btn btn-ghost-light admin-entry-btn" id="adminIconBtn" type="button" title="כניסת מנהל טכני" aria-label="כניסת מנהל טכני" style="padding:6px 9px;opacity:0.75;font-size:14px;line-height:1;">⚙</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- View Switcher (visible when Technical Admin authenticated) -->
-    <div class="admin-tabs" id="adminTabs" style="display:none;">
+    <!-- Primary Tabs (visible to ALL users) -->
+    <div class="main-tabs" id="mainTabs">
       <button class="btn btn-navy" id="tabAlertsBtn" type="button">לוח ההתרעות</button>
-      <button class="btn" id="tabAdminBtn" type="button">תצוגת על — מנהל טכני</button>
-      <button class="btn" id="refreshAdminBtn" type="button">רענן נתוני מערכת</button>
+      <button class="btn" id="tabWhoOverviewBtn" type="button">תמונת מצב "מי יודע"</button>
+      <button class="btn" id="tabAdminBtn" type="button" style="display:none;">תצוגת על — מנהל טכני</button>
+      <button class="btn" id="refreshAdminBtn" type="button" style="display:none;">רענן נתוני מערכת</button>
     </div>
 
+    <!-- ===== VIEW 1: ALERTS BOARD ===== -->
     <div id="alertsView">
-    <!-- Source Health -->
-    <section class="source-strip" id="sourceStrip">
-      <strong style="color:var(--navy);">סטטוס מקורות:</strong>
-      <div id="sourceChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-      <div class="sync-status">
-        <span id="syncModeBadge">מצב פיילוט מקומי</span>
-        <button class="btn" id="refreshSyncBtn" type="button" style="display:none;padding:4px 9px;font-size:11.5px;">רענן "מי יודע"</button>
-      </div>
-    </section>
+      <!-- Interactive Source Toggle Strip -->
+      <section class="source-strip" id="sourceStrip">
+        <strong style="color:var(--navy);">מקורות (לחיצה לכיבוי/הדלקה):</strong>
+        <div id="sourceChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        <div class="src-presets">
+          <button class="btn btn-sm" id="presetDoritBtn" type="button">מקורות דורית (6)</button>
+          <button class="btn btn-sm" id="presetAllSrcBtn" type="button">כל המקורות (9)</button>
+        </div>
+        <div class="sync-status">
+          <span id="syncModeBadge">טוען סנכרון...</span>
+          <button class="btn btn-sm" id="refreshSyncBtn" type="button">רענן "מי יודע"</button>
+        </div>
+      </section>
 
-    <!-- KPI Cards -->
-    <section class="kpi-grid" id="kpiGrid">
-      <div class="kpi-card active" data-kpi="all">
-        <div class="kpi-label">סה"כ התרעות פעילות</div>
-        <div class="kpi-num" id="kpiTotal">0</div>
-        <div class="kpi-sub">כל המקורות המחוברים</div>
-      </div>
-      <div class="kpi-card kpi-red" data-kpi="sev1">
-        <div class="kpi-label">רמה 1 — אדום</div>
-        <div class="kpi-num" id="kpiSev1">0</div>
-        <div class="kpi-sub">קריטי / סכנת חיים</div>
-        <div class="kpi-pending" id="kpiSev1Pending">ממתין לאישורך: 0</div>
-      </div>
-      <div class="kpi-card kpi-orange" data-kpi="sev2">
-        <div class="kpi-label">רמה 2 — כתום</div>
-        <div class="kpi-num" id="kpiSev2">0</div>
-        <div class="kpi-sub">בינוני / מעקב פעיל</div>
-        <div class="kpi-pending p-orange" id="kpiSev2Pending">ממתין לאישורך: 0</div>
-      </div>
-      <div class="kpi-card kpi-yellow" data-kpi="sev3">
-        <div class="kpi-label">רמה 3 — צהוב</div>
-        <div class="kpi-num" id="kpiSev3">0</div>
-        <div class="kpi-sub">סימון / אופק</div>
-        <div class="kpi-pending p-neutral" id="kpiSev3Pending">ממתין לאישורך: 0</div>
-      </div>
-      <div class="kpi-card kpi-purple" data-kpi="pub">
-        <div class="kpi-label">חשיפה ציבורית</div>
-        <div class="kpi-num" id="kpiPub">0</div>
-        <div class="kpi-sub">מותג מוכר / מזון תינוקות</div>
-        <div class="kpi-pending p-purple" id="kpiPubPending">ממתין לאישורך: 0</div>
-      </div>
-      <div class="kpi-card" data-kpi="unread">
-        <div class="kpi-label" id="kpiUnreadLabel">ממתין לאישור שלי</div>
-        <div class="kpi-num" id="kpiUnread">0</div>
-        <div class="kpi-sub" id="kpiRoleSub">לפי התפקיד הנבחר</div>
-      </div>
-    </section>
+      <!-- KPI Cards -->
+      <section class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card active" data-kpi="all">
+          <div class="kpi-label">סה"כ התרעות פעילות</div>
+          <div class="kpi-num" id="kpiTotal">0</div>
+          <div class="kpi-sub">לפי המקורות הדלוקים</div>
+        </div>
+        <div class="kpi-card kpi-red" data-kpi="sev1">
+          <div class="kpi-label">רמה 1 — אדום</div>
+          <div class="kpi-num" id="kpiSev1">0</div>
+          <div class="kpi-sub">קריטי ממוקד בלבד</div>
+          <div class="kpi-pending" id="kpiSev1Pending">ממתין: 0</div>
+        </div>
+        <div class="kpi-card kpi-orange" data-kpi="sev2">
+          <div class="kpi-label">רמה 2 — כתום</div>
+          <div class="kpi-num" id="kpiSev2">0</div>
+          <div class="kpi-sub">בינוני / אלרגנים / גבול</div>
+          <div class="kpi-pending p-orange" id="kpiSev2Pending">ממתין: 0</div>
+        </div>
+        <div class="kpi-card kpi-yellow" data-kpi="sev3">
+          <div class="kpi-label">רמה 3 — צהוב</div>
+          <div class="kpi-num" id="kpiSev3">0</div>
+          <div class="kpi-sub">סימון / אופק</div>
+          <div class="kpi-pending p-neutral" id="kpiSev3Pending">ממתין: 0</div>
+        </div>
+        <div class="kpi-card kpi-purple" data-kpi="infant_global">
+          <div class="kpi-label">תינוקות ומותגים גלובליים</div>
+          <div class="kpi-num" id="kpiFocusTop">0</div>
+          <div class="kpi-sub">קבוצות 1–2 של דורית</div>
+          <div class="kpi-pending p-purple" id="kpiPubPending">ממתין: 0</div>
+        </div>
+        <div class="kpi-card" data-kpi="unread">
+          <div class="kpi-label" id="kpiUnreadLabel">ממתין לאישור שלי</div>
+          <div class="kpi-num" id="kpiUnread">0</div>
+          <div class="kpi-sub" id="kpiRoleSub">לפי התפקיד הנבחר</div>
+        </div>
+      </section>
 
-    <!-- Analytics -->
-    <section class="analytics-row">
+      <!-- Security Notice + Export -->
+      <div class="security-note">
+        <span><strong>תזכורת אבטחה:</strong> הסוכן האזרחי מבוסס מידע פומבי בלבד. לחץ על כל התרעה לפתיחת חלון ניהול אירוע והמלצות.</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-navy btn-sm" id="exportJsonBtn" type="button">ייצוא פיד לש.ה.מ</button>
+          <button class="btn btn-sm" id="exportCsvBtn" type="button">ייצוא לאקסל</button>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Categories & Filter Toggle -->
+      <div class="mobile-cat-strip" id="mobileCatStrip"></div>
+      <button class="btn mobile-filter-toggle" id="mobileFilterToggleBtn" type="button">סינון וחיפוש מתקדם ▾</button>
+
+      <!-- Sticky Sidebar + Grouped Compact Stream -->
+      <div class="board-layout">
+        <aside class="sidebar" id="filterSidebar">
+          <div>
+            <div class="sb-title">חיפוש חופשי</div>
+            <input class="sb-input" type="text" id="searchInput" placeholder="מוצר, מותג, מדינה, מפגע..." />
+          </div>
+          <div>
+            <div class="sb-title">קטגוריות עדיפות (סדר דורית)</div>
+            <div class="cat-list" id="catList"></div>
+          </div>
+          <div>
+            <div class="sb-title">רמת חומרה</div>
+            <div class="pill-group" id="sevPills">
+              <button class="pill-btn active" data-sev="all" type="button">הכל</button>
+              <button class="pill-btn sev1" data-sev="1" type="button">אדום</button>
+              <button class="pill-btn sev2" data-sev="2" type="button">כתום</button>
+              <button class="pill-btn sev3" data-sev="3" type="button">צהוב</button>
+            </div>
+          </div>
+          <div>
+            <div class="sb-title">סוג מפגע</div>
+            <select class="sb-select" id="hazardFilter"><option value="all">כל המפגעים</option></select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="sb-title" style="margin-bottom:0;">סינונים מהירים</div>
+            <label class="check-label"><input type="checkbox" id="focusOnly" /> קטגוריות מיקוד בלבד (1–6)</label>
+            <label class="check-label"><input type="checkbox" id="unreadOnly" /> טרם אישרתי קריאה</label>
+            <label class="check-label"><input type="checkbox" id="recOnly" /> עם המלצות הנהלה בלבד</label>
+          </div>
+          <button class="btn" id="resetFiltersBtn" type="button" style="justify-content:center;">נקה את כל הסינונים</button>
+        </aside>
+
+        <section style="min-width:0;">
+          <div class="sort-bar">
+            <strong id="resultsCount" style="color:var(--navy);">מציג 0 התרעות</strong>
+            <div class="sort-controls">
+              <label for="groupSelect">קיבוץ:</label>
+              <select id="groupSelect">
+                <option value="priority">לפי סדר עדיפות דורית</option>
+                <option value="severity">לפי רמת חומרה</option>
+                <option value="source">לפי מקור רשמי</option>
+                <option value="none">רשימה רציפה (ללא קיבוץ)</option>
+              </select>
+              <label for="sortSelect">מיון:</label>
+              <select id="sortSelect">
+                <option value="dorit">עדיפות דורית + חומרה</option>
+                <option value="severity_date">דחוף קודם (אדום)</option>
+                <option value="date_desc">החדש ביותר קודם</option>
+                <option value="unread_first">טרם אושר קודם</option>
+              </select>
+            </div>
+          </div>
+          <div id="alertsList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===== VIEW 2: GENERAL "WHO KNOWS" OVERVIEW (FOR PNINA & MANAGEMENT) ===== -->
+    <section id="whoOverviewView" style="display:none;">
+      <div class="panel" style="margin-bottom:12px;">
+        <h2 class="panel-title" style="font-size:16px;margin-bottom:3px;">תמונת מצב מרכזית — "מי יודע" (כלל האירועים יחד)</h2>
+        <div style="font-size:12.5px;color:var(--muted);">מבט הנהלה מרוכז על מצב אישורי הקריאה, אירועים בבדיקה והמלצות שניתנו — לחץ על כל אירוע לפתיחה ולטיפול.</div>
+      </div>
+
+      <div class="kpi-grid-4">
+        <div class="kpi-card kpi-red">
+          <div class="kpi-label">התרעות אדומות פעילות</div>
+          <div class="kpi-num" id="woRedTotal">0</div>
+          <div class="kpi-sub">רמה 1 ממוקדת בלבד</div>
+        </div>
+        <div class="kpi-card kpi-orange">
+          <div class="kpi-label">אדומות ללא אף מענה</div>
+          <div class="kpi-num" id="woRedUnacked">0</div>
+          <div class="kpi-sub">אף תפקידן עדיין לא אישר</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">אירועים בבדיקה פנימית</div>
+          <div class="kpi-num" id="woInCheck">0</div>
+          <div class="kpi-sub">מסומן ע"י לפחות תפקידן אחד</div>
+        </div>
+        <div class="kpi-card kpi-purple">
+          <div class="kpi-label">אירועים עם המלצת הנהלה</div>
+          <div class="kpi-num" id="woWithRecs">0</div>
+          <div class="kpi-sub">כולל הנחיות פעילות</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:12px;">
+        <h3 class="panel-title">כיסוי ומצב קריאה לפי תפקיד</h3>
+        <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>תפקיד</th>
+                <th>אושרה קריאה</th>
+                <th>בבדיקה פנימית</th>
+                <th>לא רלוונטי</th>
+                <th>אדומות ממתינות</th>
+                <th>המלצות שניתנו</th>
+              </tr>
+            </thead>
+            <tbody id="woRolesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="panel">
-        <h2 class="panel-title">התפלגות התרעות לפי מקור רשמי</h2>
-        <div id="chartSources"></div>
-      </div>
-      <div class="panel">
-        <h2 class="panel-title">התפלגות התרעות לפי סוג מפגע</h2>
-        <div id="chartHazards"></div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h3 class="panel-title" style="margin:0;">מטריצת אירועים וסטטוס תגובות</h3>
+          <div class="pill-group" id="woFilterPills" style="flex:none;">
+            <button class="pill-btn active" data-wo="red" type="button">כל האדומות</button>
+            <button class="pill-btn" data-wo="unacked" type="button">ללא אף אישור</button>
+            <button class="pill-btn" data-wo="check" type="button">בבדיקה פנימית</button>
+            <button class="pill-btn" data-wo="recs" type="button">עם המלצות הנהלה</button>
+          </div>
+        </div>
+        <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>אירוע</th>
+                <th>עדיפות / מקור</th>
+                <th>סטטוס תפקידים (מי יודע)</th>
+                <th>המלצות הנהלה</th>
+                <th>פעולה</th>
+              </tr>
+            </thead>
+            <tbody id="woMatrixBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <!-- Security Notice + Export -->
-    <div class="security-note">
-      <span><strong>תזכורת אבטחה:</strong> הסוכן האזרחי מיועד למעקב ושקיפות "מי יודע" בלבד. חל איסור להזין כאן שמות יבואנים, ח.פ או מספרי תיקי ש.ה.מ.</span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-navy" id="exportJsonBtn" type="button">ייצוא פיד לש.ה.מ</button>
-        <button class="btn" id="exportCsvBtn" type="button">ייצוא לאקסל</button>
-      </div>
-    </div>
-
-    <!-- Filters -->
-    <section class="filter-bar">
-      <input type="text" id="searchInput" placeholder="חיפוש חופשי: מוצר, מותג, מדינה, מפגע..." />
-      <div class="pill-group" id="sevPills">
-        <button class="pill-btn active" data-sev="all" type="button">הכל</button>
-        <button class="pill-btn sev1" data-sev="1" type="button">אדום</button>
-        <button class="pill-btn sev2" data-sev="2" type="button">כתום</button>
-        <button class="pill-btn sev3" data-sev="3" type="button">צהוב</button>
-      </div>
-      <select id="sourceFilter"><option value="all">כל המקורות</option></select>
-      <select id="hazardFilter"><option value="all">כל המפגעים</option></select>
-      <select id="sortSelect" title="סדר תצוגה">
-        <option value="severity_date">מיון: דחוף קודם (אדום)</option>
-        <option value="date_desc">מיון: תאריך חדש קודם</option>
-      </select>
-      <label class="check-label"><input type="checkbox" id="pubOnly" /> חשיפה ציבורית בלבד</label>
-      <label class="check-label"><input type="checkbox" id="unreadOnly" /> טרם אישרתי קריאה</label>
-      <label class="check-label"><input type="checkbox" id="recOnly" /> עם המלצות הנהלה בלבד</label>
-      <button class="btn" id="resetFiltersBtn" type="button">נקה סינון</button>
-    </section>
-
-    <div class="results-meta">
-      <span id="resultsCount">מציג 0 התרעות</span>
-      <span>סיווג שלב 1 מבוסס כללים דטרמיניסטיים ותרגום אוטומטי לעברית</span>
-    </div>
-
-    <section class="alerts-list" id="alertsList"></section>
-    </div>
-
-    <!-- Technical Admin Super-View -->
+    <!-- ===== VIEW 3: TECHNICAL ADMIN SUPER-VIEW ===== -->
     <section id="adminView" style="display:none;">
-      <div class="panel" style="margin-bottom:14px;">
+      <div class="panel" style="margin-bottom:12px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
           <div>
             <h2 class="panel-title" style="font-size:16px;margin-bottom:2px;">תצוגת על — מנהל טכני (בקרת שימוש, אמינות ושיפור)</h2>
@@ -968,58 +965,24 @@
             <button class="btn btn-muted" id="adminLogoutBtn" type="button">נעל תצוגת מנהל</button>
           </div>
         </div>
-        <div id="adminDigestStatus" style="display:none;margin-top:8px;font-size:12.5px;padding:7px 10px;border-radius:8px;background:var(--green-bg);color:var(--green);border:1px solid #86EFAC;"></div>
+        <div id="adminDigestStatus" style="display:none;margin-top:8px;font-size:12.5px;padding:7px 10px;border-radius:8px;"></div>
       </div>
 
-      <div class="kpi-grid" style="margin-bottom:14px;">
-        <div class="kpi-card">
-          <div class="kpi-label">סה"כ כניסות</div>
-          <div class="kpi-num" id="admVisits">0</div>
-          <div class="kpi-sub" id="admVisitsSub">7 ימים: 0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">כניסות ב־24 שעות</div>
-          <div class="kpi-num" id="admVisits24">0</div>
-          <div class="kpi-sub" id="admDevices">מחשב: 0 | נייד: 0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">קליקים למקור הרשמי</div>
-          <div class="kpi-num" id="admClicks">0</div>
-          <div class="kpi-sub" id="admExports">ייצואים: 0</div>
-        </div>
-        <div class="kpi-card kpi-orange">
-          <div class="kpi-label">שיעור "לא רלוונטי"</div>
-          <div class="kpi-num" id="admNoise">0%</div>
-          <div class="kpi-sub">מדד רעש לטיוב סינון</div>
-        </div>
-        <div class="kpi-card kpi-red">
-          <div class="kpi-label">קודים שגויים</div>
-          <div class="kpi-num" id="admPinFails">0</div>
-          <div class="kpi-sub">ניסיונות אימות שנכשלו</div>
-        </div>
-        <div class="kpi-card kpi-red">
-          <div class="kpi-label">תקלות מערכת</div>
-          <div class="kpi-num" id="admSysErr">0</div>
-          <div class="kpi-sub">כשלי אוטומציה בענן</div>
-        </div>
+      <div class="kpi-grid" style="margin-bottom:12px;">
+        <div class="kpi-card"><div class="kpi-label">סה"כ כניסות</div><div class="kpi-num" id="admVisits">0</div><div class="kpi-sub" id="admVisitsSub">7 ימים: 0</div></div>
+        <div class="kpi-card"><div class="kpi-label">כניסות ב־24 שעות</div><div class="kpi-num" id="admVisits24">0</div><div class="kpi-sub" id="admDevices">מחשב: 0 | נייד: 0</div></div>
+        <div class="kpi-card"><div class="kpi-label">קליקים למקור</div><div class="kpi-num" id="admClicks">0</div><div class="kpi-sub" id="admExports">ייצואים: 0</div></div>
+        <div class="kpi-card kpi-orange"><div class="kpi-label">שיעור "לא רלוונטי"</div><div class="kpi-num" id="admNoise">0%</div><div class="kpi-sub">מדד רעש לטיוב</div></div>
+        <div class="kpi-card kpi-red"><div class="kpi-label">קודים שגויים</div><div class="kpi-num" id="admPinFails">0</div><div class="kpi-sub">ניסיונות שנכשלו</div></div>
+        <div class="kpi-card kpi-red"><div class="kpi-label">תקלות מערכת</div><div class="kpi-num" id="admSysErr">0</div><div class="kpi-sub">כשלי ענן</div></div>
       </div>
 
-      <div class="panel" style="margin-bottom:14px;">
-        <h3 class="panel-title">שימוש, מעורבות וממתינות אדומות לפי תפקיד</h3>
+      <div class="panel" style="margin-bottom:12px;">
+        <h3 class="panel-title">שימוש ומעורבות לפי תפקיד</h3>
         <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
         <div class="admin-table-wrap">
           <table class="admin-table">
-            <thead>
-              <tr>
-                <th>תפקיד</th>
-                <th>כניסות</th>
-                <th>אושרה קריאה</th>
-                <th>בבדיקה פנימית</th>
-                <th>לא רלוונטי</th>
-                <th>אדומות ממתינות</th>
-                <th>קליקים למקור</th>
-              </tr>
-            </thead>
+            <thead><tr><th>תפקיד</th><th>כניסות</th><th>אושרה קריאה</th><th>בבדיקה פנימית</th><th>לא רלוונטי</th><th>אדומות ממתינות</th><th>קליקים למקור</th></tr></thead>
             <tbody id="admRolesBody"></tbody>
           </table>
         </div>
@@ -1027,45 +990,27 @@
 
       <div class="admin-grid-2">
         <div class="panel">
-          <h3 class="panel-title">היסטוריית ריצות ענן (גיטהאב — תזמון לא עגול)</h3>
+          <h3 class="panel-title">היסטוריית ריצות ענן</h3>
           <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
           <div class="admin-table-wrap">
             <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>מועד ריצה</th>
-                  <th>סטטוס</th>
-                  <th>מקורות</th>
-                  <th>התרעות</th>
-                  <th>זמן (שנ')</th>
-                  <th>תרגומים חדשים</th>
-                </tr>
-              </thead>
+              <thead><tr><th>מועד ריצה</th><th>סטטוס</th><th>מקורות</th><th>התרעות</th><th>זמן</th><th>תרגומים</th></tr></thead>
               <tbody id="admRunsBody"></tbody>
             </table>
           </div>
         </div>
         <div class="panel">
-          <h3 class="panel-title">איכות נתונים ומדדי כיסוי (לשיפור האלגוריתם)</h3>
-          <div id="admQualityBox" style="font-size:13px;line-height:1.75;color:var(--text);"></div>
+          <h3 class="panel-title">איכות נתונים ומדדי כיסוי</h3>
+          <div id="admQualityBox" style="font-size:12.5px;line-height:1.75;color:var(--text);"></div>
         </div>
       </div>
 
-      <div class="panel" style="margin-bottom:14px;">
-        <h3 class="panel-title">שורות אישור קיימות בלשונית "מי יודע" (כולל ניקוי שורות ניסוי)</h3>
+      <div class="panel" style="margin-bottom:12px;">
+        <h3 class="panel-title">שורות אישור קיימות בלשונית "מי יודע"</h3>
         <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
         <div class="admin-table-wrap">
           <table class="admin-table">
-            <thead>
-              <tr>
-                <th>מזהה התרעה</th>
-                <th>תפקיד</th>
-                <th>סטטוס</th>
-                <th>הערה / המלצה</th>
-                <th>עודכן</th>
-                <th>פעולה</th>
-              </tr>
-            </thead>
+            <thead><tr><th>מזהה</th><th>תפקיד</th><th>סטטוס</th><th>הערה / המלצה</th><th>עודכן</th><th>פעולה</th></tr></thead>
             <tbody id="admWhoRowsBody"></tbody>
           </table>
         </div>
@@ -1076,16 +1021,7 @@
         <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
         <div class="admin-table-wrap">
           <table class="admin-table">
-            <thead>
-              <tr>
-                <th>זמן</th>
-                <th>אירוע</th>
-                <th>תפקיד</th>
-                <th>מזהה</th>
-                <th>פירוט</th>
-                <th>מכשיר</th>
-              </tr>
-            </thead>
+            <thead><tr><th>זמן</th><th>אירוע</th><th>תפקיד</th><th>מזהה</th><th>פירוט</th><th>מכשיר</th></tr></thead>
             <tbody id="admLogsBody"></tbody>
           </table>
         </div>
@@ -1098,50 +1034,47 @@
     </div>
   </main>
 
-  <!-- Entry Gate Modal (Role + PIN or Guest) -->
+  <!-- Dedicated Event Management Modal -->
+  <div class="modal-backdrop" id="eventModal">
+    <div class="modal modal-lg" id="eventModalContent"></div>
+  </div>
+
+  <!-- Entry Gate Modal -->
   <div class="modal-backdrop" id="entryModal">
     <div class="modal">
       <h3>כניסה ללוח ההתרעות הבינלאומיות</h3>
       <p>בחר תפקיד והזן קוד אישי בן ארבע ספרות לאישור קריאה, או היכנס כאורח לצפייה בלבד.</p>
-      <div style="margin-bottom:10px;">
-        <label for="entryRoleSelect" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">תפקיד:</label>
-        <select id="entryRoleSelect" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:var(--text);"></select>
-      </div>
-      <div style="margin-bottom:10px;">
-        <label for="entryPinInput" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">קוד אישי (4 ספרות):</label>
-        <input type="password" id="entryPinInput" inputmode="numeric" maxlength="8" placeholder="****" style="text-align:center;font-size:20px;letter-spacing:6px;margin-bottom:0;" />
-      </div>
+      <label for="entryRoleSelect" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">תפקיד:</label>
+      <select id="entryRoleSelect"></select>
+      <label for="entryPinInput" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">קוד אישי (4 ספרות):</label>
+      <input type="password" id="entryPinInput" inputmode="numeric" maxlength="8" placeholder="****" style="text-align:center;font-size:20px;letter-spacing:6px;" />
       <div id="entryError" style="display:none;color:#B91C1C;background:#FDECEA;border:1px solid #F5C2C0;border-radius:8px;padding:7px 10px;font-size:12.5px;margin-bottom:10px;"></div>
-      <div class="modal-actions" style="margin-bottom:12px;">
+      <div class="modal-actions" style="margin-bottom:10px;">
         <button class="btn btn-navy" id="entryRoleSubmitBtn" type="button" style="flex:1;justify-content:center;">כניסה כתפקידן</button>
         <button class="btn" id="entryCancelBtn" type="button" style="display:none;">ביטול</button>
       </div>
       <div class="entry-divider"><span>או</span></div>
       <button class="btn" id="entryGuestBtn" type="button" style="width:100%;justify-content:center;min-height:42px;">כניסה כאורח (ללא קוד — צפייה בלבד)</button>
-      <div style="text-align:center;margin-top:12px;">
+      <div style="text-align:center;margin-top:10px;">
         <button class="admin-entry-btn" id="entryAdminBtn" type="button" style="background:none;border:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;">כניסת מנהל טכני ⚙</button>
       </div>
     </div>
   </div>
 
-  <!-- PIN Modal -->
+  <!-- Admin PIN Modal -->
   <div class="modal-backdrop" id="pinModal">
     <div class="modal">
-      <h3 id="pinModalTitle">אימות קוד אישי</h3>
-      <p id="pinModalDesc">
-        הזן קוד אישי בן ארבע ספרות כדי לאשר קריאה או לעדכן סטטוס תפעולי עבור התפקיד הנבחר.
-      </p>
+      <h3 id="pinModalTitle">כניסה לתצוגת על — מנהל טכני</h3>
+      <p id="pinModalDesc">הזן קוד מנהל טכני לצפייה בנתוני שימוש, אמינות העדכונים וניהול שורות.</p>
       <input type="password" id="pinInput" inputmode="numeric" maxlength="8" placeholder="****" style="text-align:center;font-size:20px;letter-spacing:6px;" />
       <div id="pinError" style="display:none;color:#B91C1C;background:#FDECEA;border:1px solid #F5C2C0;border-radius:8px;padding:7px 10px;font-size:12.5px;margin-bottom:10px;"></div>
       <div class="modal-actions">
         <button class="btn btn-navy" id="submitPinBtn" type="button">אמת ובצע</button>
-        <button class="btn" id="clearPinBtn" type="button" style="display:none;">נקה קוד שמור</button>
         <button class="btn" id="closePinBtn" type="button">ביטול</button>
       </div>
     </div>
   </div>
 
-  <!-- Local inline fallback so double-clicking docs/index.html works without a server -->
   <script src="data/alerts_inline.js"></script>
   <script>
     const ROLES = [
@@ -1153,394 +1086,18 @@
       "דוברות",
       "אחראי התרעות בינלאומיות"
     ];
-
     const GUEST_ROLE = "אורח";
-
-    const STATUS_LABELS = {
-      read: "אושרה קריאה",
-      check: "בבדיקה פנימית",
-      irrel: "לא רלוונטי"
-    };
-
-    const SYNC_URL = "https://script.google.com/macros/s/AKfycbyZoEqRH8XLJXZxqyyAOYVhJQMCPAAl8LDROW7nI_poke9YRepGQ1H2to96JRG5OsQ3Ow/exec";
-    const LS_STATE = "food_alerts_who_knows_v2";
-    const SS_ROLE = "fa_session_role_v2";
-    const SS_PIN = "fa_session_pin_v2";
-    const SS_NAME = "fa_session_name_v2";
-
-    const memStore = {};
-    function safeGet(key, fallback) {
-      try {
-        const v = window.localStorage.getItem(key);
-        return v !== null ? v : fallback;
-      } catch (e) {
-        return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : fallback;
-      }
-    }
-    function safeSet(key, val) {
-      memStore[key] = String(val);
-      try { window.localStorage.setItem(key, String(val)); } catch (e) {}
-    }
-    function safeRemove(key) {
-      delete memStore[key];
-      try { window.localStorage.removeItem(key); } catch (e) {}
-    }
-    function ssGet(key, fallback) {
-      try {
-        const v = window.sessionStorage.getItem(key);
-        return v !== null ? v : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
-    function ssSet(key, val) {
-      try { window.sessionStorage.setItem(key, String(val)); } catch (e) {}
-    }
-    function ssRemove(key) {
-      try { window.sessionStorage.removeItem(key); } catch (e) {}
-    }
-
-    let rawData = { meta: { counts: {}, sources: [] }, alerts: [] };
-    let whoState = {};
-    let activeRole = GUEST_ROLE;
-    let sessionPin = "";
-    let sessionName = "";
-    let hasChosenRole = false;
-    let sevFilter = "all";
-    let pendingAction = null;
-
-    function isGuest() {
-      return activeRole === GUEST_ROLE;
-    }
-
-    function updateRoleHeader() {
-      const chip = document.getElementById("activeRoleChip");
-      const swBtn = document.getElementById("switchRoleBtn");
-      const unreadChk = document.getElementById("unreadOnly");
-      if (chip) {
-        if (isGuest()) {
-          chip.textContent = "מצב: אורח (צפייה בלבד)";
-          chip.classList.remove("is-verified");
-        } else {
-          chip.textContent = `מחובר: ${activeRole} ✓`;
-          chip.classList.add("is-verified");
-        }
-      }
-      if (swBtn) {
-        swBtn.textContent = isGuest() ? "התחבר כתפקידן" : "החלף תפקיד";
-      }
-      if (unreadChk) {
-        const lbl = unreadChk.closest("label");
-        if (lbl) lbl.style.display = isGuest() ? "none" : "inline-flex";
-        if (isGuest()) unreadChk.checked = false;
-      }
-    }
-
-    function openEntryModal(allowCancel, errorMsg) {
-      const cancelBtn = document.getElementById("entryCancelBtn");
-      const errEl = document.getElementById("entryError");
-      const pinInp = document.getElementById("entryPinInput");
-      const roleSel = document.getElementById("entryRoleSelect");
-      if (cancelBtn) cancelBtn.style.display = allowCancel ? "inline-flex" : "none";
-      if (roleSel && !isGuest()) roleSel.value = activeRole;
-      if (pinInp) pinInp.value = "";
-      if (errEl) {
-        if (errorMsg) {
-          errEl.textContent = errorMsg;
-          errEl.style.display = "block";
-        } else {
-          errEl.style.display = "none";
-        }
-      }
-      document.getElementById("entryModal").classList.add("open");
-    }
-
-    function closeEntryModal() {
-      document.getElementById("entryModal").classList.remove("open");
-    }
-
-    function getRolePin() {
-      return sessionPin || "";
-    }
-    function setRolePin(_role, pin) {
-      sessionPin = pin || "";
-      if (sessionPin) ssSet(SS_PIN, sessionPin);
-      else ssRemove(SS_PIN);
-    }
-
-    function updatePinBadge() {
-      updateRoleHeader();
-    }
-
-    const ADMIN_ROLE = "מנהל טכני";
-    let adminPin = "";
-    let adminStatsCache = null;
-    let pinModalMode = "role"; // "role" | "admin"
-
-    function getDeviceLabel() {
-      return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "") ? "מובייל" : "מחשב";
-    }
-
-    function logEvent(eventType, alertId, detail) {
-      try {
-        fetch(SYNC_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "log_event",
-            event_type: eventType,
-            role: activeRole,
-            alert_id: alertId || "",
-            detail: detail || "",
-            device: getDeviceLabel()
-          })
-        }).catch(() => {});
-      } catch (e) {}
-    }
-
-    function openPinModal(errorMsg, mode) {
-      pinModalMode = mode || "role";
-      const isAdm = pinModalMode === "admin";
-      document.getElementById("pinModalTitle").textContent = isAdm
-        ? "כניסה לתצוגת על — מנהל טכני"
-        : `אימות קוד אישי — ${activeRole}`;
-      document.getElementById("pinModalDesc").textContent = isAdm
-        ? "הזן קוד מנהל טכני לצפייה בנתוני שימוש, אמינות העדכונים וניהול שורות."
-        : "הזן קוד אישי בן ארבע ספרות כדי לאשר קריאה או לעדכן סטטוס תפעולי עבור התפקיד הנבחר.";
-      const inp = document.getElementById("pinInput");
-      inp.value = isAdm ? "" : (getRolePin(activeRole) || "");
-      const errEl = document.getElementById("pinError");
-      if (errorMsg) {
-        errEl.textContent = errorMsg;
-        errEl.style.display = "block";
-      } else {
-        errEl.style.display = "none";
-      }
-      document.getElementById("clearPinBtn").style.display = (!isAdm && getRolePin(activeRole)) ? "inline-flex" : "none";
-      document.getElementById("pinModal").classList.add("open");
-      setTimeout(() => inp.focus(), 50);
-    }
-
-    function closePinModal() {
-      document.getElementById("pinModal").classList.remove("open");
-    }
-
-    function loadLocalState() {
-      try {
-        whoState = JSON.parse(safeGet(LS_STATE, "{}") || "{}");
-      } catch (e) {
-        whoState = {};
-      }
-    }
-
-    function saveLocalState() {
-      safeSet(LS_STATE, JSON.stringify(whoState));
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function getRoleEntry(alertId, role) {
-      return (whoState[alertId] && whoState[alertId][role]) || null;
-    }
-
-    function isUnreadByMe(alertId) {
-      if (isGuest()) {
-        return !whoState[alertId] || Object.keys(whoState[alertId]).length === 0;
-      }
-      return !getRoleEntry(alertId, activeRole);
-    }
-
-    async function fetchSharedState() {
-      const badge = document.getElementById("syncModeBadge");
-      try {
-        const res = await fetch(SYNC_URL + "?t=" + Date.now(), { cache: "no-store" });
-        const json = await res.json();
-        if (json && json.ok && json.state) {
-          whoState = json.state;
-          saveLocalState();
-          renderAll();
-          if (badge) badge.innerHTML = `<span style="color:var(--green);font-weight:700;">● סנכרון צוות חי פעיל</span>`;
-          return true;
-        }
-      } catch (e) {
-        console.warn("Shared sync GET failed:", e);
-        if (badge) badge.innerHTML = `<span style="color:var(--orange);font-weight:700;">● שגיאת תקשורת לגיליון — מציג שמור</span>`;
-      }
-      return false;
-    }
-
-    async function setRoleStatus(alertId, status, note, explicitPin) {
-      if (isGuest()) {
-        openEntryModal(true, "יש להתחבר כתפקידן עם קוד אישי כדי לאשר קריאה או לעדכן סטטוס.");
-        return false;
-      }
-      const pin = (explicitPin !== undefined ? explicitPin : sessionPin).trim();
-      if (!pin) {
-        pendingAction = { alertId, status, note };
-        openEntryModal(true, "יש להזין קוד אישי לתפקיד הנבחר.");
-        return false;
-      }
-
-      try {
-        const res = await fetch(SYNC_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            alert_id: alertId,
-            role: activeRole,
-            pin,
-            status,
-            note: (note || "").trim().slice(0, 200),
-            device: getDeviceLabel()
-          })
-        });
-        const json = await res.json();
-        if (json && json.ok) {
-          setRolePin(activeRole, pin);
-          updateRoleHeader();
-          if (!whoState[alertId]) whoState[alertId] = {};
-          const prevEntry = whoState[alertId][activeRole] || {};
-          whoState[alertId][activeRole] = {
-            status,
-            note: (note || "").trim().slice(0, 200),
-            updated_at: json.updated_at || "",
-            confirmed_by: json.confirmed_by || activeRole,
-            recommendation: json.recommendation !== undefined ? json.recommendation : (prevEntry.recommendation || "")
-          };
-          saveLocalState();
-          pendingAction = null;
-          closePinModal();
-          renderAll();
-          return true;
-        }
-        if (json && json.error === "invalid_pin") {
-          setRolePin(activeRole, "");
-          updateRoleHeader();
-          pendingAction = null;
-          openEntryModal(true, "קוד אישי שגוי לתפקיד שנבחר — הפעולה לא נשמרה.");
-          return false;
-        }
-        openPinModal("לא ניתן לשמור כרגע מול השרת. נסה שוב בעוד רגע.");
-        return false;
-      } catch (e) {
-        console.warn("Shared sync POST failed:", e);
-        pendingAction = { alertId, status, note };
-        openPinModal("שגיאת רשת באימות הקוד מול הגיליון — הפעולה לא נשמרה.");
-        return false;
-      }
-    }
-
-    function populateEntryRoles() {
-      const sel = document.getElementById("entryRoleSelect");
-      if (sel) {
-        sel.innerHTML = ROLES.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
-      }
-      updateRoleHeader();
-    }
-
-    function populateFilterDropdowns() {
-      const sources = [...new Set(rawData.alerts.map(a => a.source_name_he))].sort();
-      const hazards = [...new Set(rawData.alerts.map(a => a.hazard_type_he))].sort();
-      const sSel = document.getElementById("sourceFilter");
-      const hSel = document.getElementById("hazardFilter");
-      sSel.innerHTML = `<option value="all">כל המקורות</option>` + sources.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
-      hSel.innerHTML = `<option value="all">כל המפגעים</option>` + hazards.map(h => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join("");
-    }
-
-    function renderMetaAndSources() {
-      const meta = rawData.meta || {};
-      document.getElementById("metaGenerated").textContent = meta.generated_at_il
-        ? `עודכן: ${meta.generated_at_il} (שעון ישראל)`
-        : "מוכן לתצוגה";
-
-      const chips = (meta.sources || []).map(s => {
-        const ok = s.status === "ok";
-        return `<span class="src-chip" title="${escapeHtml(s.error || "תקין")}">
-          <span class="dot ${ok ? "dot-ok" : "dot-err"}"></span>
-          ${escapeHtml(s.name_he)} (${s.count})
-        </span>`;
-      }).join("");
-      document.getElementById("sourceChips").innerHTML = chips || `<span class="src-chip">לא נמצאו מקורות</span>`;
-
-      const badge = document.getElementById("syncModeBadge");
-      const refBtn = document.getElementById("refreshSyncBtn");
-      badge.innerHTML = `<span style="color:var(--green);font-weight:700;">● סנכרון צוות חי פעיל</span>`;
-      refBtn.style.display = "inline-flex";
-    }
-
-    function setPendingChip(elId, count, colorClass) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      if (isGuest()) {
-        if (count <= 0) {
-          el.textContent = "טופל בצוות ✓";
-          el.className = "kpi-pending p-done";
-        } else {
-          el.textContent = `ללא אישור צוות: ${count}`;
-          el.className = `kpi-pending ${colorClass}`;
-        }
-      } else {
-        if (count <= 0) {
-          el.textContent = "הכול אושר ✓";
-          el.className = "kpi-pending p-done";
-        } else {
-          el.textContent = `ממתין לאישורך: ${count}`;
-          el.className = `kpi-pending ${colorClass}`;
-        }
-      }
-    }
-
-    function renderKPIs() {
-      const alerts = rawData.alerts || [];
-      const sev1 = alerts.filter(a => a.severity === 1);
-      const sev2 = alerts.filter(a => a.severity === 2);
-      const sev3 = alerts.filter(a => a.severity === 3);
-      const pub = alerts.filter(a => a.public_exposure);
-
-      document.getElementById("kpiTotal").textContent = alerts.length;
-      document.getElementById("kpiSev1").textContent = sev1.length;
-      document.getElementById("kpiSev2").textContent = sev2.length;
-      document.getElementById("kpiSev3").textContent = sev3.length;
-      document.getElementById("kpiPub").textContent = pub.length;
-      document.getElementById("kpiUnread").textContent = alerts.filter(a => isUnreadByMe(a.id)).length;
-      const lbl = document.getElementById("kpiUnreadLabel");
-      if (lbl) lbl.textContent = isGuest() ? "ללא אישור צוות" : "ממתין לאישור שלי";
-      document.getElementById("kpiRoleSub").textContent = isGuest() ? "מצב אורח — צפייה בלבד" : `עבור: ${activeRole}`;
-
-      setPendingChip("kpiSev1Pending", sev1.filter(a => isUnreadByMe(a.id)).length, "");
-      setPendingChip("kpiSev2Pending", sev2.filter(a => isUnreadByMe(a.id)).length, "p-orange");
-      setPendingChip("kpiSev3Pending", sev3.filter(a => isUnreadByMe(a.id)).length, "p-neutral");
-      setPendingChip("kpiPubPending", pub.filter(a => isUnreadByMe(a.id)).length, "p-purple");
-    }
-
-    function renderBars(elId, entries, color) {
-      const maxVal = Math.max(1, ...entries.map(e => e[1]));
-      document.getElementById(elId).innerHTML = entries.map(([label, val]) => `
-        <div class="bar-row">
-          <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(label)}">${escapeHtml(label)}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((val / maxVal) * 100)}%;background:${color};"></div></div>
-          <div style="text-align:left;font-weight:700;color:var(--navy);">${val}</div>
-        </div>`).join("");
-    }
-
-    function renderAnalytics() {
-      const bySrc = {};
-      const byHaz = {};
-      (rawData.alerts || []).forEach(a => {
-        bySrc[a.source_name_he] = (bySrc[a.source_name_he] || 0) + 1;
-        byHaz[a.hazard_type_he] = (byHaz[a.hazard_type_he] || 0) + 1;
-      });
-      renderBars("chartSources", Object.entries(bySrc).sort((a, b) => b[1] - a[1]), "#1B365D");
-      renderBars("chartHazards", Object.entries(byHaz).sort((a, b) => b[1] - a[1]), "#2563EB");
-    }
-
+    const STATUS_LABELS = { read: "אושרה קריאה", check: "בבדיקה פנימית", irrel: "לא רלוונטי" };
+    const PRIORITY_GROUPS = [
+      { id: 1, label: "מזון לתינוקות ומזון ייעודי", short: "1. תינוקות וייעודי" },
+      { id: 2, label: "מותגים בינלאומיים גלובליים", short: "2. מותגים גלובליים" },
+      { id: 3, label: "פירות וירקות טריים", short: "3. פירות וירקות" },
+      { id: 4, label: "גבינות ומוצרי חלב", short: "4. גבינות וחלב" },
+      { id: 5, label: "ירקות ופירות קפואים", short: "5. קפואים" },
+      { id: 6, label: "תבלינים ועשבי תיבול", short: "6. תבלינים" },
+      { id: 7, label: "כל היתר", short: "7. כל היתר" }
+    ];
+    const DORIT_CORE_CODES = new Set(["EU_RASFF", "US_FDA_LIVE", "US_OPENFDA", "IE_FSAI", "HK_CFS", "KR_MFDS"]);
     const REC_PRESETS = [
       "עצירת שחרור בהסגר",
       "בדיקה דחופה בש.ה.מ",
@@ -1550,211 +1107,488 @@
       "מעקב בלבד"
     ];
 
-    function getAutoRecommendation(a) {
+    const SYNC_URL = "https://script.google.com/macros/s/AKfycbyZoEqRH8XLJXZxqyyAOYVhJQMCPAAl8LDROW7nI_poke9YRepGQ1H2to96JRG5OsQ3Ow/exec";
+    const LS_STATE = "food_alerts_who_knows_v2";
+    const SS_ROLE = "fa_session_role_v2";
+    const SS_PIN = "fa_session_pin_v2";
+    const SS_NAME = "fa_session_name_v2";
+
+    const memStore = {};
+    function safeGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : fb; } }
+    function safeSet(k, v) { memStore[k] = String(v); try { localStorage.setItem(k, String(v)); } catch (e) {} }
+    function ssGet(k, fb) { try { const v = sessionStorage.getItem(k); return v !== null ? v : fb; } catch (e) { return fb; } }
+    function ssSet(k, v) { try { sessionStorage.setItem(k, String(v)); } catch (e) {} }
+    function ssRemove(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+
+    let rawData = { meta: { counts: {}, sources: [] }, alerts: [] };
+    let whoState = {};
+    let activeRole = GUEST_ROLE;
+    let sessionPin = "";
+    let hasChosenRole = false;
+    let adminPin = "";
+    let adminStatsCache = null;
+
+    let enabledSources = new Set();
+    let activeCat = "all"; // "all" | "1".."7"
+    let sevFilter = "all";
+    let woFilter = "red";
+    let openEventId = "";
+    let collapsedGroups = new Set();
+
+    function isGuest() { return activeRole === GUEST_ROLE; }
+    function getDeviceLabel() { return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "") ? "מובייל" : "מחשב"; }
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function getRoleEntry(alertId, role) { return (whoState[alertId] && whoState[alertId][role]) || null; }
+    function getAlertRecs(alertId) {
+      const m = whoState[alertId] || {};
+      return Object.entries(m)
+        .filter(([, e]) => e && String(e.recommendation || "").trim())
+        .map(([role, e]) => ({ role, recommendation: String(e.recommendation).trim(), updated_at: String(e.updated_at || "") }));
+    }
+    function getAutoRec(a) {
       if (a.recommendation_he) return a.recommendation_he;
-      if (a.sensitive_pop) return "עדיפות עליונה (אוכלוסייה רגישה / מזון תינוקות): בדיקה מיידית בש.ה.מ, היערכות דוברות ובחינת עצירת שחרור בהסגר.";
-      if (a.severity === 1 && String(a.brand || "").includes("מושחר")) {
-        return "התרעה אדומה עם מותג מושחר: פנייה לנקודת קשר בינלאומית לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ.";
-      }
-      if (a.severity === 1) return "אירוע חמור: בדיקה דחופה בש.ה.מ והחלטה על פעולה מונעת בתחנות ההסגר.";
+      if ((a.priority_group || 7) === 1) return "עדיפות עליונה (מזון לתינוקות / ייעודי): בדיקה מיידית בש.ה.מ, היערכות דוברות ובחינת עצירת שחרור בהסגר.";
+      if (a.severity === 1) return "אירוע קריטי: בדיקה דחופה בש.ה.מ והחלטה על פעולה מונעת בתחנות ההסגר.";
       if (a.severity === 2) return "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה.";
-      return "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים.";
+      return "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות.";
+    }
+    function isUnreadByMe(alertId) {
+      if (isGuest()) return !whoState[alertId] || Object.keys(whoState[alertId]).length === 0;
+      return !getRoleEntry(alertId, activeRole);
     }
 
-    function getAlertRecommendations(alertId) {
-      const roleMap = whoState[alertId] || {};
-      return Object.entries(roleMap)
-        .filter(([, e]) => e && String(e.recommendation || "").trim())
-        .map(([role, e]) => ({
-          role,
-          recommendation: String(e.recommendation).trim(),
-          updated_at: String(e.updated_at || ""),
-          confirmed_by: String(e.confirmed_by || role)
-        }));
+    function logEvent(eventType, alertId, detail) {
+      try {
+        fetch(SYNC_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "log_event", event_type: eventType, role: activeRole, alert_id: alertId || "", detail: detail || "", device: getDeviceLabel() })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function updateRoleHeader() {
+      const chip = document.getElementById("activeRoleChip");
+      const swBtn = document.getElementById("switchRoleBtn");
+      const unreadChk = document.getElementById("unreadOnly");
+      if (chip) {
+        chip.textContent = isGuest() ? "מצב: אורח (צפייה בלבד)" : `מחובר: ${activeRole} ✓`;
+        chip.classList.toggle("is-verified", !isGuest());
+      }
+      if (swBtn) swBtn.textContent = isGuest() ? "התחבר כתפקידן" : "החלף תפקיד";
+      if (unreadChk) {
+        const lbl = unreadChk.closest("label");
+        if (lbl) lbl.style.display = isGuest() ? "none" : "flex";
+        if (isGuest()) unreadChk.checked = false;
+      }
+    }
+
+    function openEntryModal(allowCancel, errorMsg) {
+      document.getElementById("entryCancelBtn").style.display = allowCancel ? "inline-flex" : "none";
+      const roleSel = document.getElementById("entryRoleSelect");
+      if (roleSel && !isGuest()) roleSel.value = activeRole;
+      document.getElementById("entryPinInput").value = "";
+      const errEl = document.getElementById("entryError");
+      if (errorMsg) { errEl.textContent = errorMsg; errEl.style.display = "block"; }
+      else errEl.style.display = "none";
+      document.getElementById("entryModal").classList.add("open");
+    }
+    function closeEntryModal() { document.getElementById("entryModal").classList.remove("open"); }
+
+    function openPinModal(errorMsg) {
+      document.getElementById("pinInput").value = "";
+      const errEl = document.getElementById("pinError");
+      if (errorMsg) { errEl.textContent = errorMsg; errEl.style.display = "block"; }
+      else errEl.style.display = "none";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 40);
+    }
+    function closePinModal() { document.getElementById("pinModal").classList.remove("open"); }
+
+    function initEnabledSources() {
+      const codes = (rawData.meta && rawData.meta.sources || []).map(s => s.code);
+      if (!codes.length) {
+        enabledSources = new Set((rawData.alerts || []).map(a => a.source_code));
+      } else if (!enabledSources.size) {
+        enabledSources = new Set(codes);
+      }
+    }
+
+    function renderMetaAndSources() {
+      const meta = rawData.meta || {};
+      document.getElementById("metaGenerated").textContent = meta.generated_at_il ? `עודכן: ${meta.generated_at_il} (שעון ישראל)` : "מוכן לתצוגה";
+      const sources = meta.sources || [];
+      document.getElementById("sourceChips").innerHTML = sources.map(s => {
+        const isOn = enabledSources.has(s.code);
+        const dotCls = s.status === "ok" ? "dot-ok" : "dot-err";
+        return `<button class="src-chip${isOn ? "" : " is-off"}" type="button" data-src-code="${escapeHtml(s.code)}" title="${isOn ? "לחץ להסתרה" : "לחץ להצגה"}">
+          <span class="dot ${dotCls}"></span>${escapeHtml(s.name_he)} (${s.count})
+        </button>`;
+      }).join("");
+      document.querySelectorAll("#sourceChips .src-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const code = btn.dataset.srcCode;
+          if (enabledSources.has(code)) {
+            if (enabledSources.size > 1) enabledSources.delete(code);
+          } else {
+            enabledSources.add(code);
+          }
+          renderAll();
+        });
+      });
+    }
+
+    function getSourceScopedAlerts() {
+      return (rawData.alerts || []).filter(a => !enabledSources.size || enabledSources.has(a.source_code));
+    }
+
+    function renderSidebarCounts() {
+      const scoped = getSourceScopedAlerts();
+      const counts = { all: scoped.length };
+      PRIORITY_GROUPS.forEach(g => counts[String(g.id)] = 0);
+      scoped.forEach(a => { const pg = String(a.priority_group || 7); counts[pg] = (counts[pg] || 0) + 1; });
+
+      const catHtml = `<button class="cat-btn${activeCat === "all" ? " active" : ""}" type="button" data-cat="all"><span>כל הקטגוריות</span><span class="cat-count">${counts.all}</span></button>`
+        + PRIORITY_GROUPS.map(g => `<button class="cat-btn${activeCat === String(g.id) ? " active" : ""}" type="button" data-cat="${g.id}"><span>${escapeHtml(g.short)}</span><span class="cat-count">${counts[String(g.id)] || 0}</span></button>`).join("");
+
+      document.getElementById("catList").innerHTML = catHtml;
+      document.getElementById("mobileCatStrip").innerHTML = catHtml;
+      document.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderAll();
+        });
+      });
+    }
+
+    function setPendingChip(id, count, cls) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (isGuest()) {
+        el.textContent = count <= 0 ? "טופל בצוות ✓" : `ללא מענה: ${count}`;
+        el.className = count <= 0 ? "kpi-pending p-done" : `kpi-pending ${cls}`;
+      } else {
+        el.textContent = count <= 0 ? "הכול אושר ✓" : `ממתין לאישורך: ${count}`;
+        el.className = count <= 0 ? "kpi-pending p-done" : `kpi-pending ${cls}`;
+      }
+    }
+
+    function renderKPIs() {
+      const scoped = getSourceScopedAlerts();
+      const s1 = scoped.filter(a => a.severity === 1);
+      const s2 = scoped.filter(a => a.severity === 2);
+      const s3 = scoped.filter(a => a.severity === 3);
+      const topFocus = scoped.filter(a => (a.priority_group || 7) <= 2);
+
+      document.getElementById("kpiTotal").textContent = scoped.length;
+      document.getElementById("kpiSev1").textContent = s1.length;
+      document.getElementById("kpiSev2").textContent = s2.length;
+      document.getElementById("kpiSev3").textContent = s3.length;
+      document.getElementById("kpiFocusTop").textContent = topFocus.length;
+      document.getElementById("kpiUnread").textContent = scoped.filter(a => isUnreadByMe(a.id)).length;
+      document.getElementById("kpiUnreadLabel").textContent = isGuest() ? "ללא אישור צוות" : "ממתין לאישור שלי";
+      document.getElementById("kpiRoleSub").textContent = isGuest() ? "מצב אורח — צפייה בלבד" : `עבור: ${activeRole}`;
+
+      setPendingChip("kpiSev1Pending", s1.filter(a => isUnreadByMe(a.id)).length, "");
+      setPendingChip("kpiSev2Pending", s2.filter(a => isUnreadByMe(a.id)).length, "p-orange");
+      setPendingChip("kpiSev3Pending", s3.filter(a => isUnreadByMe(a.id)).length, "p-neutral");
+      setPendingChip("kpiPubPending", topFocus.filter(a => isUnreadByMe(a.id)).length, "p-purple");
     }
 
     function getFilteredAlerts() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const src = document.getElementById("sourceFilter").value;
       const haz = document.getElementById("hazardFilter").value;
-      const pubOnly = document.getElementById("pubOnly").checked;
+      const focusOnly = document.getElementById("focusOnly").checked;
       const unreadOnly = document.getElementById("unreadOnly").checked;
-      const recOnly = document.getElementById("recOnly") && document.getElementById("recOnly").checked;
+      const recOnly = document.getElementById("recOnly").checked;
 
-      const list = (rawData.alerts || []).filter(a => {
+      const list = getSourceScopedAlerts().filter(a => {
+        const pg = a.priority_group || 7;
+        if (activeCat !== "all" && String(pg) !== activeCat) return false;
+        if (focusOnly && pg > 6) return false;
         if (sevFilter !== "all" && String(a.severity) !== sevFilter) return false;
-        if (src !== "all" && a.source_name_he !== src) return false;
         if (haz !== "all" && a.hazard_type_he !== haz) return false;
-        if (pubOnly && !a.public_exposure) return false;
         if (unreadOnly && !isUnreadByMe(a.id)) return false;
-        if (recOnly && !getAlertRecommendations(a.id).length) return false;
+        if (recOnly && !getAlertRecs(a.id).length) return false;
         if (q) {
-          const hay = [
-            a.title_he, a.title_orig, a.hazard_he, a.hazard_orig,
-            a.brand, a.origin_country_he, a.reporting_country_he,
-            a.source_name_he, a.gtin, a.source_ref, a.recommendation_he
-          ].join(" ").toLowerCase();
+          const hay = [a.title_he, a.title_orig, a.hazard_he, a.brand, a.origin_country_he, a.growing_region_he, a.source_name_he, a.priority_group_he, a.gtin].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      const sortMode = document.getElementById("sortSelect") ? document.getElementById("sortSelect").value : "severity_date";
-      if (sortMode === "severity_date") {
-        list.sort((a, b) => (a.severity - b.severity) || String(b.date).localeCompare(String(a.date)));
-      } else {
+      const sortMode = document.getElementById("sortSelect").value;
+      if (sortMode === "dorit") {
+        list.sort((a, b) => ((a.priority_group || 7) - (b.priority_group || 7)) || (a.severity - b.severity) || String(b.date).localeCompare(String(a.date)));
+      } else if (sortMode === "severity_date") {
+        list.sort((a, b) => (a.severity - b.severity) || ((a.priority_group || 7) - (b.priority_group || 7)) || String(b.date).localeCompare(String(a.date)));
+      } else if (sortMode === "date_desc") {
         list.sort((a, b) => String(b.date).localeCompare(String(a.date)) || (a.severity - b.severity));
+      } else if (sortMode === "unread_first") {
+        list.sort((a, b) => (Number(isUnreadByMe(b.id)) - Number(isUnreadByMe(a.id))) || ((a.priority_group || 7) - (b.priority_group || 7)) || (a.severity - b.severity));
       }
       return list;
     }
 
+    function renderCompactCard(a) {
+      const sevCls = a.severity === 1 ? "b-sev1" : (a.severity === 2 ? "b-sev2" : "b-sev3");
+      const pg = a.priority_group || 7;
+      const pgCls = pg === 1 ? "b-pg1" : (pg === 2 ? "b-pg2" : "b-pg");
+      const pgLabel = a.priority_group_he || "כל היתר";
+      const roleMap = whoState[a.id] || {};
+      const ackCount = Object.values(roleMap).filter(e => e && e.status === "read").length;
+      const chkCount = Object.values(roleMap).filter(e => e && e.status === "check").length;
+      const recs = getAlertRecs(a.id);
+      const regionTxt = a.growing_region_he || a.origin_country_he || "";
+      const showRegion = (pg === 3 || pg === 6) && regionTxt && regionTxt !== "לא צוין";
+
+      return `<article class="compact-card sev-${a.severity}" onclick="openEventModal('${escapeHtml(a.id)}')">
+        ${a.image_url ? `<img class="compact-thumb" src="${escapeHtml(a.image_url)}" alt="תמונת מוצר" loading="lazy" onerror="this.style.display='none'" />` : ""}
+        <div class="compact-main">
+          <div class="badge-row">
+            <span class="badge ${sevCls}">רמה ${a.severity}</span>
+            <span class="badge ${pgCls}">${escapeHtml(pgLabel)}</span>
+            <span class="badge b-src">${escapeHtml(a.source_name_he)}</span>
+            ${showRegion ? `<span class="badge b-region">מקור/גידול: ${escapeHtml(regionTxt)}</span>` : ""}
+            <span class="date-tag">${escapeHtml(a.date)}</span>
+          </div>
+          <div class="compact-title">${escapeHtml(a.title_he || a.title_orig)}</div>
+          <div class="compact-sub">${escapeHtml(a.hazard_he || a.hazard_orig)}</div>
+          <div class="compact-foot">
+            <div class="compact-who-sum">
+              ${ackCount ? `<span style="color:var(--green);">✓ ${ackCount} אישרו</span>` : `<span>טרם אושר בצוות</span>`}
+              ${chkCount ? `<span style="color:var(--blue);">• ${chkCount} בבדיקה</span>` : ""}
+              ${recs.length ? `<span class="badge b-rec">המלצת הנהלה (${recs.length})</span>` : ""}
+            </div>
+            <button class="btn btn-sm btn-navy" type="button" onclick="event.stopPropagation();openEventModal('${escapeHtml(a.id)}')">פתח אירוע לטיפול ←</button>
+          </div>
+        </div>
+      </article>`;
+    }
+
     function renderAlerts() {
       const filtered = getFilteredAlerts();
-      document.getElementById("resultsCount").textContent = `מציג ${filtered.length} מתוך ${rawData.alerts.length} התרעות`;
+      const scopedLen = getSourceScopedAlerts().length;
+      document.getElementById("resultsCount").textContent = `מציג ${filtered.length} מתוך ${scopedLen} התרעות`;
       const container = document.getElementById("alertsList");
-
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty-state">לא נמצאו התרעות התואמות לסינון הנוכחי.</div>`;
+        container.innerHTML = `<div class="empty-state">לא נמצאו התרעות התואמות לסינון הנוכחי. נסה לנקות סינון או להדליק מקורות נוספים.</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(a => {
-        const sevCls = a.severity === 1 ? "b-sev1" : (a.severity === 2 ? "b-sev2" : "b-sev3");
-        const myEntry = getRoleEntry(a.id, activeRole);
-        const rolePills = ROLES.map(r => {
-          const e = getRoleEntry(a.id, r);
-          let cls = "role-pill";
-          let label = r;
-          if (e) {
-            if (e.status === "read") { cls += " st-read"; label = `${r} ✓`; }
-            else if (e.status === "check") { cls += " st-check"; label = `${r} (בבדיקה)`; }
-            else if (e.status === "irrel") { cls += " st-irrel"; label = `${r} (לא רלוונטי)`; }
-          }
-          if (r === activeRole) cls += " is-me";
-          const tip = e ? `${STATUS_LABELS[e.status] || e.status} • אושר ע"י: ${e.confirmed_by || r} • ${e.updated_at || ""}${e.note ? " • " + e.note : ""}` : "טרם נצפה";
-          return `<span class="${cls}" title="${escapeHtml(tip)}">${escapeHtml(label)}</span>`;
-        }).join("");
+      const groupMode = document.getElementById("groupSelect").value;
+      if (groupMode === "none") {
+        container.innerHTML = `<div class="group-items">${filtered.map(renderCompactCard).join("")}</div>`;
+        return;
+      }
 
-        const thumbHtml = a.image_url
-          ? `<img class="alert-thumb" src="${escapeHtml(a.image_url)}" alt="תמונת מוצר" loading="lazy" onerror="this.style.display='none'" />`
-          : "";
+      const groups = new Map();
+      filtered.forEach(a => {
+        let key = "";
+        let label = "";
+        if (groupMode === "priority") {
+          const pg = a.priority_group || 7;
+          key = `pg_${pg}`;
+          label = `${pg}. ${a.priority_group_he || "כל היתר"}`;
+        } else if (groupMode === "severity") {
+          key = `sev_${a.severity}`;
+          label = a.severity === 1 ? "רמה 1 — אדום (קריטי)" : (a.severity === 2 ? "רמה 2 — כתום (בינוני)" : "רמה 3 — צהוב (אופק)");
+        } else {
+          key = `src_${a.source_code}`;
+          label = a.source_name_he || a.source_code;
+        }
+        if (!groups.has(key)) groups.set(key, { key, label, items: [] });
+        groups.get(key).items.push(a);
+      });
 
-        return `
-        <article class="alert-card sev-${a.severity}">
-          <div class="alert-card-head">
-            <div class="badge-row">
-              <span class="badge ${sevCls}">רמה ${a.severity} — ${escapeHtml(a.severity_he)}</span>
-              <span class="badge b-src">${escapeHtml(a.source_name_he)}</span>
-              <span class="badge b-haz">${escapeHtml(a.hazard_type_he)}</span>
-              ${a.sensitive_pop ? `<span class="badge b-inf">אוכלוסייה רגישה / תינוקות</span>` : ""}
-              ${a.public_exposure ? `<span class="badge b-pub">חשיפה ציבורית</span>` : ""}
-            </div>
-            <div class="badge-row">
-              <span class="date-tag">תאריך: ${escapeHtml(a.date)}</span>
-              <a class="btn" href="${escapeHtml(a.source_url)}" target="_blank" rel="noopener noreferrer" onclick="logEvent('source_link_click','${escapeHtml(a.id)}','${escapeHtml(a.source_name_he)}')" style="padding:4px 9px;font-size:11.5px;color:var(--blue);">למקור הרשמי ↗</a>
-            </div>
+      container.innerHTML = [...groups.values()].map(g => {
+        const redCnt = g.items.filter(x => x.severity === 1).length;
+        const isCol = collapsedGroups.has(g.key);
+        return `<div class="group-section${isCol ? " collapsed" : ""}" data-group="${escapeHtml(g.key)}">
+          <div class="group-header" onclick="toggleGroup('${escapeHtml(g.key)}')">
+            <span>${isCol ? "◂" : "▾"} ${escapeHtml(g.label)}</span>
+            <span class="group-meta">
+              ${redCnt ? `<span class="badge b-sev1">${redCnt} אדומות</span>` : ""}
+              <span class="badge b-src">${g.items.length} התרעות</span>
+            </span>
           </div>
-
-          <div class="alert-body">
-            <div class="alert-main">
-              <h3 class="alert-title">${escapeHtml(a.title_he || a.title_orig)}</h3>
-              <div class="alert-orig">${escapeHtml(a.title_orig)}</div>
-              <p class="alert-hazard"><strong>תיאור המפגע:</strong> ${escapeHtml(a.hazard_he || a.hazard_orig)}</p>
-              <div class="meta-grid">
-                <span><strong>מותג / יצרן:</strong> ${escapeHtml(a.brand)}</span>
-                <span><strong>ארץ מקור:</strong> ${escapeHtml(a.origin_country_he)}</span>
-                <span><strong>סיווג מקור:</strong> ${escapeHtml(a.raw_class || "—")}</span>
-                ${a.gtin ? `<span><strong>ברקוד:</strong> ${escapeHtml(a.gtin)}</span>` : ""}
-                <span><strong>אצווה / זיהוי:</strong> ${escapeHtml(a.lot_info || "ראה מקור")}</span>
-              </div>
-              <div class="auto-rec-box">
-                <strong>המלצה תפעולית מוצעת (שלב 1):</strong> ${escapeHtml(getAutoRecommendation(a))}
-              </div>
-            </div>
-            ${thumbHtml}
-          </div>
-
-          <div class="who-bar">
-            <div class="who-pills">
-              <span class="who-label">מי יודע:</span>
-              ${rolePills}
-            </div>
-            ${(() => {
-              const recs = getAlertRecommendations(a.id);
-              if (!recs.length) return "";
-              return `<div class="mgmt-recs-box">
-                <div class="mgmt-recs-title">המלצות והנחיות הנהלה באירוע:</div>
-                ${recs.map(r => `<div><strong>${escapeHtml(r.role)}:</strong> ${escapeHtml(r.recommendation)}${r.updated_at ? ` <span style="color:var(--muted);font-size:11px;">(${escapeHtml(r.updated_at)})</span>` : ""}</div>`).join("")}
-              </div>`;
-            })()}
-            ${isGuest() ? `
-            <div class="guest-bar">
-              <span>מצב אורח (צפייה בלבד)</span>
-              <button class="btn btn-navy" type="button" onclick="openEntryModal(true)">התחבר כתפקידן לאישור קריאה</button>
-            </div>` : `
-            <div class="who-actions">
-              <button class="btn btn-ok" type="button" onclick="handleWhoAction('${escapeHtml(a.id)}', 'read', this)">אשר קריאה (${escapeHtml(activeRole)})</button>
-              <button class="btn btn-warn" type="button" onclick="handleWhoAction('${escapeHtml(a.id)}', 'check', this)">בבדיקה פנימית</button>
-              <button class="btn btn-muted" type="button" onclick="handleWhoAction('${escapeHtml(a.id)}', 'irrel', this)">לא רלוונטי</button>
-              <input class="note-input" type="text" maxlength="160" placeholder="הערה תפעולית קצרה (ללא שמות יבואנים!)" value="${escapeHtml(myEntry ? myEntry.note : "")}" />
-            </div>
-            <div class="rec-composer">
-              <div class="rec-composer-label">הוסף / עדכן המלצה או הנחיה לאירוע:</div>
-              <div class="rec-presets">
-                ${REC_PRESETS.map(p => `<button class="rec-preset-btn" type="button" onclick="applyRecPreset(this, '${escapeHtml(p)}')">${escapeHtml(p)}</button>`).join("")}
-              </div>
-              <div class="rec-input-row">
-                <input class="rec-input" type="text" maxlength="260" placeholder="כתוב המלצה או בחר תגית למעלה (ללא שמות יבואנים)" value="${escapeHtml(myEntry && myEntry.recommendation ? myEntry.recommendation : "")}" />
-                <button class="btn btn-navy rec-save-btn" type="button" onclick="handleSaveRecommendation('${escapeHtml(a.id)}', this)">שמור המלצה</button>
-              </div>
-            </div>`}
-          </div>
-        </article>`;
+          <div class="group-items">${g.items.map(renderCompactCard).join("")}</div>
+        </div>`;
       }).join("");
     }
 
-    function applyRecPreset(btn, presetText) {
-      const inp = btn.closest(".rec-composer").querySelector(".rec-input");
+    function toggleGroup(key) {
+      if (collapsedGroups.has(key)) collapsedGroups.delete(key);
+      else collapsedGroups.add(key);
+      renderAlerts();
+    }
+
+    /* ===== DEDICATED EVENT MANAGEMENT MODAL ===== */
+    function openEventModal(alertId) {
+      const a = (rawData.alerts || []).find(x => x.id === alertId);
+      if (!a) return;
+      openEventId = alertId;
+      renderEventModal(a);
+      document.getElementById("eventModal").classList.add("open");
+    }
+    function closeEventModal() {
+      openEventId = "";
+      document.getElementById("eventModal").classList.remove("open");
+    }
+
+    function renderEventModal(a) {
+      const sevCls = a.severity === 1 ? "b-sev1" : (a.severity === 2 ? "b-sev2" : "b-sev3");
+      const pg = a.priority_group || 7;
+      const pgCls = pg === 1 ? "b-pg1" : (pg === 2 ? "b-pg2" : "b-pg");
+      const myEntry = getRoleEntry(a.id, activeRole);
+      const recs = getAlertRecs(a.id);
+
+      const rolePills = ROLES.map(r => {
+        const e = getRoleEntry(a.id, r);
+        let cls = "role-pill";
+        let lbl = r;
+        if (e) {
+          if (e.status === "read") { cls += " st-read"; lbl = `${r} ✓`; }
+          else if (e.status === "check") { cls += " st-check"; lbl = `${r} (בבדיקה)`; }
+          else if (e.status === "irrel") { cls += " st-irrel"; lbl = `${r} (לא רלוונטי)`; }
+        }
+        if (r === activeRole) cls += " is-me";
+        return `<span class="${cls}" title="${e ? escapeHtml(e.updated_at + (e.note ? " • " + e.note : "")) : "טרם נצפה"}">${escapeHtml(lbl)}</span>`;
+      }).join("");
+
+      document.getElementById("eventModalContent").innerHTML = `
+        <div class="ev-head">
+          <div class="badge-row">
+            <span class="badge ${sevCls}">רמה ${a.severity} — ${escapeHtml(a.severity_he)}</span>
+            <span class="badge ${pgCls}">${escapeHtml(a.priority_group_he || "כל היתר")}</span>
+            <span class="badge b-src">${escapeHtml(a.source_name_he)}</span>
+            <span class="badge b-haz">${escapeHtml(a.hazard_type_he)}</span>
+            <span class="date-tag">${escapeHtml(a.date)}</span>
+          </div>
+          <button class="btn btn-sm" type="button" onclick="closeEventModal()">✕ סגור</button>
+        </div>
+
+        <div class="ev-body-top">
+          <div style="flex:1;min-width:0;">
+            <h3 style="margin:0 0 4px;font-size:18px;">${escapeHtml(a.title_he || a.title_orig)}</h3>
+            <div class="ev-orig">${escapeHtml(a.title_orig)}</div>
+            <p style="color:var(--text);font-size:13.5px;margin:0 0 8px;"><strong>תיאור המפגע:</strong> ${escapeHtml(a.hazard_he || a.hazard_orig)}</p>
+            <div class="meta-grid">
+              <span><strong>מותג / יצרן:</strong> ${escapeHtml(a.brand)}${a.is_global_brand ? " (מותג גלובלי)" : ""}</span>
+              <span><strong>ארץ מקור / גידול:</strong> ${escapeHtml(a.growing_region_he || a.origin_country_he)}</span>
+              <span><strong>סיווג מקור:</strong> ${escapeHtml(a.raw_class || "—")}</span>
+              ${a.gtin ? `<span><strong>ברקוד:</strong> ${escapeHtml(a.gtin)}</span>` : ""}
+              <span><strong>אצווה:</strong> ${escapeHtml(a.lot_info || "ראה מקור")}</span>
+            </div>
+            <div style="margin-top:8px;">
+              <a class="btn btn-sm" href="${escapeHtml(a.source_url)}" target="_blank" rel="noopener noreferrer" onclick="logEvent('source_link_click','${escapeHtml(a.id)}','${escapeHtml(a.source_name_he)}')" style="color:var(--blue);">פתיחת המקור הרשמי ↗</a>
+            </div>
+          </div>
+          ${a.image_url ? `<img class="ev-thumb" src="${escapeHtml(a.image_url)}" alt="תמונת מוצר" onerror="this.style.display='none'" />` : ""}
+        </div>
+
+        <div class="auto-rec-box">
+          <strong>המלצה תפעולית מוצעת (שלב 1):</strong> ${escapeHtml(getAutoRec(a))}
+        </div>
+
+        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;">
+          <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:6px;">סטטוס "מי יודע" בארגון:</div>
+          <div class="badge-row" style="margin-bottom:6px;">${rolePills}</div>
+          ${recs.length ? `<div class="mgmt-recs-box">
+            <div class="mgmt-recs-title">המלצות והנחיות הנהלה באירוע:</div>
+            ${recs.map(r => `<div><strong>${escapeHtml(r.role)}:</strong> ${escapeHtml(r.recommendation)}${r.updated_at ? ` <span style="color:var(--muted);font-size:11px;">(${escapeHtml(r.updated_at)})</span>` : ""}</div>`).join("")}
+          </div>` : ""}
+
+          ${isGuest() ? `
+            <div class="guest-bar">
+              <span>מצב אורח (צפייה בלבד)</span>
+              <button class="btn btn-navy btn-sm" type="button" onclick="openEntryModal(true)">התחבר כתפקידן לאישור קריאה והמלצה</button>
+            </div>
+          ` : `
+            <div class="who-actions" style="margin-top:8px;">
+              <button class="btn btn-ok" type="button" onclick="handleModalStatus('${escapeHtml(a.id)}','read',this)">אשר קריאה (${escapeHtml(activeRole)})</button>
+              <button class="btn btn-warn" type="button" onclick="handleModalStatus('${escapeHtml(a.id)}','check',this)">בבדיקה פנימית</button>
+              <button class="btn btn-muted" type="button" onclick="handleModalStatus('${escapeHtml(a.id)}','irrel',this)">לא רלוונטי</button>
+              <input class="note-input" id="evNoteInput" type="text" maxlength="160" placeholder="הערה תפעולית קצרה (ללא שמות יבואנים)" value="${escapeHtml(myEntry ? myEntry.note : "")}" />
+            </div>
+            <div class="rec-composer">
+              <div style="font-size:12px;font-weight:700;color:var(--navy);">הוסף / עדכן המלצה או הנחיה לאירוע:</div>
+              <div class="rec-presets">
+                ${REC_PRESETS.map(p => `<button class="rec-preset-btn" type="button" onclick="applyModalPreset('${escapeHtml(p)}')">${escapeHtml(p)}</button>`).join("")}
+              </div>
+              <div class="rec-input-row">
+                <input class="rec-input" id="evRecInput" type="text" maxlength="260" placeholder="כתוב המלצה או בחר תגית למעלה (ללא שמות יבואנים)" value="${escapeHtml(myEntry && myEntry.recommendation ? myEntry.recommendation : "")}" />
+                <button class="btn btn-navy rec-save-btn" type="button" onclick="handleModalSaveRec('${escapeHtml(a.id)}',this)">שמור המלצה</button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function applyModalPreset(txt) {
+      const inp = document.getElementById("evRecInput");
       if (!inp) return;
       const cur = inp.value.trim();
-      if (!cur) inp.value = presetText;
-      else if (!cur.includes(presetText)) inp.value = `${cur} • ${presetText}`.slice(0, 260);
+      if (!cur) inp.value = txt;
+      else if (!cur.includes(txt)) inp.value = `${cur} • ${txt}`.slice(0, 260);
       inp.focus();
     }
 
-    function handleSaveRecommendation(alertId, btn) {
-      const inp = btn.closest(".rec-composer").querySelector(".rec-input");
-      const recText = inp ? inp.value.trim() : "";
-      if (!recText) {
-        if (inp) { inp.placeholder = "יש להזין המלצה או לבחור תגית למעלה"; inp.focus(); }
-        return;
-      }
-      saveRoleRecommendation(alertId, recText, btn);
-    }
-
-    async function saveRoleRecommendation(alertId, recText, btn) {
-      if (isGuest()) {
-        openEntryModal(true, "יש להתחבר כתפקידן עם קוד אישי כדי לשמור המלצה לאירוע.");
-        return false;
-      }
-      if (!sessionPin) {
-        openEntryModal(true, "יש להזין קוד אישי לתפקיד הנבחר.");
-        return false;
-      }
-      const origTxt = btn ? btn.textContent : "שמור המלצה";
-      if (btn) { btn.disabled = true; btn.textContent = "שומר..."; }
+    async function handleModalStatus(alertId, status, btn) {
+      if (isGuest() || !sessionPin) { openEntryModal(true, "יש להתחבר כתפקידן עם קוד אישי."); return; }
+      const note = (document.getElementById("evNoteInput") || {}).value || "";
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "שומר...";
       try {
         const res = await fetch(SYNC_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "save_recommendation",
-            alert_id: alertId,
-            role: activeRole,
-            pin: sessionPin,
-            recommendation: recText.slice(0, 260),
-            device: getDeviceLabel()
-          })
+          body: JSON.stringify({ action: "update_status", alert_id: alertId, role: activeRole, pin: sessionPin, status, note: note.trim().slice(0, 200), device: getDeviceLabel() })
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          if (!whoState[alertId]) whoState[alertId] = {};
+          const prev = whoState[alertId][activeRole] || {};
+          whoState[alertId][activeRole] = {
+            status,
+            note: note.trim().slice(0, 200),
+            updated_at: json.updated_at || "",
+            confirmed_by: json.confirmed_by || activeRole,
+            recommendation: json.recommendation !== undefined ? json.recommendation : (prev.recommendation || "")
+          };
+          safeSet(LS_STATE, JSON.stringify(whoState));
+          renderAll();
+          const a = (rawData.alerts || []).find(x => x.id === alertId);
+          if (a && openEventId === alertId) renderEventModal(a);
+        } else if (json && json.error === "invalid_pin") {
+          openEntryModal(true, "קוד אישי שגוי — הפעולה לא נשמרה.");
+        }
+      } catch (e) {
+        alert("שגיאת תקשורת בשמירת הסטטוס.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    }
+
+    async function handleModalSaveRec(alertId, btn) {
+      if (isGuest() || !sessionPin) { openEntryModal(true, "יש להתחבר כתפקידן עם קוד אישי."); return; }
+      const inp = document.getElementById("evRecInput");
+      const rec = inp ? inp.value.trim() : "";
+      if (!rec) { if (inp) { inp.placeholder = "יש להזין המלצה או לבחור תגית"; inp.focus(); } return; }
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "שומר...";
+      try {
+        const res = await fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save_recommendation", alert_id: alertId, role: activeRole, pin: sessionPin, recommendation: rec.slice(0, 260), device: getDeviceLabel() })
         });
         const json = await res.json();
         if (json && json.ok) {
@@ -1765,109 +1599,88 @@
             note: json.note !== undefined ? json.note : (prev.note || ""),
             updated_at: json.updated_at || "",
             confirmed_by: json.confirmed_by || activeRole,
-            recommendation: json.recommendation || recText
+            recommendation: json.recommendation || rec
           };
-          saveLocalState();
+          safeSet(LS_STATE, JSON.stringify(whoState));
           renderAll();
-          return true;
+          const a = (rawData.alerts || []).find(x => x.id === alertId);
+          if (a && openEventId === alertId) renderEventModal(a);
+        } else if (json && json.error === "invalid_pin") {
+          openEntryModal(true, "קוד אישי שגוי — ההמלצה לא נשמרה.");
         }
-        if (json && json.error === "invalid_pin") {
-          setRolePin(activeRole, "");
-          updateRoleHeader();
-          openEntryModal(true, "קוד אישי שגוי לתפקיד שנבחר — ההמלצה לא נשמרה.");
-          return false;
-        }
-        alert("לא ניתן לשמור את ההמלצה כרגע מול השרת.");
-        return false;
       } catch (e) {
-        console.warn("saveRoleRecommendation failed:", e);
-        alert("שגיאת תקשורת בשמירת ההמלצה. נסה שוב.");
-        return false;
+        alert("שגיאת תקשורת בשמירת ההמלצה.");
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = origTxt; }
+        btn.disabled = false;
+        btn.textContent = orig;
       }
     }
 
-    function handleWhoAction(alertId, status, btn) {
-      const noteInput = btn.closest(".who-actions").querySelector(".note-input");
-      setRoleStatus(alertId, status, noteInput ? noteInput.value : "");
+    /* ===== GENERAL "WHO KNOWS" OVERVIEW VIEW ===== */
+    function renderWhoOverview() {
+      const alerts = rawData.alerts || [];
+      const redAlerts = alerts.filter(a => a.severity === 1);
+      const redUnacked = redAlerts.filter(a => !whoState[a.id] || !Object.keys(whoState[a.id]).length);
+      const inCheck = alerts.filter(a => Object.values(whoState[a.id] || {}).some(e => e && e.status === "check"));
+      const withRecs = alerts.filter(a => getAlertRecs(a.id).length > 0);
+
+      document.getElementById("woRedTotal").textContent = redAlerts.length;
+      document.getElementById("woRedUnacked").textContent = redUnacked.length;
+      document.getElementById("woInCheck").textContent = inCheck.length;
+      document.getElementById("woWithRecs").textContent = withRecs.length;
+
+      document.getElementById("woRolesBody").innerHTML = ROLES.map(r => {
+        let readC = 0, chkC = 0, irrC = 0, recC = 0;
+        alerts.forEach(a => {
+          const e = getRoleEntry(a.id, r);
+          if (!e) return;
+          if (e.status === "read") readC++;
+          else if (e.status === "check") chkC++;
+          else if (e.status === "irrel") irrC++;
+          if (String(e.recommendation || "").trim()) recC++;
+        });
+        const pendingRed = redAlerts.filter(a => !getRoleEntry(a.id, r)).length;
+        return `<tr>
+          <td><strong>${escapeHtml(r)}</strong></td>
+          <td style="color:var(--green);font-weight:700;">${readC}</td>
+          <td style="color:var(--blue);font-weight:700;">${chkC}</td>
+          <td>${irrC}</td>
+          <td style="color:${pendingRed ? "var(--red)" : "var(--green)"};font-weight:700;">${pendingRed}</td>
+          <td style="color:#3730A3;font-weight:700;">${recC}</td>
+        </tr>`;
+      }).join("");
+
+      let list = redAlerts;
+      if (woFilter === "unacked") list = redUnacked;
+      else if (woFilter === "check") list = inCheck;
+      else if (woFilter === "recs") list = withRecs;
+
+      document.getElementById("woMatrixBody").innerHTML = list.length
+        ? list.slice(0, 60).map(a => {
+            const pills = ROLES.map(r => {
+              const e = getRoleEntry(a.id, r);
+              if (!e) return "";
+              const cls = e.status === "read" ? "st-read" : (e.status === "check" ? "st-check" : "st-irrel");
+              return `<span class="role-pill ${cls}">${escapeHtml(r)}</span>`;
+            }).join(" ") || `<span style="color:var(--muted);font-size:11.5px;">טרם הגיבו</span>`;
+            const recs = getAlertRecs(a.id).map(r => `<div><b>${escapeHtml(r.role)}:</b> ${escapeHtml(r.recommendation)}</div>`).join("") || "—";
+            return `<tr>
+              <td style="min-width:200px;"><strong>${escapeHtml(a.title_he || a.title_orig)}</strong><br/><span style="font-size:11px;color:var(--muted);">${escapeHtml(a.date)}</span></td>
+              <td>${escapeHtml(a.priority_group_he || "כל היתר")}<br/><span style="font-size:11px;color:var(--muted);">${escapeHtml(a.source_name_he)}</span></td>
+              <td>${pills}</td>
+              <td style="min-width:170px;">${recs}</td>
+              <td><button class="btn btn-sm btn-navy" type="button" onclick="openEventModal('${escapeHtml(a.id)}')">פתח</button></td>
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="5" style="text-align:center;color:var(--muted);">אין אירועים התואמים לסינון זה כרגע.</td></tr>`;
     }
 
-    function renderAll() {
-      renderMetaAndSources();
-      renderKPIs();
-      renderAnalytics();
-      renderAlerts();
-    }
-
-    function downloadFile(filename, content, mime) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    }
-
-    function exportJson() {
-      logEvent("export_click", "", "JSON");
-      const payload = {
-        meta: rawData.meta,
-        exported_at: new Date().toISOString(),
-        alerts: getFilteredAlerts().map(a => ({
-          ...a,
-          who_knows_status: whoState[a.id] || {}
-        }))
-      };
-      downloadFile("food_alerts_feed.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
-    }
-
-    function exportCsv() {
-      logEvent("export_click", "", "CSV");
-      const rows = getFilteredAlerts();
-      const headers = ["מזהה", "תאריך", "רמת חומרה", "מקור", "סוג מפגע", "כותרת בעברית", "כותרת מקור", "מותג/יצרן", "ארץ מקור", "ברקוד", "חשיפה ציבורית", "קישור מקור"];
-      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const lines = [
-        headers.map(esc).join(","),
-        ...rows.map(a => [
-          a.id, a.date, a.severity_he, a.source_name_he, a.hazard_type_he,
-          a.title_he, a.title_orig, a.brand, a.origin_country_he, a.gtin,
-          a.public_exposure ? "כן" : "לא", a.source_url
-        ].map(esc).join(","))
-      ];
-      downloadFile("food_alerts_export.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
-    }
-
-    function switchView(view) {
-      const alertsView = document.getElementById("alertsView");
-      const adminView = document.getElementById("adminView");
-      const tAlerts = document.getElementById("tabAlertsBtn");
-      const tAdmin = document.getElementById("tabAdminBtn");
-      if (view === "admin") {
-        alertsView.style.display = "none";
-        adminView.style.display = "block";
-        tAlerts.classList.remove("btn-navy");
-        tAdmin.classList.add("btn-navy");
-      } else {
-        alertsView.style.display = "block";
-        adminView.style.display = "none";
-        tAlerts.classList.add("btn-navy");
-        tAdmin.classList.remove("btn-navy");
-      }
-    }
-
+    /* ===== ADMIN VIEW ===== */
     async function fetchAdminStats(pin) {
-      const adminIconBtn = document.getElementById("adminIconBtn");
-      const adminBtn = document.getElementById("adminBtn");
-      const refreshBtn = document.getElementById("refreshAdminBtn");
-      const origAdminText = adminBtn ? adminBtn.textContent : "כניסת מנהל טכני";
-      const origRefreshText = refreshBtn ? refreshBtn.textContent : "רענן נתוני מערכת";
-      if (adminIconBtn) adminIconBtn.disabled = true;
-      if (adminBtn) { adminBtn.disabled = true; adminBtn.textContent = "טוען..."; }
-      if (refreshBtn) { refreshBtn.disabled = true; refreshBtn.textContent = "טוען..."; }
+      const iconBtn = document.getElementById("adminIconBtn");
+      const footBtn = document.getElementById("adminBtn");
+      if (iconBtn) iconBtn.disabled = true;
+      if (footBtn) { footBtn.disabled = true; footBtn.textContent = "טוען..."; }
       try {
         const res = await fetch(SYNC_URL, {
           method: "POST",
@@ -1879,18 +1692,11 @@
           adminPin = pin;
           adminStatsCache = json.stats;
           if (!hasChosenRole) {
-            activeRole = GUEST_ROLE;
-            sessionPin = "";
-            sessionName = "";
-            hasChosenRole = true;
-            ssSet(SS_ROLE, GUEST_ROLE);
-            ssRemove(SS_PIN);
-            ssRemove(SS_NAME);
-            closeEntryModal();
-            updateRoleHeader();
-            renderAll();
+            activeRole = GUEST_ROLE; hasChosenRole = true; ssSet(SS_ROLE, GUEST_ROLE);
+            closeEntryModal(); updateRoleHeader(); renderAll();
           }
-          document.getElementById("adminTabs").style.display = "flex";
+          document.getElementById("tabAdminBtn").style.display = "inline-flex";
+          document.getElementById("refreshAdminBtn").style.display = "inline-flex";
           renderAdminView();
           switchView("admin");
           closePinModal();
@@ -1899,20 +1705,17 @@
         }
         if (json && json.error === "invalid_pin") {
           adminPin = "";
-          document.getElementById("adminTabs").style.display = "none";
-          openPinModal("קוד מנהל טכני שגוי.", "admin");
+          openPinModal("קוד מנהל טכני שגוי.");
           return false;
         }
-        openPinModal("שגיאה בטעינת נתוני מערכת.", "admin");
+        openPinModal("שגיאה בטעינת נתוני מערכת.");
         return false;
       } catch (e) {
-        console.warn("fetchAdminStats failed:", e);
-        openPinModal("שגיאת תקשורת בטעינת נתוני מערכת. נסה שוב.", "admin");
+        openPinModal("שגיאת תקשורת בטעינת נתוני מערכת.");
         return false;
       } finally {
-        if (adminIconBtn) adminIconBtn.disabled = false;
-        if (adminBtn) { adminBtn.disabled = false; adminBtn.textContent = origAdminText; }
-        if (refreshBtn) { refreshBtn.disabled = false; refreshBtn.textContent = origRefreshText; }
+        if (iconBtn) iconBtn.disabled = false;
+        if (footBtn) { footBtn.disabled = false; footBtn.textContent = "כניסת מנהל טכני"; }
       }
     }
 
@@ -1925,19 +1728,13 @@
           body: JSON.stringify({ action: "admin_clear_row", pin: adminPin, alert_id: alertId, role, device: getDeviceLabel() })
         });
         const json = await res.json();
-        if (json && json.ok) {
-          await fetchSharedState();
-          await fetchAdminStats(adminPin);
-        }
-      } catch (e) {
-        console.warn("adminClearRow failed:", e);
-      }
+        if (json && json.ok) { await fetchSharedState(); await fetchAdminStats(adminPin); }
+      } catch (e) {}
     }
 
     function renderAdminView() {
       const st = adminStatsCache;
       if (!st) return;
-
       document.getElementById("admVisits").textContent = st.total_visits;
       document.getElementById("admVisitsSub").textContent = `7 ימים: ${st.visits_7d}`;
       document.getElementById("admVisits24").textContent = st.visits_24h;
@@ -1946,10 +1743,9 @@
       document.getElementById("admExports").textContent = `ייצואים: ${st.total_exports}`;
       document.getElementById("admPinFails").textContent = st.pin_fails;
       document.getElementById("admSysErr").textContent = st.system_errors;
-
-      const totalAct = (st.who_rows || []).length;
-      const irrelAct = (st.who_rows || []).filter(r => r.status === "irrel").length;
-      document.getElementById("admNoise").textContent = totalAct ? `${Math.round((irrelAct / totalAct) * 100)}%` : "0%";
+      const totAct = (st.who_rows || []).length;
+      const irrAct = (st.who_rows || []).filter(r => r.status === "irrel").length;
+      document.getElementById("admNoise").textContent = totAct ? `${Math.round((irrAct / totAct) * 100)}%` : "0%";
 
       const alerts = rawData.alerts || [];
       const redAlerts = alerts.filter(a => a.severity === 1);
@@ -1957,117 +1753,143 @@
       document.getElementById("admRolesBody").innerHTML = ROLES.map(r => {
         const b = (st.by_role && st.by_role[r]) || { visits: 0, read: 0, check: 0, irrel: 0, source_clicks: 0 };
         const pendingRed = redAlerts.filter(a => !getRoleEntry(a.id, r)).length;
-        return `<tr>
-          <td><strong>${escapeHtml(r)}</strong></td>
-          <td>${b.visits}</td>
-          <td style="color:var(--green);font-weight:700;">${b.read}</td>
-          <td style="color:var(--blue);font-weight:700;">${b.check}</td>
-          <td>${b.irrel}</td>
-          <td style="color:${pendingRed ? "var(--red)" : "var(--green)"};font-weight:700;">${pendingRed}</td>
-          <td>${b.source_clicks}</td>
-        </tr>`;
-      }).join("") + `<tr>
-          <td><strong>אורח (צפייה בלבד)</strong></td>
-          <td>${guestStats.visits}</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>${guestStats.source_clicks}</td>
-        </tr>`;
+        return `<tr><td><strong>${escapeHtml(r)}</strong></td><td>${b.visits}</td><td style="color:var(--green);font-weight:700;">${b.read}</td><td style="color:var(--blue);font-weight:700;">${b.check}</td><td>${b.irrel}</td><td style="color:${pendingRed ? "var(--red)" : "var(--green)"};font-weight:700;">${pendingRed}</td><td>${b.source_clicks}</td></tr>`;
+      }).join("") + `<tr><td><strong>אורח (צפייה בלבד)</strong></td><td>${guestStats.visits}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>${guestStats.source_clicks}</td></tr>`;
 
       const runs = (rawData.meta && rawData.meta.runs_history) || [];
       document.getElementById("admRunsBody").innerHTML = runs.length
-        ? runs.slice(0, 12).map(rn => {
-            const stBadge = rn.status === "ok"
-              ? `<span class="badge" style="background:var(--green-bg);color:var(--green);">תקין</span>`
-              : (rn.status === "partial"
-                  ? `<span class="badge" style="background:var(--orange-bg);color:var(--orange);">חלקי</span>`
-                  : `<span class="badge" style="background:var(--red-bg);color:var(--red);">כשל</span>`);
-            return `<tr>
-              <td>${escapeHtml(rn.run_at_il)}</td>
-              <td>${stBadge}</td>
-              <td>${rn.ok_sources}/${rn.total_sources}</td>
-              <td>${rn.total_alerts}</td>
-              <td>${rn.duration_sec}</td>
-              <td>${rn.new_translations}</td>
-            </tr>`;
-          }).join("")
-        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">היסטוריה תצטבר מהריצה האוטומטית הבאה.</td></tr>`;
+        ? runs.slice(0, 12).map(rn => `<tr><td>${escapeHtml(rn.run_at_il)}</td><td>${rn.status === "ok" ? "תקין" : (rn.status === "partial" ? "חלקי" : "כשל")}</td><td>${rn.ok_sources}/${rn.total_sources}</td><td>${rn.total_alerts}</td><td>${rn.duration_sec}</td><td>${rn.new_translations}</td></tr>`).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין היסטוריה.</td></tr>`;
 
       const heCount = alerts.filter(a => /[\u0590-\u05FF]/.test(a.title_he || "")).length;
       const gtinCount = alerts.filter(a => a.gtin).length;
       const imgCount = alerts.filter(a => a.image_url).length;
-      const redBrandMissing = redAlerts.filter(a => (a.brand || "").includes("מושחר")).length;
+      const globalCount = alerts.filter(a => a.is_global_brand).length;
       document.getElementById("admQualityBox").innerHTML = `
-        <div>• <strong>כיסוי תרגום לעברית:</strong> ${heCount}/${alerts.length} (${alerts.length ? Math.round((heCount / alerts.length) * 100) : 0}%)</div>
-        <div>• <strong>התרעות עם ברקוד (GTIN):</strong> ${gtinCount} (עיקר הפוטנציאל להצלבה מדויקת בש.ה.מ)</div>
+        <div>• <strong>כיסוי תרגום עברי:</strong> ${heCount}/${alerts.length} (${alerts.length ? Math.round((heCount / alerts.length) * 100) : 0}%)</div>
+        <div>• <strong>התרעות מותגים גלובליים (מילון ~130):</strong> ${globalCount}</div>
+        <div>• <strong>התרעות עם ברקוד (GTIN):</strong> ${gtinCount}</div>
         <div>• <strong>התרעות עם תמונת מוצר:</strong> ${imgCount}</div>
-        <div>• <strong>אדומות עם מותג מושחר (RASFF):</strong> ${redBrandMissing} מתוך ${redAlerts.length}</div>
-        <div>• <strong>תזמון ענן לא עגול:</strong> דקה 17 בכל שעה אי-זוגית (UTC) + תקציר יומי ב-05:23 UTC</div>
-        <div>• <strong>גיבוי אוטומטי:</strong> 3 ניסיונות לכל מקור + 3 סבבים חוזרים (כל 5 דק') + שמירת מידע קודם</div>
+        <div>• <strong>התרעות אדומות ממוקדות:</strong> ${redAlerts.length} מתוך ${alerts.length}</div>
       `;
 
       const whoRows = st.who_rows || [];
       document.getElementById("admWhoRowsBody").innerHTML = whoRows.length
         ? whoRows.map(wr => {
-            const noteAndRec = [
-              wr.note ? `הערה: ${wr.note}` : "",
-              wr.recommendation ? `המלצה: ${wr.recommendation}` : ""
-            ].filter(Boolean).join(" | ") || "—";
-            return `<tr>
-              <td style="direction:ltr;text-align:left;">${escapeHtml(wr.alert_id)}</td>
-              <td>${escapeHtml(wr.role)}</td>
-              <td>${escapeHtml(STATUS_LABELS[wr.status] || wr.status)}</td>
-              <td>${escapeHtml(noteAndRec)}</td>
-              <td>${escapeHtml(wr.updated_at)}</td>
-              <td><button class="btn-danger-outline" type="button" onclick="adminClearRow('${escapeHtml(wr.alert_id)}','${escapeHtml(wr.role)}')">מחק</button></td>
-            </tr>`;
+            const nr = [wr.note ? `הערה: ${wr.note}` : "", wr.recommendation ? `המלצה: ${wr.recommendation}` : ""].filter(Boolean).join(" | ") || "—";
+            return `<tr><td style="direction:ltr;text-align:left;">${escapeHtml(wr.alert_id)}</td><td>${escapeHtml(wr.role)}</td><td>${escapeHtml(STATUS_LABELS[wr.status] || wr.status)}</td><td>${escapeHtml(nr)}</td><td>${escapeHtml(wr.updated_at)}</td><td><button class="btn-danger-outline" type="button" onclick="adminClearRow('${escapeHtml(wr.alert_id)}','${escapeHtml(wr.role)}')">מחק</button></td></tr>`;
           }).join("")
-        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין שורות אישור פעילות כרגע.</td></tr>`;
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין שורות אישור פעילות.</td></tr>`;
 
       const logs = st.recent_logs || [];
       document.getElementById("admLogsBody").innerHTML = logs.length
-        ? logs.map(lg => `<tr>
-            <td style="white-space:nowrap;">${escapeHtml(lg.timestamp)}</td>
-            <td>${escapeHtml(lg.event_type)}</td>
-            <td>${escapeHtml(lg.role)}</td>
-            <td style="direction:ltr;text-align:left;">${escapeHtml(lg.alert_id)}</td>
-            <td>${escapeHtml(lg.detail)}</td>
-            <td>${escapeHtml(lg.device)}</td>
-          </tr>`).join("")
-        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין אירועים מתועדים עדיין.</td></tr>`;
+        ? logs.map(lg => `<tr><td style="white-space:nowrap;">${escapeHtml(lg.timestamp)}</td><td>${escapeHtml(lg.event_type)}</td><td>${escapeHtml(lg.role)}</td><td style="direction:ltr;text-align:left;">${escapeHtml(lg.alert_id)}</td><td>${escapeHtml(lg.detail)}</td><td>${escapeHtml(lg.device)}</td></tr>`).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין אירועים.</td></tr>`;
     }
 
-    function exportAdminCsv() {
-      const logs = (adminStatsCache && adminStatsCache.recent_logs) || [];
-      const headers = ["זמן", "סוג אירוע", "תפקיד", "מזהה התרעה", "פירוט", "מכשיר"];
+    function switchView(view) {
+      document.getElementById("alertsView").style.display = view === "alerts" ? "block" : "none";
+      document.getElementById("whoOverviewView").style.display = view === "who" ? "block" : "none";
+      document.getElementById("adminView").style.display = view === "admin" ? "block" : "none";
+      document.getElementById("tabAlertsBtn").classList.toggle("btn-navy", view === "alerts");
+      document.getElementById("tabWhoOverviewBtn").classList.toggle("btn-navy", view === "who");
+      document.getElementById("tabAdminBtn").classList.toggle("btn-navy", view === "admin");
+      if (view === "who") renderWhoOverview();
+    }
+
+    function renderAll() {
+      initEnabledSources();
+      renderMetaAndSources();
+      renderSidebarCounts();
+      renderKPIs();
+      renderAlerts();
+      if (document.getElementById("whoOverviewView").style.display === "block") renderWhoOverview();
+    }
+
+    function downloadFile(name, content, mime) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    function exportJson() {
+      logEvent("export_click", "", "JSON");
+      downloadFile("food_alerts_feed.json", JSON.stringify({ meta: rawData.meta, alerts: getFilteredAlerts().map(a => ({ ...a, who_knows_status: whoState[a.id] || {} })) }, null, 2), "application/json;charset=utf-8");
+    }
+    function exportCsv() {
+      logEvent("export_click", "", "CSV");
       const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const lines = [
-        headers.map(esc).join(","),
-        ...logs.map(l => [l.timestamp, l.event_type, l.role, l.alert_id, l.detail, l.device].map(esc).join(","))
-      ];
+      const headers = ["מזהה", "תאריך", "רמת חומרה", "קטגוריית עדיפות", "מקור", "סוג מפגע", "כותרת", "מותג", "ארץ מקור/גידול", "ברקוד", "המלצה מוצעת", "קישור"];
+      const lines = [headers.map(esc).join(","), ...getFilteredAlerts().map(a => [a.id, a.date, a.severity_he, a.priority_group_he, a.source_name_he, a.hazard_type_he, a.title_he, a.brand, a.growing_region_he || a.origin_country_he, a.gtin, getAutoRec(a), a.source_url].map(esc).join(","))];
+      downloadFile("food_alerts_export.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+    }
+    function exportAdminCsv() {
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const logs = (adminStatsCache && adminStatsCache.recent_logs) || [];
+      const lines = [["זמן", "אירוע", "תפקיד", "מזהה", "פירוט", "מכשיר"].map(esc).join(","), ...logs.map(l => [l.timestamp, l.event_type, l.role, l.alert_id, l.detail, l.device].map(esc).join(","))];
       downloadFile("food_alerts_telemetry.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
     }
 
+    async function fetchSharedState() {
+      const badge = document.getElementById("syncModeBadge");
+      try {
+        const res = await fetch(SYNC_URL + "?t=" + Date.now(), { cache: "no-store" });
+        const json = await res.json();
+        if (json && json.ok && json.state) {
+          whoState = json.state;
+          safeSet(LS_STATE, JSON.stringify(whoState));
+          renderAll();
+          badge.innerHTML = `<span style="color:var(--green);font-weight:700;">● סנכרון צוות חי פעיל</span>`;
+          return true;
+        }
+      } catch (e) {
+        badge.innerHTML = `<span style="color:var(--orange);font-weight:700;">● שגיאת תקשורת — מציג שמור</span>`;
+      }
+      return false;
+    }
+
     function bindEvents() {
+      document.getElementById("tabAlertsBtn").addEventListener("click", () => switchView("alerts"));
+      document.getElementById("tabWhoOverviewBtn").addEventListener("click", () => switchView("who"));
+      document.getElementById("tabAdminBtn").addEventListener("click", () => { if (adminPin) switchView("admin"); else openPinModal(""); });
+      document.getElementById("refreshAdminBtn").addEventListener("click", () => { if (adminPin) fetchAdminStats(adminPin); });
+      document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+        adminPin = ""; adminStatsCache = null;
+        document.getElementById("tabAdminBtn").style.display = "none";
+        document.getElementById("refreshAdminBtn").style.display = "none";
+        switchView("alerts");
+      });
+      document.querySelectorAll(".admin-entry-btn").forEach(el => {
+        el.addEventListener("click", () => { if (adminPin) fetchAdminStats(adminPin); else openPinModal(""); });
+      });
+
+      document.getElementById("presetDoritBtn").addEventListener("click", () => {
+        enabledSources = new Set([...(rawData.meta.sources || []).map(s => s.code)].filter(c => DORIT_CORE_CODES.has(c)));
+        renderAll();
+      });
+      document.getElementById("presetAllSrcBtn").addEventListener("click", () => {
+        enabledSources = new Set((rawData.meta.sources || []).map(s => s.code));
+        renderAll();
+      });
+      document.getElementById("refreshSyncBtn").addEventListener("click", fetchSharedState);
+
+      document.getElementById("mobileFilterToggleBtn").addEventListener("click", () => {
+        document.getElementById("filterSidebar").classList.toggle("mobile-open");
+      });
       document.getElementById("searchInput").addEventListener("input", renderAlerts);
-      document.getElementById("sourceFilter").addEventListener("change", renderAlerts);
       document.getElementById("hazardFilter").addEventListener("change", renderAlerts);
-      if (document.getElementById("sortSelect")) {
-        document.getElementById("sortSelect").addEventListener("change", renderAlerts);
-      }
-      document.getElementById("pubOnly").addEventListener("change", renderAlerts);
+      document.getElementById("focusOnly").addEventListener("change", renderAlerts);
       document.getElementById("unreadOnly").addEventListener("change", renderAlerts);
-      if (document.getElementById("recOnly")) {
-        document.getElementById("recOnly").addEventListener("change", renderAlerts);
-      }
+      document.getElementById("recOnly").addEventListener("change", renderAlerts);
+      document.getElementById("groupSelect").addEventListener("change", renderAlerts);
+      document.getElementById("sortSelect").addEventListener("change", renderAlerts);
 
       document.querySelectorAll("#sevPills .pill-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           sevFilter = btn.dataset.sev;
-          document.querySelectorAll("#sevPills .pill-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
+          document.querySelectorAll("#sevPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.sev === sevFilter));
           renderAlerts();
         });
       });
@@ -2077,140 +1899,97 @@
           const k = card.dataset.kpi;
           document.querySelectorAll("#kpiGrid .kpi-card").forEach(c => c.classList.remove("active"));
           card.classList.add("active");
-          // Reset specific toggles
-          sevFilter = "all";
-          document.getElementById("pubOnly").checked = false;
+          sevFilter = "all"; activeCat = "all";
           document.getElementById("unreadOnly").checked = false;
           if (k === "sev1") sevFilter = "1";
           else if (k === "sev2") sevFilter = "2";
           else if (k === "sev3") sevFilter = "3";
-          else if (k === "pub") document.getElementById("pubOnly").checked = true;
           else if (k === "unread") document.getElementById("unreadOnly").checked = true;
-
-          document.querySelectorAll("#sevPills .pill-btn").forEach(b => {
-            b.classList.toggle("active", b.dataset.sev === sevFilter);
-          });
-          renderAlerts();
+          else if (k === "infant_global") {
+            activeCat = "all";
+            document.getElementById("groupSelect").value = "priority";
+            document.getElementById("sortSelect").value = "dorit";
+          }
+          document.querySelectorAll("#sevPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.sev === sevFilter));
+          renderAll();
         });
       });
 
       document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-        sevFilter = "all";
+        activeCat = "all"; sevFilter = "all";
         document.getElementById("searchInput").value = "";
-        document.getElementById("sourceFilter").value = "all";
         document.getElementById("hazardFilter").value = "all";
-        document.getElementById("pubOnly").checked = false;
+        document.getElementById("focusOnly").checked = false;
         document.getElementById("unreadOnly").checked = false;
-        if (document.getElementById("recOnly")) document.getElementById("recOnly").checked = false;
+        document.getElementById("recOnly").checked = false;
         document.querySelectorAll("#sevPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.sev === "all"));
-        renderAlerts();
+        renderAll();
+      });
+
+      document.querySelectorAll("#woFilterPills .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          woFilter = btn.dataset.wo;
+          document.querySelectorAll("#woFilterPills .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.wo === woFilter));
+          renderWhoOverview();
+        });
       });
 
       document.getElementById("exportJsonBtn").addEventListener("click", exportJson);
       document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
-      document.getElementById("refreshSyncBtn").addEventListener("click", fetchSharedState);
-
-      // Admin buttons
-      document.querySelectorAll(".admin-entry-btn").forEach(el => {
-        el.addEventListener("click", async () => {
-          if (adminPin) {
-            switchView("admin");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            await fetchAdminStats(adminPin);
-          } else {
-            openPinModal("", "admin");
-          }
-        });
-      });
-      document.getElementById("tabAlertsBtn").addEventListener("click", () => switchView("alerts"));
-      document.getElementById("tabAdminBtn").addEventListener("click", () => {
-        if (!adminPin) { openPinModal("", "admin"); return; }
-        switchView("admin");
-      });
-      document.getElementById("refreshAdminBtn").addEventListener("click", () => { if (adminPin) fetchAdminStats(adminPin); });
       document.getElementById("exportAdminCsvBtn").addEventListener("click", exportAdminCsv);
-      if (document.getElementById("testDigestBtn")) {
-        document.getElementById("testDigestBtn").addEventListener("click", async () => {
-          if (!adminPin) { openPinModal("", "admin"); return; }
-          const btn = document.getElementById("testDigestBtn");
-          const stEl = document.getElementById("adminDigestStatus");
-          const orig = btn.textContent;
-          btn.disabled = true;
-          btn.textContent = "שולח...";
-          stEl.style.display = "none";
-          try {
-            const res = await fetch(SYNC_URL, {
-              method: "POST",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({ action: "admin_test_digest", pin: adminPin, device: getDeviceLabel() })
-            });
-            const json = await res.json();
-            if (json && json.ok) {
-              const sentList = (json.sent_to || []).join(", ");
-              stEl.style.background = "var(--green-bg)";
-              stEl.style.color = "var(--green)";
-              stEl.style.borderColor = "#86EFAC";
-              stEl.textContent = sentList
-                ? `נשלח מייל סיכום בהצלחה אל: ${sentList} (${json.total_alerts} התרעות, ${json.red_count} אדומות)`
-                : "לא נמצאו כתובות מייל פעילות לשליחה בגיליון הרשאות.";
-              stEl.style.display = "block";
-              await fetchAdminStats(adminPin);
-            } else {
-              stEl.style.background = "var(--red-bg)";
-              stEl.style.color = "var(--red)";
-              stEl.style.borderColor = "#F5C2C0";
-              stEl.textContent = "שגיאה בשליחת מייל סיכום ניסיון.";
-              stEl.style.display = "block";
-            }
-          } catch (e) {
-            stEl.style.background = "var(--red-bg)";
-            stEl.style.color = "var(--red)";
-            stEl.style.borderColor = "#F5C2C0";
-            stEl.textContent = "שגיאת תקשורת בשליחת מייל הניסיון.";
-            stEl.style.display = "block";
-          } finally {
-            btn.disabled = false;
-            btn.textContent = orig;
+
+      document.getElementById("testDigestBtn").addEventListener("click", async () => {
+        if (!adminPin) { openPinModal(""); return; }
+        const btn = document.getElementById("testDigestBtn");
+        const stEl = document.getElementById("adminDigestStatus");
+        const orig = btn.textContent;
+        btn.disabled = true; btn.textContent = "שולח..."; stEl.style.display = "none";
+        try {
+          const res = await fetch(SYNC_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "admin_test_digest", pin: adminPin, device: getDeviceLabel() })
+          });
+          const json = await res.json();
+          if (json && json.ok) {
+            stEl.style.background = "var(--green-bg)"; stEl.style.color = "var(--green)"; stEl.style.border = "1px solid #86EFAC";
+            stEl.textContent = `נשלח בהצלחה אל: ${(json.sent_to || []).join(", ")}`;
+          } else {
+            stEl.style.background = "var(--red-bg)"; stEl.style.color = "var(--red)"; stEl.style.border = "1px solid #F5C2C0";
+            stEl.textContent = json && json.error === "must_run_as_ayelet"
+              ? "חסימת אבטחה: שליחת המייל תופעל אך ורק מחשבון איילת (ayelet.hen96@gmail.com)."
+              : "לא ניתן לשלוח כרגע — נדרשת פריסת גרסה 6 מחשבון איילת.";
           }
-        });
-      }
-      document.getElementById("adminLogoutBtn").addEventListener("click", () => {
-        adminPin = "";
-        adminStatsCache = null;
-        document.getElementById("adminTabs").style.display = "none";
-        switchView("alerts");
+          stEl.style.display = "block";
+        } catch (e) {
+          stEl.style.background = "var(--red-bg)"; stEl.style.color = "var(--red)"; stEl.style.border = "1px solid #F5C2C0";
+          stEl.textContent = "שגיאת תקשורת."; stEl.style.display = "block";
+        } finally {
+          btn.disabled = false; btn.textContent = orig;
+        }
       });
 
-      // Entry Gate Modal
+      // Close event modal on backdrop click
+      document.getElementById("eventModal").addEventListener("click", (ev) => {
+        if (ev.target.id === "eventModal") closeEventModal();
+      });
+
+      // Entry Modal
       document.getElementById("switchRoleBtn").addEventListener("click", () => openEntryModal(true));
       document.getElementById("entryCancelBtn").addEventListener("click", closeEntryModal);
       document.getElementById("entryGuestBtn").addEventListener("click", () => {
-        activeRole = GUEST_ROLE;
-        sessionPin = "";
-        sessionName = "";
-        hasChosenRole = true;
-        ssSet(SS_ROLE, GUEST_ROLE);
-        ssRemove(SS_PIN);
-        ssRemove(SS_NAME);
-        closeEntryModal();
-        updateRoleHeader();
-        renderAll();
+        activeRole = GUEST_ROLE; sessionPin = ""; hasChosenRole = true;
+        ssSet(SS_ROLE, GUEST_ROLE); ssRemove(SS_PIN); ssRemove(SS_NAME);
+        closeEntryModal(); updateRoleHeader(); renderAll();
         logEvent("page_view", "", "כניסה כאורח (צפייה בלבד)");
       });
       document.getElementById("entryRoleSubmitBtn").addEventListener("click", async () => {
-        const role = (document.getElementById("entryRoleSelect").value || "").trim();
-        const pin = (document.getElementById("entryPinInput").value || "").trim();
-        if (!role) {
-          openEntryModal(hasChosenRole, "יש לבחור תפקיד.");
-          return;
-        }
-        if (!pin) {
-          openEntryModal(hasChosenRole, "יש להזין קוד אישי בן ארבע ספרות.");
-          return;
-        }
+        const role = document.getElementById("entryRoleSelect").value.trim();
+        const pin = document.getElementById("entryPinInput").value.trim();
+        const errEl = document.getElementById("entryError");
+        if (!role || !pin) { errEl.textContent = "יש לבחור תפקיד ולהזין קוד אישי."; errEl.style.display = "block"; return; }
         const btn = document.getElementById("entryRoleSubmitBtn");
-        btn.disabled = true;
-        btn.textContent = "מאמת...";
+        btn.disabled = true; btn.textContent = "מאמת...";
         try {
           const res = await fetch(SYNC_URL, {
             method: "POST",
@@ -2219,112 +1998,57 @@
           });
           const json = await res.json();
           if (json && json.ok) {
-            activeRole = role;
-            sessionPin = pin;
-            sessionName = json.name || role;
-            hasChosenRole = true;
-            ssSet(SS_ROLE, activeRole);
-            ssSet(SS_PIN, sessionPin);
-            ssSet(SS_NAME, sessionName);
-            closeEntryModal();
-            updateRoleHeader();
-            renderAll();
+            activeRole = role; sessionPin = pin; hasChosenRole = true;
+            ssSet(SS_ROLE, role); ssSet(SS_PIN, pin); ssSet(SS_NAME, json.name || role);
+            closeEntryModal(); updateRoleHeader(); renderAll();
             return;
           }
-          if (json && json.error === "invalid_pin") {
-            const errEl = document.getElementById("entryError");
-            if (errEl) {
-              errEl.textContent = "קוד אישי שגוי לתפקיד שנבחר.";
-              errEl.style.display = "block";
-            }
-            return;
-          }
-          const errEl = document.getElementById("entryError");
-          if (errEl) {
-            errEl.textContent = "לא ניתן לאמת כרגע מול השרת. נסה שוב.";
-            errEl.style.display = "block";
-          }
+          errEl.textContent = json && json.error === "invalid_pin" ? "קוד אישי שגוי לתפקיד שנבחר." : "שגיאה באימות מול השרת.";
+          errEl.style.display = "block";
         } catch (e) {
-          console.warn("verify_pin failed:", e);
-          const errEl = document.getElementById("entryError");
-          if (errEl) {
-            errEl.textContent = "שגיאת תקשורת באימות הקוד. נסה שוב.";
-            errEl.style.display = "block";
-          }
+          errEl.textContent = "שגיאת תקשורת באימות הקוד."; errEl.style.display = "block";
         } finally {
-          btn.disabled = false;
-          btn.textContent = "כניסה כתפקידן";
+          btn.disabled = false; btn.textContent = "כניסה כתפקידן";
         }
       });
-      document.getElementById("entryPinInput").addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter") document.getElementById("entryRoleSubmitBtn").click();
-      });
+      document.getElementById("entryPinInput").addEventListener("keydown", ev => { if (ev.key === "Enter") document.getElementById("entryRoleSubmitBtn").click(); });
 
-      // PIN Modal
-      document.getElementById("closePinBtn").addEventListener("click", () => {
-        pendingAction = null;
-        closePinModal();
-      });
-      document.getElementById("clearPinBtn").addEventListener("click", () => {
-        setRolePin(activeRole, "");
-        updateRoleHeader();
-        pendingAction = null;
-        closePinModal();
-      });
+      // Admin PIN Modal
+      document.getElementById("closePinBtn").addEventListener("click", closePinModal);
       document.getElementById("submitPinBtn").addEventListener("click", async () => {
         const pin = document.getElementById("pinInput").value.trim();
-        if (!pin) {
-          openPinModal("יש להזין קוד אישי.", pinModalMode);
-          return;
-        }
-        const submitBtn = document.getElementById("submitPinBtn");
-        submitBtn.disabled = true;
-        submitBtn.textContent = "מאמת...";
-        try {
-          if (pinModalMode === "admin") {
-            await fetchAdminStats(pin);
-          } else if (pendingAction) {
-            const act = pendingAction;
-            await setRoleStatus(act.alertId, act.status, act.note, pin);
-          } else {
-            setRolePin(activeRole, pin);
-            updateRoleHeader();
-            closePinModal();
-          }
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "אמת ובצע";
-        }
+        if (!pin) { openPinModal("יש להזין קוד מנהל טכני."); return; }
+        const btn = document.getElementById("submitPinBtn");
+        btn.disabled = true; btn.textContent = "מאמת...";
+        try { await fetchAdminStats(pin); }
+        finally { btn.disabled = false; btn.textContent = "אמת ובצע"; }
       });
-      document.getElementById("pinInput").addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter") document.getElementById("submitPinBtn").click();
-      });
+      document.getElementById("pinInput").addEventListener("keydown", ev => { if (ev.key === "Enter") document.getElementById("submitPinBtn").click(); });
+    }
+
+    function populateHazardDropdown() {
+      const hazs = [...new Set((rawData.alerts || []).map(a => a.hazard_type_he))].filter(Boolean).sort();
+      document.getElementById("hazardFilter").innerHTML = `<option value="all">כל המפגעים</option>` + hazs.map(h => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join("");
     }
 
     async function init() {
-      loadLocalState();
+      try { whoState = JSON.parse(safeGet(LS_STATE, "{}") || "{}"); } catch (e) { whoState = {}; }
       const savedRole = ssGet(SS_ROLE, "");
       if (savedRole && (savedRole === GUEST_ROLE || ROLES.includes(savedRole))) {
         activeRole = savedRole;
         sessionPin = savedRole === GUEST_ROLE ? "" : ssGet(SS_PIN, "");
-        sessionName = savedRole === GUEST_ROLE ? "" : ssGet(SS_NAME, "");
         hasChosenRole = true;
       }
-      try { populateEntryRoles(); } catch (e) { console.error(e); }
-      try { bindEvents(); } catch (e) { console.error(e); }
+      document.getElementById("entryRoleSelect").innerHTML = ROLES.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+      updateRoleHeader();
+      bindEvents();
 
-      // Instant paint from inline JS bundle when available
-      if (window.ALERTS_DATA && Array.isArray(window.ALERTS_DATA.alerts) && window.ALERTS_DATA.alerts.length) {
+      if (window.ALERTS_DATA && Array.isArray(window.ALERTS_DATA.alerts)) {
         rawData = window.ALERTS_DATA;
-        try {
-          populateFilterDropdowns();
-          renderAll();
-        } catch (e) {
-          console.error("Inline render failed:", e);
-        }
+        populateHazardDropdown();
+        renderAll();
       }
 
-      // Refresh with live JSON when hosted over HTTP/HTTPS (GitHub Pages)
       try {
         if (location.protocol && location.protocol.startsWith("http")) {
           const res = await fetch("data/alerts.json?t=" + Date.now(), { cache: "no-store" });
@@ -2332,31 +2056,17 @@
             const fresh = await res.json();
             if (fresh && Array.isArray(fresh.alerts)) {
               rawData = fresh;
-              populateFilterDropdowns();
+              enabledSources = new Set((rawData.meta.sources || []).map(s => s.code));
+              populateHazardDropdown();
               renderAll();
             }
           }
         }
-      } catch (e) {
-        console.warn("Live JSON fetch skipped:", e);
-      }
-
-      if (!rawData.alerts || !rawData.alerts.length) {
-        const metaEl = document.getElementById("metaGenerated");
-        if (metaEl) metaEl.textContent = "לא נמצאו נתונים מקומיים";
-        const listEl = document.getElementById("alertsList");
-        if (listEl) {
-          listEl.innerHTML = `<div class="empty-state">לא ניתן לטעון את קובץ ההתרעות במיקום זה. אם פתחת את הדף מתוך תצוגה מקדימה של ענן, פתח אותו ישירות מהדפדפן או מקישור האתר החי בגיטהאב.</div>`;
-        }
-      }
+      } catch (e) {}
 
       fetchSharedState();
-      if (!hasChosenRole) {
-        openEntryModal(false);
-      }
-      setInterval(() => {
-        if (document.visibilityState === "visible") fetchSharedState();
-      }, 60000);
+      if (!hasChosenRole) openEntryModal(false);
+      setInterval(() => { if (document.visibilityState === "visible") fetchSharedState(); }, 60000);
     }
 
     init();

@@ -15,6 +15,7 @@ const LOG_SHEET = "יומן פעילות";
 const LOG_HEADERS = ["timestamp", "event_type", "role", "alert_id", "detail", "device"];
 const ALERTS_JSON_URL = "https://reemchenzi01.github.io/food-alerts-monitor/data/alerts.json";
 const DASHBOARD_URL = "https://reemchenzi01.github.io/food-alerts-monitor/";
+const ALLOWED_SENDER_EMAIL = "ayelet.hen96@gmail.com";
 const ALLOWED_EVENTS = {
   page_view: true,
   role_change: true,
@@ -216,6 +217,10 @@ function escapeHtmlGas(str) {
 }
 
 function setupDailyDigestTrigger() {
+  const eff = String(Session.getEffectiveUser().getEmail() || "").trim().toLowerCase();
+  if (eff && eff !== ALLOWED_SENDER_EMAIL) {
+    throw new Error("חסימת אבטחה: מותר להתקין ולהריץ מייל יומי אך ורק מחשבון " + ALLOWED_SENDER_EMAIL + " (חשבון פעיל כרגע: " + eff + ")");
+  }
   const existing = ScriptApp.getProjectTriggers();
   for (let i = 0; i < existing.length; i++) {
     if (existing[i].getHandlerFunction() === "sendDailyDigest") {
@@ -263,11 +268,12 @@ function buildDigestHtml(payload, role, name, pendingRedCount, redAlerts, recent
     const sevColor = a.severity === 1 ? "#B91C1C" : (a.severity === 2 ? "#B45309" : "#475569");
     const sevBg = a.severity === 1 ? "#FDECEA" : (a.severity === 2 ? "#FFF8E1" : "#F1F5F9");
     const title = escapeHtmlGas(a.title_he || a.title_orig || "");
+    const pGroup = escapeHtmlGas(a.priority_group_he || "");
     const rec = escapeHtmlGas(a.recommendation_he || "בדיקה והערכת מצב בלוח");
     const url = escapeHtmlGas(a.source_url || DASHBOARD_URL);
     return `<tr>
       <td style="padding:8px;border:1px solid #D5DFEA;font-size:12px;white-space:nowrap;vertical-align:top;">${escapeHtmlGas(a.date || "")}</td>
-      <td style="padding:8px;border:1px solid #D5DFEA;font-size:11px;font-weight:bold;color:${sevColor};background:${sevBg};white-space:nowrap;vertical-align:top;">רמה ${a.severity}</td>
+      <td style="padding:8px;border:1px solid #D5DFEA;font-size:11px;font-weight:bold;color:${sevColor};background:${sevBg};white-space:nowrap;vertical-align:top;">רמה ${a.severity}${pGroup ? `<br/><span style="color:#334155;font-weight:normal;">${pGroup}</span>` : ""}</td>
       <td style="padding:8px;border:1px solid #D5DFEA;font-size:12px;vertical-align:top;">${escapeHtmlGas(a.source_name_he || "")}</td>
       <td style="padding:8px;border:1px solid #D5DFEA;font-size:12.5px;vertical-align:top;"><b>${title}</b><br/><span style="color:#475569;font-size:11.5px;">${escapeHtmlGas(a.hazard_he || a.hazard_orig || "")}</span></td>
       <td style="padding:8px;border:1px solid #D5DFEA;font-size:11.5px;color:#1E3A5F;vertical-align:top;">${rec}</td>
@@ -342,6 +348,10 @@ function buildDigestHtml(payload, role, name, pendingRedCount, redAlerts, recent
 }
 
 function sendDailyDigest(isTest) {
+  const eff = String(Session.getEffectiveUser().getEmail() || "").trim().toLowerCase();
+  if (eff && eff !== ALLOWED_SENDER_EMAIL) {
+    return { ok: false, error: "must_run_as_ayelet", active_email: eff };
+  }
   const fetchRes = UrlFetchApp.fetch(ALERTS_JSON_URL + "?t=" + Date.now(), { muteHttpExceptions: true });
   if (fetchRes.getResponseCode() !== 200) {
     appendLog("system_error", "מנהל טכני", "", "כשל במשיכת alerts.json למייל סיכום (" + fetchRes.getResponseCode() + ")", "ענן");
@@ -349,7 +359,7 @@ function sendDailyDigest(isTest) {
   }
   const payload = JSON.parse(fetchRes.getContentText("UTF-8"));
   const alerts = payload.alerts || [];
-  const redAlerts = alerts.filter(a => Number(a.severity) === 1).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const redAlerts = alerts.filter(a => Number(a.severity) === 1).sort((a, b) => (Number(a.priority_group || 7) - Number(b.priority_group || 7)) || String(b.date).localeCompare(String(a.date)));
 
   const nowMs = Date.now();
   const ms48h = 48 * 60 * 60 * 1000;

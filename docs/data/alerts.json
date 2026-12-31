@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-31T10:45:23Z",
-    "generated_at_il": "31/12/2026 12:45",
+    "generated_at_utc": "2026-12-31T13:18:45Z",
+    "generated_at_il": "31/12/2026 15:18",
     "mode": "phase1_deterministic",
     "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
     "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
     "counts": {
       "total": 188,
       "severity_1": 15,
-      "severity_2": 118,
-      "severity_3": 55,
+      "severity_2": 119,
+      "severity_3": 54,
       "public_exposure": 4,
       "sensitive_pop": 1
     },
@@ -86,6 +86,68 @@
       }
     ],
     "runs_history": [
+      {
+        "run_at_il": "31/12/2026 15:18",
+        "run_at_utc": "2026-12-31T13:18:45Z",
+        "duration_sec": 16.6,
+        "status": "ok",
+        "total_alerts": 188,
+        "ok_sources": 10,
+        "total_sources": 10,
+        "new_translations": 3,
+        "sources": [
+          {
+            "code": "EU_RASFF",
+            "status": "ok",
+            "count": 38
+          },
+          {
+            "code": "US_FDA_LIVE",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "US_OPENFDA",
+            "status": "ok",
+            "count": 17
+          },
+          {
+            "code": "IE_FSAI",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "HK_CFS",
+            "status": "ok",
+            "count": 15
+          },
+          {
+            "code": "SG_SFA",
+            "status": "ok",
+            "count": 18
+          },
+          {
+            "code": "KR_MFDS",
+            "status": "ok",
+            "count": 10
+          },
+          {
+            "code": "FR_RAPPELCONSO",
+            "status": "ok",
+            "count": 30
+          },
+          {
+            "code": "UK_FSA",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "CA_CFIA",
+            "status": "ok",
+            "count": 3
+          }
+        ]
+      },
       {
         "run_at_il": "31/12/2026 12:45",
         "run_at_utc": "2026-12-31T10:45:23Z",
@@ -1163,7 +1225,7 @@
       "lot_info": "ראה קישור מקור",
       "gtin": "",
       "image_url": "",
-      "source_url": "http://rsams-drupal-nginx/en/alert-recall/cadbury-brand-dairy-milk-oreo-candy-treat-size-bar-recalled-due-undeclared-pistachio-0",
+      "source_url": "https://recalls-rappels.canada.ca/en/alert-recall/cadbury-brand-dairy-milk-oreo-candy-treat-size-bar-recalled-due-undeclared-pistachio-0",
       "raw_class": "CFIA Recall",
       "hazard_type_he": "אלרגני",
       "severity": 1,
@@ -3862,6 +3924,47 @@
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
+      "id": "US_FDA_LIVE:276c60284b0e",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "276c60284b0e",
+      "date": "2026-12-31",
+      "title_orig": "Gascó Industrial Corp. Issues Voluntary Recall of Five Lots of Ethyl Alcohol 70% Products Due to the Possible Presence of Methanol",
+      "hazard_orig": "Gascó Industrial Corp. Issues Voluntary Recall of Five Lots of Ethyl Alcohol 70% Products Due to the Possible Presence of Methanol U.S. Food and Drug Administration (.gov)",
+      "brand": "Gascó Industrial Corp.",
+      "manufacturer": "Gascó Industrial Corp.",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQMUFxM2Y5bTZvNWhxSVNuTFlaYVJXOFZvTmNSMURmYmtPckJBZjFzVXg5bVhvVVBId0FWSWdiT0xEaUV4WHBiNDdfd3ZrQ2VKVFR2LWVLNkY5ZjBkY3dMemk4RXFOWWpTeHdpOF9uOVJfczJJMmV5VXhhVndnRVFEYlUyUzRCYktFUGlSX1NnX3MyZEw0NEREb1FwbW8zWEo2b203am8yMElsOFhEakRuQWJIWllORkU4OGo1c0NaV2JUTEpoRUpRbVF5THNsdFF2S3ZaajVkdXhBS1UzRUpRcXp3QjBNbDBBRlN4MDdIckk4NUYx?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "ארצות הברית",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "US_FDA_LIVE"
+      ],
+      "title_he": "Gascó Industrial Corp. מבצעת ריקול יזום של חמש מנות אתיל אלכוהול 70% מוצרים עקב נוכחות אפשרית של מתנול",
+      "hazard_he": "Gascó Industrial Corp. מבצעת ריקול יזום של חמש מנות אתיל אלכוהול 70% מוצרים עקב נוכחות אפשרית של מתנול מנהל המזון והתרופות האמריקאי (.gov)",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
       "id": "IE_FSAI:d1bfb0ed36a8",
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
@@ -4395,6 +4498,47 @@
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
+      "id": "FR_RAPPELCONSO:2026-12-0304",
+      "source_code": "FR_RAPPELCONSO",
+      "source_name_he": "צרפת",
+      "source_ref": "2026-12-0304",
+      "date": "2026-12-31",
+      "title_orig": "seko — filety sledziowe",
+      "hazard_orig": "présence de listeria. listeria monocytogenes (agent responsable de la listériose)",
+      "brand": "seko",
+      "manufacturer": "seko",
+      "category_orig": "produits de la pêche et d'aquaculture",
+      "reporting_country_he": "צרפת",
+      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "origin_countries_orig": [
+        "France"
+      ],
+      "lot_info": "327k0 | תאריך תפוגה | 2027-02-21",
+      "gtin": "",
+      "image_url": "https://rappel.conso.gouv.fr/image/ed88890b-cc4a-4f78-984f-72cead92fcfa.jpg",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24540/interne",
+      "raw_class": "volontaire (sans arrêté préfectoral)",
+      "hazard_type_he": "ביולוגי",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "צרפת",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "FR_RAPPELCONSO"
+      ],
+      "title_he": "seko — filety sledziowe",
+      "hazard_he": "נוכחות של ליסטריה. listeria monocytogenes (גורם לליסטריוזיס)",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    },
+    {
       "id": "FR_RAPPELCONSO:2026-12-0302",
       "source_code": "FR_RAPPELCONSO",
       "source_name_he": "צרפת",
@@ -4700,7 +4844,7 @@
       "lot_info": "ראה קישור מקור",
       "gtin": "",
       "image_url": "",
-      "source_url": "http://rsams-drupal-nginx/en/alert-recall/fitcook-foodz-brand-squick-squick-poutine-sauce-recalled-due-undeclared-soy",
+      "source_url": "https://recalls-rappels.canada.ca/en/alert-recall/fitcook-foodz-brand-squick-squick-poutine-sauce-recalled-due-undeclared-soy",
       "raw_class": "CFIA Recall",
       "hazard_type_he": "אלרגני",
       "severity": 2,
@@ -5521,7 +5665,7 @@
       "lot_info": "ראה קישור מקור",
       "gtin": "",
       "image_url": "",
-      "source_url": "http://rsams-drupal-nginx/en/alert-recall/farm-boy-and-king-s-vegetarian-brand-vegan-tikka-masala-recalled-due-undeclared-peanut",
+      "source_url": "https://recalls-rappels.canada.ca/en/alert-recall/farm-boy-and-king-s-vegetarian-brand-vegan-tikka-masala-recalled-due-undeclared-peanut",
       "raw_class": "CFIA Recall",
       "hazard_type_he": "אלרגני",
       "severity": 2,
@@ -6200,47 +6344,6 @@
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
-      "id": "FR_RAPPELCONSO:2026-12-0268",
-      "source_code": "FR_RAPPELCONSO",
-      "source_name_he": "צרפת",
-      "source_ref": "2026-12-0268",
-      "date": "2026-12-28",
-      "title_orig": "mini cookies 200 mg - 20 mg thc par cookies - marque cookies",
-      "hazard_orig": "non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc.. présence de substance interdite",
-      "brand": "cookies",
-      "manufacturer": "cookies",
-      "category_orig": "produits sucrés",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "צרפת (או מופץ בצרפת)",
-      "origin_countries_orig": [
-        "France"
-      ],
-      "lot_info": "כל האצוות | non concerné",
-      "gtin": "",
-      "image_url": "https://rappel.conso.gouv.fr/image/2e4bbf97-9bc1-4066-b73f-0830aca2a9df.jpg",
-      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24501/interne",
-      "raw_class": "imposé par arrêté préfectoral",
-      "hazard_type_he": "סימון ואיכות",
-      "severity": 3,
-      "severity_he": "צהוב — אופק",
-      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "צרפת",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "FR_RAPPELCONSO"
-      ],
-      "title_he": "מיני עוגיות 200 מ\"ג - 20 מ\"ג thc לעוגיות - מותג עוגיות",
-      "hazard_he": "אי התאמה של מוצרים עקב רמת THC גבוהה מדי המובילה לחריגת מינון הייחוס החריף של דלתא 9 THC. נוכחות של חומר אסור",
-      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
-    },
-    {
       "id": "EU_RASFF:2026.11611",
       "source_code": "EU_RASFF",
       "source_name_he": "האיחוד האירופי",
@@ -6649,47 +6752,6 @@
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
-      "id": "US_FDA_LIVE:6bd05e5a7631",
-      "source_code": "US_FDA_LIVE",
-      "source_name_he": "FDA — פרסומים שוטפים",
-      "source_ref": "6bd05e5a7631",
-      "date": "2026-12-22",
-      "title_orig": "California Snax Issues Allergy Alert on Undeclared Sesame in Raw Sprouted Organic Hummus and Flavor Variants",
-      "hazard_orig": "California Snax Issues Allergy Alert on Undeclared Sesame in Raw Sprouted Organic Hummus and Flavor Variants U.S. Food and Drug Administration (.gov)",
-      "brand": "California Snax",
-      "manufacturer": "California Snax",
-      "category_orig": "food recall (live)",
-      "reporting_country_he": "ארצות הברית",
-      "origin_country_he": "ארצות הברית",
-      "origin_countries_orig": [
-        "United States"
-      ],
-      "lot_info": "ראה פירוט אצוות בקישור",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQd1V3SXE1R1EwUHZ3Vmp4c3J4TUgybVQ5WTZVX0RoRG85bFIwd08weFJaUmFQYlhnbXRlR2NhNlRaOVdCOE9mam9XUGdFQkJMZFU0U3lQcUtaWi1NeUJTYlJhWkZqcWE3UFdZYnZRYm1iOThLbW1PeWY2cUVMb2JpZ3l2WG9fRG41NDlGOVVYY0JuYm5PMnRpVVFEU1A5Wk1sX0x1TTNlUGg1aXBSWkoxZlExUTR0ZmJsU3lOOHAzMmVnX2lYYVp2VXhtdGVOQmtDX1kxeGpuc2xJVTlsSkJNUjU4LTdlZF9JMnlzQUxMUEhxMXc?oc=5",
-      "raw_class": "FDA Live (אינדקס שוטף)",
-      "hazard_type_he": "אלרגני",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "ארצות הברית — קליפורניה",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "US_FDA_LIVE"
-      ],
-      "title_he": "קליפורניה סנאקס מוציאה התראה על אלרגיה על שומשום לא מסומן בחומוס אורגני מונבט גולמי וגרסאות טעם",
-      "hazard_he": "California Snax מנפיקה התראה על אלרגיה על שומשום לא מסומן בחומוס אורגני מונבט גולמי וגרסאות טעם מינהל המזון והתרופות האמריקאי (.gov)",
-      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
-    },
-    {
       "id": "US_FDA_LIVE:cb9209669799",
       "source_code": "US_FDA_LIVE",
       "source_name_he": "FDA — פרסומים שוטפים",
@@ -6729,6 +6791,47 @@
       "title_he": "Cub Foods מנפיק התראה על אלרגיה על קרואסוני שוקולד ממולאים בשתי ספירות",
       "hazard_he": "Cub Foods מנפיק התראה על אלרגיה על קרואסוני שוקולד ממולאים בשתי ספירות. מנהל המזון והתרופות האמריקאי (.gov)",
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
+      "id": "US_FDA_LIVE:6bd05e5a7631",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "6bd05e5a7631",
+      "date": "2026-12-22",
+      "title_orig": "California Snax Issues Allergy Alert on Undeclared Sesame in Raw Sprouted Organic Hummus and Flavor Variants",
+      "hazard_orig": "California Snax Issues Allergy Alert on Undeclared Sesame in Raw Sprouted Organic Hummus and Flavor Variants U.S. Food and Drug Administration (.gov)",
+      "brand": "California Snax",
+      "manufacturer": "California Snax",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQd1V3SXE1R1EwUHZ3Vmp4c3J4TUgybVQ5WTZVX0RoRG85bFIwd08weFJaUmFQYlhnbXRlR2NhNlRaOVdCOE9mam9XUGdFQkJMZFU0U3lQcUtaWi1NeUJTYlJhWkZqcWE3UFdZYnZRYm1iOThLbW1PeWY2cUVMb2JpZ3l2WG9fRG41NDlGOVVYY0JuYm5PMnRpVVFEU1A5Wk1sX0x1TTNlUGg1aXBSWkoxZlExUTR0ZmJsU3lOOHAzMmVnX2lYYVp2VXhtdGVOQmtDX1kxeGpuc2xJVTlsSkJNUjU4LTdlZF9JMnlzQUxMUEhxMXc?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "אלרגני",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "ארצות הברית — קליפורניה",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "US_FDA_LIVE"
+      ],
+      "title_he": "קליפורניה סנאקס מוציאה התראה על אלרגיה על שומשום לא מסומן בחומוס אורגני מונבט גולמי וגרסאות טעם",
+      "hazard_he": "California Snax מנפיקה התראה על אלרגיה על שומשום לא מסומן בחומוס אורגני מונבט גולמי וגרסאות טעם מינהל המזון והתרופות האמריקאי (.gov)",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "UK_FSA:FSA-FAFA-04-2026",
@@ -7431,47 +7534,6 @@
       "title_he": "אסדה מבצעת ריקול של פטרוזיליה מתולתלת של Asda מכיוון שהיא עשויה להכיל חתיכות קטנות של מתכת",
       "hazard_he": "מוצר זה עשוי להכיל חתיכות מתכת קטנות מה שהופך אותו לא בטוח לאכילה.",
       "recommendation_he": "בדיקת אצוות דחופה בש.ה.מ בגין סכנת גוף זר חד; במקרה זיקה — עצירת שחרור בהסגר ובקרת תלונות ציבור."
-    },
-    {
-      "id": "US_FDA_LIVE:afc955f90f3f",
-      "source_code": "US_FDA_LIVE",
-      "source_name_he": "FDA — פרסומים שוטפים",
-      "source_ref": "afc955f90f3f",
-      "date": "2026-12-11",
-      "title_orig": "Hanscomb & Marra Inc. dba San Francisco Herb Company Recalls Yellow Dock Root Because of Possible Health Risk",
-      "hazard_orig": "Hanscomb & Marra Inc. dba San Francisco Herb Company Recalls Yellow Dock Root Because of Possible Health Risk U.S. Food and Drug Administration (.gov)",
-      "brand": "Hanscomb & Marra Inc. dba San Francisco Herb Company",
-      "manufacturer": "Hanscomb & Marra Inc. dba San Francisco Herb Company",
-      "category_orig": "food recall (live)",
-      "reporting_country_he": "ארצות הברית",
-      "origin_country_he": "ארצות הברית",
-      "origin_countries_orig": [
-        "United States"
-      ],
-      "lot_info": "ראה פירוט אצוות בקישור",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOb1h4eFlTMXBZMzlUOUk2d3RiRC1CN0ZBejN3dGNZX2NrOEREQURkX1M1WXFGa2VCXzJBdWZCNFpicld6NjVoRUdjMGNNRG9qTzByeG43ZnBaSV9LUzZiUGt2Ym5vemRDVE5ON29fdTlsNlM5MVJSWnpFUVVNTzhva25oWU5Da3k0YW03T2pTOElJX2ZkWW11UzFLT28taGVNZkIwblB0eWx6T0Y3ZzhUVVVrOWplOURab08yU2NuM25HMUxoWXZnbmtMVkdMaHhBUWVOTk1KRjNYWE1BRmJDWVJPdjFuSmhtYU5ZSkhFSl80Q2dqenBBSTRR?oc=5",
-      "raw_class": "FDA Live (אינדקס שוטף)",
-      "hazard_type_he": "סימון ואיכות",
-      "severity": 3,
-      "severity_he": "צהוב — אופק",
-      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "ארצות הברית",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "US_FDA_LIVE"
-      ],
-      "title_he": "Hanscomb & Marra Inc. dba San Francisco Herb Company מבצעת ריקול של Yellow Dock Root בגלל סיכון בריאותי אפשרי",
-      "hazard_he": "Hanscomb & Marra Inc. dba San Francisco Herb Company מבצעת ריקול של Yellow Dock Root בגלל סיכון בריאותי אפשרי מנהל המזון והתרופות האמריקאי (.gov)",
-      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
       "id": "US_OPENFDA:100259",

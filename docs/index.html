@@ -188,6 +188,138 @@
       flex-wrap: wrap;
     }
 
+    /* Time Window Strip */
+    .time-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .time-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .time-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .time-btn:hover { border-color: var(--navy); }
+    .time-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .custom-date-range { display: none; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; }
+    .custom-date-range.open { display: inline-flex; }
+    .custom-date-range input[type="date"] {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .time-summary { margin-right: auto; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+
+    /* Collapsible Executive Insights Strip */
+    .insights-toggle-row { display: flex; justify-content: flex-start; margin-bottom: 8px; }
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 960px) { .insights-grid { grid-template-columns: minmax(0, 1fr); } }
+    .insights-grid.is-collapsed { display: none; }
+    .ins-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .ins-title { font-size: 12px; font-weight: 700; color: var(--navy); margin: 0 0 8px; }
+    .haz-bar-row {
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr) 54px;
+      gap: 6px;
+      align-items: center;
+      font-size: 11.5px;
+      margin-bottom: 5px;
+      cursor: pointer;
+      padding: 2px 3px;
+      border-radius: 6px;
+    }
+    .haz-bar-row:hover { background: #F1F5F9; }
+    .haz-bar-track { height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .haz-bar-fill { height: 100%; background: var(--navy); border-radius: 999px; transition: width 0.25s; }
+    .haz-bar-fill.is-active { background: #2563EB; }
+    .spark-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 76px;
+      padding: 4px 2px 0;
+      border-bottom: 1px solid #CBD5E1;
+    }
+    .spark-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      min-width: 0;
+    }
+    .spark-bar {
+      width: 100%;
+      background: #3B82F6;
+      border-radius: 3px 3px 0 0;
+      min-height: 2px;
+      transition: height 0.25s;
+    }
+    .spark-bar.is-zero { background: #E2E8F0; }
+    .spark-bar.is-peak { background: var(--navy); }
+    .spark-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .ins-foot { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .country-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .country-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .country-chip:hover { border-color: var(--navy); background: #EAF2FB; }
+    .ops-pulse {
+      font-size: 11.5px;
+      color: var(--text);
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 6px 8px;
+      line-height: 1.5;
+    }
+    @media (max-width: 640px) { .time-summary { margin-right: 0; width: 100%; } }
+
     /* KPI Grid */
     .kpi-grid {
       display: grid;
@@ -881,6 +1013,24 @@
         </div>
       </section>
 
+      <!-- Time-Window Filter Bar -->
+      <section class="time-strip" id="timeStrip">
+        <strong style="color:var(--navy);">חלון זמן:</strong>
+        <div class="time-pills" id="timePills">
+          <button class="time-btn active" type="button" data-tw="all">הכל</button>
+          <button class="time-btn" type="button" data-tw="1d">24 שעות</button>
+          <button class="time-btn" type="button" data-tw="2d">48 שעות</button>
+          <button class="time-btn" type="button" data-tw="7d">7 ימים</button>
+          <button class="time-btn" type="button" data-tw="30d">30 ימים</button>
+          <button class="time-btn" type="button" data-tw="custom">טווח מותאם</button>
+        </div>
+        <div class="custom-date-range" id="customDateRange">
+          <label>מ־<input type="date" id="dateFromInput" /></label>
+          <label>עד <input type="date" id="dateToInput" /></label>
+        </div>
+        <div class="time-summary" id="timeSummary"></div>
+      </section>
+
       <!-- KPI Cards (Category-First — No Severity Levels/Colors) -->
       <section class="kpi-grid" id="kpiGrid">
         <div class="kpi-card active" data-kpi="all">
@@ -923,10 +1073,30 @@
       <div class="security-note">
         <span><strong>תזכורת אבטחה:</strong> הסוכן האזרחי מבוסס מידע פומבי בלבד. לחץ על כל התרעה לפתיחת חלון ניהול אירוע ועדכון סטטוס.</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="toggleInsightsBtn" type="button">הסתר ניתוח ומגמות ▴</button>
           <button class="btn btn-navy btn-sm" id="exportJsonBtn" type="button">ייצוא פיד לש.ה.מ</button>
           <button class="btn btn-sm" id="exportCsvBtn" type="button">ייצוא לאקסל</button>
         </div>
       </div>
+
+      <!-- Executive Insights Strip (Collapsible; auto-collapsed on mobile) -->
+      <section class="insights-grid" id="insightsStrip">
+        <div class="ins-panel">
+          <div class="ins-title">התפלגות לפי סוג מפגע (לחיצה לסינון)</div>
+          <div id="insHazardBars"></div>
+        </div>
+        <div class="ins-panel">
+          <div class="ins-title">מגמת התרעות — 14 ימים אחרונים</div>
+          <div class="spark-wrap" id="insSparkBars"></div>
+          <div class="spark-labels" id="insSparkLabels"></div>
+          <div class="ins-foot" id="insSparkFoot"></div>
+        </div>
+        <div class="ins-panel">
+          <div class="ins-title">מדינות מקור מובילות ומצב טיפול</div>
+          <div class="country-chips" id="insCountries"></div>
+          <div class="ops-pulse" id="insOpsPulse"></div>
+        </div>
+      </section>
 
       <!-- Mobile Quick Categories & Filter Toggle -->
       <div class="mobile-cat-strip" id="mobileCatStrip"></div>
@@ -1072,6 +1242,16 @@
           </div>
         </div>
         <div id="adminDigestStatus" style="display:none;margin-top:8px;font-size:12.5px;padding:7px 10px;border-radius:8px;"></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid #E2E8F0;font-size:12px;">
+          <strong style="color:var(--navy);">חלון זמן לנתוני שימוש:</strong>
+          <div class="time-pills" id="admTimePills">
+            <button class="time-btn active" type="button" data-atw="all">הכל</button>
+            <button class="time-btn" type="button" data-atw="1d">24 שעות</button>
+            <button class="time-btn" type="button" data-atw="7d">7 ימים</button>
+            <button class="time-btn" type="button" data-atw="30d">30 ימים</button>
+          </div>
+          <span id="admTimeNote" style="color:var(--muted);"></span>
+        </div>
       </div>
 
       <div class="kpi-grid" style="margin-bottom:12px;">
@@ -1091,6 +1271,23 @@
             <thead><tr><th>תפקיד</th><th>כניסות</th><th>משווק בישראל</th><th>נבדק (לא משווק)</th><th>בבדיקה / ממתין</th><th>מעקב שוטף</th><th>ממתינות במיקוד</th><th>קליקים למקור</th></tr></thead>
             <tbody id="admRolesBody"></tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="admin-grid-2">
+        <div class="panel">
+          <h3 class="panel-title">התפלגות התרעות לפי מקור (10 מקורות)</h3>
+          <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>מקור</th><th>קבוצה</th><th>מצב</th><th>התרעות</th><th>נתח</th></tr></thead>
+              <tbody id="admSourcesBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">פילוח סטטוסים נוכחי בארגון ("מי יודע")</h3>
+          <div id="admStatusBreakdown" style="font-size:12.5px;line-height:1.85;color:var(--text);"></div>
         </div>
       </div>
 
@@ -1123,7 +1320,7 @@
       </div>
 
       <div class="panel">
-        <h3 class="panel-title">יומן פעילות חי (35 אירועים אחרונים)</h3>
+        <h3 class="panel-title" id="admLogsTitle">יומן פעילות חי</h3>
         <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
         <div class="admin-table-wrap">
           <table class="admin-table">
@@ -1213,7 +1410,8 @@
       "מחוזות",
       "מנהל אגף תמרוקים",
       "דוברות",
-      "אחראי התרעות בינלאומיות"
+      "אחראי התרעות בינלאומיות",
+      "מנהל טכני"
     ];
     const GUEST_ROLE = "אורח";
     const REG_GUEST_ROLE = "אורח קבוע";
@@ -1342,6 +1540,11 @@
     let modalNoteDraft = "";
 
     let enabledSources = new Set();
+    let timeWindow = "all"; // "all" | "1d" | "2d" | "7d" | "30d" | "custom"
+    let customDateFrom = "";
+    let customDateTo = "";
+    let admTimeWindow = "all"; // "all" | "1d" | "7d" | "30d"
+    let insightsOpen = (window.innerWidth || 1280) > 960;
     let activeCat = "all"; // "all" | "1".."7" | "456"
     let woFilter = "focus";
     let openEventId = "";
@@ -1495,8 +1698,137 @@
       );
     }
 
+    function matchesTimeWindow(dateStr, winOverride) {
+      const w = winOverride || timeWindow;
+      if (w === "all") return true;
+      const ds = String(dateStr || "").slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return true;
+      if (w === "custom") {
+        if (customDateFrom && ds < customDateFrom) return false;
+        if (customDateTo && ds > customDateTo) return false;
+        return true;
+      }
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const parts = ds.split("-").map(Number);
+      const itemMid = new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+      const diffDays = (todayMid - itemMid) / 86400000;
+      if (diffDays < -1) return true;
+      if (w === "1d") return diffDays <= 1;
+      if (w === "2d") return diffDays <= 2;
+      if (w === "7d") return diffDays <= 7;
+      if (w === "30d") return diffDays <= 30;
+      return true;
+    }
+
+    function getScopedAlerts() {
+      return getSourceScopedAlerts().filter(a => matchesTimeWindow(a.date));
+    }
+
+    function renderTimeSummary() {
+      const srcScoped = getSourceScopedAlerts();
+      const c2d = srcScoped.filter(a => matchesTimeWindow(a.date, "2d")).length;
+      const c7d = srcScoped.filter(a => matchesTimeWindow(a.date, "7d")).length;
+      const merged = srcScoped.filter(a => Array.isArray(a.also_reported_by) && a.also_reported_by.length).length;
+      const el = document.getElementById("timeSummary");
+      if (el) el.textContent = `48 שעות: ${c2d} | 7 ימים: ${c7d} | מאוחדות בין מקורות: ${merged}`;
+      document.querySelectorAll("#timePills .time-btn").forEach(b => b.classList.toggle("active", b.dataset.tw === timeWindow));
+      const cdr = document.getElementById("customDateRange");
+      if (cdr) cdr.classList.toggle("open", timeWindow === "custom");
+    }
+
+    function renderInsightsStrip() {
+      const strip = document.getElementById("insightsStrip");
+      const btn = document.getElementById("toggleInsightsBtn");
+      if (strip) strip.classList.toggle("is-collapsed", !insightsOpen);
+      if (btn) btn.textContent = insightsOpen ? "הסתר ניתוח ומגמות ▴" : "הצג ניתוח ומגמות ▾";
+
+      const scoped = getScopedAlerts();
+      const total = scoped.length || 1;
+      const curHaz = document.getElementById("hazardFilter").value;
+
+      // 1. Hazard breakdown bars
+      const hazCounts = {};
+      scoped.forEach(a => { const h = a.hazard_type_he || "אחר"; hazCounts[h] = (hazCounts[h] || 0) + 1; });
+      const hazEntries = Object.entries(hazCounts).sort((a, b) => b[1] - a[1]);
+      document.getElementById("insHazardBars").innerHTML = hazEntries.length
+        ? hazEntries.map(([h, cnt]) => {
+            const pct = Math.round((cnt / total) * 100);
+            const act = curHaz === h ? " is-active" : "";
+            return `<div class="haz-bar-row" onclick="toggleHazardFromInsight('${escapeHtml(h)}')">
+              <span><strong>${escapeHtml(h)}</strong></span>
+              <div class="haz-bar-track"><div class="haz-bar-fill${act}" style="width:${pct}%;"></div></div>
+              <span style="text-align:left;color:var(--muted);">${cnt} (${pct}%)</span>
+            </div>`;
+          }).join("")
+        : `<div style="font-size:12px;color:var(--muted);">אין נתונים בטווח זה.</div>`;
+
+      // 2. 14-day sparkline
+      const srcScoped = getSourceScopedAlerts();
+      const now = new Date();
+      const days = [];
+      for (let i = 13; i >= 0; i--) {
+        const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+        const lbl = `${String(dt.getDate()).padStart(2, "0")}/${String(dt.getMonth() + 1).padStart(2, "0")}`;
+        days.push({ iso, lbl, cnt: 0 });
+      }
+      const dayMap = new Map(days.map(d => [d.iso, d]));
+      srcScoped.forEach(a => {
+        const d = dayMap.get(String(a.date || "").slice(0, 10));
+        if (d) d.cnt++;
+      });
+      const maxDay = Math.max(1, ...days.map(d => d.cnt));
+      const sum14 = days.reduce((s, d) => s + d.cnt, 0);
+      const peak = days.reduce((best, d) => d.cnt > best.cnt ? d : best, days[0]);
+      document.getElementById("insSparkBars").innerHTML = days.map(d => {
+        const hPct = d.cnt ? Math.max(10, Math.round((d.cnt / maxDay) * 100)) : 3;
+        const cls = d.cnt === 0 ? "is-zero" : (d.cnt === peak.cnt && peak.cnt > 0 ? "is-peak" : "");
+        return `<div class="spark-col" title="${d.lbl}: ${d.cnt} התרעות"><div class="spark-bar ${cls}" style="height:${hPct}%;"></div></div>`;
+      }).join("");
+      document.getElementById("insSparkLabels").innerHTML = `<span>${days[0].lbl}</span><span>${days[6].lbl}</span><span>${days[13].lbl}</span>`;
+      const gtinC = scoped.filter(a => a.gtin).length;
+      const imgC = scoped.filter(a => a.image_url).length;
+      document.getElementById("insSparkFoot").textContent = `ממוצע יומי (14 ימים): ${(sum14 / 14).toFixed(1)} • שיא: ${peak.lbl} (${peak.cnt}) • ברקוד: ${gtinC} • תמונה: ${imgC}`;
+
+      // 3. Top origin countries + operational status pulse
+      const cCounts = {};
+      scoped.forEach(a => {
+        String(a.origin_country_he || "").split(",").forEach(part => {
+          const name = part.replace(/\(.*?\)/g, "").trim();
+          if (name && name !== "לא צוין") cCounts[name] = (cCounts[name] || 0) + 1;
+        });
+      });
+      const topC = Object.entries(cCounts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      document.getElementById("insCountries").innerHTML = topC.length
+        ? topC.map(([name, cnt]) => `<button class="country-chip" type="button" onclick="applyCountrySearch('${escapeHtml(name)}')">${escapeHtml(name)} (${cnt})</button>`).join("")
+        : `<span style="font-size:11.5px;color:var(--muted);">אין מדינות מקור בטווח זה.</span>`;
+
+      let ilA = 0, progA = 0, okA = 0, monA = 0;
+      scoped.forEach(a => {
+        const vs = Object.values(whoState[a.id] || {});
+        if (vs.some(e => e && getStatusInfo(e.status).group === "il")) ilA++;
+        if (vs.some(e => e && getStatusInfo(e.status).group === "progress")) progA++;
+        if (vs.some(e => e && getStatusInfo(e.status).group === "ok")) okA++;
+        if (vs.some(e => e && getStatusInfo(e.status).group === "closed")) monA++;
+      });
+      document.getElementById("insOpsPulse").innerHTML = `<strong>סטטוס טיפול בטווח:</strong> משווק בישראל: <b>${ilA}</b> • בבדיקה/ממתין: <b>${progA}</b> • נבדק לא משווק: <b>${okA}</b> • במעקב: <b>${monA}</b>`;
+    }
+
+    function toggleHazardFromInsight(haz) {
+      const sel = document.getElementById("hazardFilter");
+      sel.value = sel.value === haz ? "all" : haz;
+      renderAll();
+    }
+
+    function applyCountrySearch(country) {
+      const inp = document.getElementById("searchInput");
+      inp.value = inp.value.trim() === country ? "" : country;
+      renderAlerts();
+    }
+
     function renderSidebarCounts() {
-      const scoped = getSourceScopedAlerts();
+      const scoped = getScopedAlerts();
       const counts = { all: scoped.length };
       PRIORITY_GROUPS.forEach(g => counts[String(g.id)] = 0);
       scoped.forEach(a => { const pg = String(a.priority_group || 7); counts[pg] = (counts[pg] || 0) + 1; });
@@ -1530,7 +1862,7 @@
     }
 
     function renderKPIs() {
-      const scoped = getSourceScopedAlerts();
+      const scoped = getScopedAlerts();
       const c1 = scoped.filter(a => (a.priority_group || 7) === 1);
       const c2 = scoped.filter(a => (a.priority_group || 7) === 2);
       const c3 = scoped.filter(a => (a.priority_group || 7) === 3);
@@ -1561,7 +1893,7 @@
       const focusOnly = document.getElementById("focusOnly").checked;
       const unreadOnly = document.getElementById("unreadOnly").checked;
 
-      const list = getSourceScopedAlerts().filter(a => {
+      const list = getScopedAlerts().filter(a => {
         const pg = a.priority_group || 7;
         if (activeCat === "456") {
           if (pg < 4 || pg > 6) return false;
@@ -1634,8 +1966,8 @@
 
     function renderAlerts() {
       const filtered = getFilteredAlerts();
-      const scopedLen = getSourceScopedAlerts().length;
-      document.getElementById("resultsCount").textContent = `מציג ${filtered.length} מתוך ${scopedLen} התרעות`;
+      const scopedLen = getScopedAlerts().length;
+      document.getElementById("resultsCount").textContent = `מציג ${filtered.length} מתוך ${scopedLen} התרעות${timeWindow !== "all" ? " (מסונן לפי חלון זמן)" : ""}`;
       const container = document.getElementById("alertsList");
       if (!filtered.length) {
         container.innerHTML = `<div class="empty-state">לא נמצאו התרעות התואמות לסינון הנוכחי. נסה לנקות סינון או להדליק מקורות נוספים.</div>`;
@@ -2050,11 +2382,13 @@
     }
 
     /* ===== ADMIN VIEW ===== */
-    async function fetchAdminStats(pin) {
+    async function fetchAdminStats(pin, switchToAdmin = true) {
       const iconBtn = document.getElementById("adminIconBtn");
       const footBtn = document.getElementById("adminBtn");
-      if (iconBtn) iconBtn.disabled = true;
-      if (footBtn) { footBtn.disabled = true; footBtn.textContent = "טוען..."; }
+      if (switchToAdmin) {
+        if (iconBtn) iconBtn.disabled = true;
+        if (footBtn) { footBtn.disabled = true; footBtn.textContent = "טוען..."; }
+      }
       try {
         const res = await fetch(SYNC_URL, {
           method: "POST",
@@ -2065,32 +2399,51 @@
         if (json && json.ok && json.stats) {
           adminPin = pin;
           adminStatsCache = json.stats;
-          if (!hasChosenRole) {
-            activeRole = GUEST_ROLE; hasChosenRole = true; ssSet(SS_ROLE, GUEST_ROLE);
-            closeEntryModal(); updateRoleHeader(); renderAll();
+          // Unified login: authenticating as Admin also logs you in as Role "מנהל טכני"
+          if (switchToAdmin || activeRole === "מנהל טכני") {
+            activeRole = "מנהל טכני";
+            sessionPin = pin;
+            guestEmail = ""; guestName = ""; guestSeenIds = new Set();
+            hasChosenRole = true;
+            ssSet(SS_ROLE, "מנהל טכני");
+            ssSet(SS_PIN, pin);
+            ssRemove(SS_GUEST_EMAIL);
+            closeEntryModal();
+            updateRoleHeader();
+            renderAll();
           }
           document.getElementById("tabAdminBtn").style.display = "inline-flex";
           document.getElementById("refreshAdminBtn").style.display = "inline-flex";
           renderAdminView();
-          switchView("admin");
-          closePinModal();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          if (switchToAdmin) {
+            switchView("admin");
+            closePinModal();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
           return true;
         }
         if (json && json.error === "invalid_pin") {
           adminPin = "";
-          openPinModal("קוד מנהל טכני שגוי.");
+          if (switchToAdmin) openPinModal("קוד מנהל טכני שגוי.");
           return false;
         }
-        openPinModal("שגיאה בטעינת נתוני מערכת.");
+        if (switchToAdmin) openPinModal("שגיאה בטעינת נתוני מערכת.");
         return false;
       } catch (e) {
-        openPinModal("שגיאת תקשורת בטעינת נתוני מערכת.");
+        if (switchToAdmin) openPinModal("שגיאת תקשורת בטעינת נתוני מערכת.");
         return false;
       } finally {
         if (iconBtn) iconBtn.disabled = false;
         if (footBtn) { footBtn.disabled = false; footBtn.textContent = "כניסת מנהל טכני"; }
       }
+    }
+
+    function getAdminLogCutoffMs() {
+      const now = Date.now();
+      if (admTimeWindow === "1d") return now - 24 * 60 * 60 * 1000;
+      if (admTimeWindow === "7d") return now - 7 * 24 * 60 * 60 * 1000;
+      if (admTimeWindow === "30d") return now - 30 * 24 * 60 * 60 * 1000;
+      return 0;
     }
 
     async function adminClearRow(alertId, role) {
@@ -2109,17 +2462,42 @@
     function renderAdminView() {
       const st = adminStatsCache;
       if (!st) return;
-      document.getElementById("admVisits").textContent = st.total_visits;
-      document.getElementById("admVisitsSub").textContent = `7 ימים: ${st.visits_7d}`;
+      document.querySelectorAll("#admTimePills .time-btn").forEach(b => b.classList.toggle("active", b.dataset.atw === admTimeWindow));
+      const allLogs = Array.isArray(st.recent_logs) ? st.recent_logs : [];
+      const cutoff = getAdminLogCutoffMs();
+      const winLogs = cutoff ? allLogs.filter(lg => Number(lg.ts_ms || 0) >= cutoff) : allLogs;
+
+      let vCount = 0, clickCount = 0, expCount = 0, failCount = 0, errCount = 0, mobCount = 0, deskCount = 0;
+      const roleVisitsWin = {};
+      const roleClicksWin = {};
+      winLogs.forEach(lg => {
+        if (lg.event_type === "page_view" || lg.event_type === "guest_visit") {
+          vCount++;
+          if (lg.device === "מובייל") mobCount++; else deskCount++;
+          roleVisitsWin[lg.role] = (roleVisitsWin[lg.role] || 0) + 1;
+        } else if (lg.event_type === "source_link_click") {
+          clickCount++;
+          roleClicksWin[lg.role] = (roleClicksWin[lg.role] || 0) + 1;
+        } else if (lg.event_type === "export_click") expCount++;
+        else if (lg.event_type === "pin_fail") failCount++;
+        else if (lg.event_type === "system_error") errCount++;
+      });
+
+      const isAll = admTimeWindow === "all";
+      document.getElementById("admVisits").textContent = isAll ? st.total_visits : vCount;
+      document.getElementById("admVisitsSub").textContent = isAll ? `7 ימים: ${st.visits_7d}` : `סה"כ היסטורי: ${st.total_visits}`;
       document.getElementById("admVisits24").textContent = st.visits_24h;
-      document.getElementById("admDevices").textContent = `מחשב: ${st.by_device.desktop} | נייד: ${st.by_device.mobile}`;
-      document.getElementById("admClicks").textContent = st.total_source_clicks;
-      document.getElementById("admExports").textContent = `ייצואים: ${st.total_exports}`;
-      document.getElementById("admPinFails").textContent = st.pin_fails;
-      document.getElementById("admSysErr").textContent = st.system_errors;
+      document.getElementById("admDevices").textContent = isAll
+        ? `מחשב: ${st.by_device.desktop} | נייד: ${st.by_device.mobile}`
+        : `מחשב: ${deskCount} | נייד: ${mobCount}`;
+      document.getElementById("admClicks").textContent = isAll ? st.total_source_clicks : clickCount;
+      document.getElementById("admExports").textContent = `ייצואים: ${isAll ? st.total_exports : expCount}`;
+      document.getElementById("admPinFails").textContent = isAll ? st.pin_fails : failCount;
+      document.getElementById("admSysErr").textContent = isAll ? st.system_errors : errCount;
       const totAct = (st.who_rows || []).length;
       const irrAct = (st.who_rows || []).filter(r => r.status === "closed_irrel" || r.status === "irrel").length;
       document.getElementById("admNoise").textContent = totAct ? `${Math.round((irrAct / totAct) * 100)}%` : "0%";
+      document.getElementById("admTimeNote").textContent = `מציג ${winLogs.length} אירועים בטווח הנבחר`;
 
       const alerts = rawData.alerts || [];
       const focusAlerts = alerts.filter(a => (a.priority_group || 7) <= 6);
@@ -2128,10 +2506,38 @@
       document.getElementById("admRolesBody").innerHTML = ROLES.map(r => {
         const b = (st.by_role && st.by_role[r]) || { visits: 0, checked_il: 0, checked_not_il: 0, in_check: 0, waiting: 0, monitoring: 0, closed_irrel: 0, source_clicks: 0 };
         const pendingFocus = focusAlerts.filter(a => !getRoleEntry(a.id, r)).length;
-        return `<tr><td><strong>${escapeHtml(r)}</strong></td><td>${b.visits}</td><td style="color:#9D174D;font-weight:700;">${b.checked_il || 0}</td><td style="color:var(--green);font-weight:700;">${b.checked_not_il || 0}</td><td style="color:var(--blue);font-weight:700;">${(b.in_check || 0) + (b.waiting || 0)}</td><td>${(b.monitoring || 0) + (b.closed_irrel || 0)}</td><td style="color:${pendingFocus ? "var(--navy)" : "var(--green)"};font-weight:700;">${pendingFocus}</td><td>${b.source_clicks}</td></tr>`;
+        const rv = isAll ? b.visits : (roleVisitsWin[r] || 0);
+        const rc = isAll ? b.source_clicks : (roleClicksWin[r] || 0);
+        return `<tr><td><strong>${escapeHtml(r)}</strong></td><td>${rv}</td><td style="color:#9D174D;font-weight:700;">${b.checked_il || 0}</td><td style="color:var(--green);font-weight:700;">${b.checked_not_il || 0}</td><td style="color:var(--blue);font-weight:700;">${(b.in_check || 0) + (b.waiting || 0)}</td><td>${(b.monitoring || 0) + (b.closed_irrel || 0)}</td><td style="color:${pendingFocus ? "var(--navy)" : "var(--green)"};font-weight:700;">${pendingFocus}</td><td>${rc}</td></tr>`;
       }).join("")
-        + `<tr><td><strong>אורח קבוע (מעקב מייל)</strong></td><td>${regGuestStats.visits}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>${regGuestStats.source_clicks}</td></tr>`
-        + `<tr><td><strong>אורח חד-פעמי</strong></td><td>${guestStats.visits}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>${guestStats.source_clicks}</td></tr>`;
+        + `<tr><td><strong>אורח קבוע (מעקב מייל)</strong></td><td>${isAll ? regGuestStats.visits : (roleVisitsWin[REG_GUEST_ROLE] || 0)}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>${isAll ? regGuestStats.source_clicks : (roleClicksWin[REG_GUEST_ROLE] || 0)}</td></tr>`
+        + `<tr><td><strong>אורח חד-פעמי</strong></td><td>${isAll ? guestStats.visits : (roleVisitsWin[GUEST_ROLE] || 0)}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>${isAll ? guestStats.source_clicks : (roleClicksWin[GUEST_ROLE] || 0)}</td></tr>`;
+
+      // Source breakdown table (10 sources)
+      const sources = (rawData.meta && rawData.meta.sources) || [];
+      const srcTot = sources.reduce((s, x) => s + Number(x.count || 0), 0) || 1;
+      document.getElementById("admSourcesBody").innerHTML = sources.map(s => {
+        const pct = Math.round((Number(s.count || 0) / srcTot) * 100);
+        return `<tr><td><strong>${escapeHtml(s.name_he)}</strong></td><td>${DORIT_CORE_CODES.has(s.code) ? "ליבת דורית" : "מורחב"}</td><td>${s.status === "ok" ? "תקין" : "שמור"}</td><td>${s.count}</td><td>${pct}%</td></tr>`;
+      }).join("");
+
+      // Organization status breakdown
+      let sIL = 0, sNot = 0, sChk = 0, sWait = 0, sMon = 0;
+      (st.who_rows || []).forEach(w => {
+        if (w.status === "checked_il") sIL++;
+        else if (w.status === "checked_not_il" || w.status === "read") sNot++;
+        else if (w.status === "in_check" || w.status === "check") sChk++;
+        else if (w.status === "waiting") sWait++;
+        else if (w.status === "monitoring") sMon++;
+      });
+      document.getElementById("admStatusBreakdown").innerHTML = `
+        <div>• <strong>משווק בישראל (טיפול המשך):</strong> ${sIL}</div>
+        <div>• <strong>נבדק — לא משווק בישראל:</strong> ${sNot}</div>
+        <div>• <strong>בבדיקה פנימית פעילה:</strong> ${sChk}</div>
+        <div>• <strong>ממתין לתשובה מגורם אחר:</strong> ${sWait}</div>
+        <div>• <strong>במעקב שוטף:</strong> ${sMon}</div>
+        <div>• <strong>אורחים קבועים רשומים (גיליון נפרד):</strong> ${st.regular_guests_count || 0}</div>
+      `;
 
       const runs = (rawData.meta && rawData.meta.runs_history) || [];
       document.getElementById("admRunsBody").innerHTML = runs.length
@@ -2159,10 +2565,11 @@
           }).join("")
         : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין שורות טיפול פעילות.</td></tr>`;
 
-      const logs = st.recent_logs || [];
-      document.getElementById("admLogsBody").innerHTML = logs.length
-        ? logs.map(lg => `<tr><td style="white-space:nowrap;">${escapeHtml(lg.timestamp)}</td><td>${escapeHtml(lg.event_type)}</td><td>${escapeHtml(lg.role)}</td><td style="direction:ltr;text-align:left;">${escapeHtml(lg.alert_id)}</td><td>${escapeHtml(lg.detail)}</td><td>${escapeHtml(lg.device)}</td></tr>`).join("")
-        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין אירועים.</td></tr>`;
+      const shownLogs = winLogs.slice(0, 60);
+      document.getElementById("admLogsTitle").textContent = `יומן פעילות חי (מציג ${shownLogs.length} מתוך ${winLogs.length} בטווח)`;
+      document.getElementById("admLogsBody").innerHTML = shownLogs.length
+        ? shownLogs.map(lg => `<tr><td style="white-space:nowrap;">${escapeHtml(lg.timestamp)}</td><td>${escapeHtml(lg.event_type)}</td><td>${escapeHtml(lg.role)}</td><td style="direction:ltr;text-align:left;">${escapeHtml(lg.alert_id)}</td><td>${escapeHtml(lg.detail)}</td><td>${escapeHtml(lg.device)}</td></tr>`).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין אירועים בטווח זה.</td></tr>`;
     }
 
     function switchView(view) {
@@ -2178,8 +2585,10 @@
     function renderAll() {
       initEnabledSources();
       renderMetaAndSources();
+      renderTimeSummary();
       renderSidebarCounts();
       renderKPIs();
+      renderInsightsStrip();
       renderAlerts();
       if (document.getElementById("whoOverviewView").style.display === "block") renderWhoOverview();
     }
@@ -2235,9 +2644,30 @@
       document.getElementById("refreshAdminBtn").addEventListener("click", () => { if (adminPin) fetchAdminStats(adminPin); });
       document.getElementById("adminLogoutBtn").addEventListener("click", () => {
         adminPin = ""; adminStatsCache = null;
+        activeRole = GUEST_ROLE; sessionPin = ""; hasChosenRole = true;
+        ssSet(SS_ROLE, GUEST_ROLE); ssRemove(SS_PIN); ssRemove(SS_NAME);
         document.getElementById("tabAdminBtn").style.display = "none";
         document.getElementById("refreshAdminBtn").style.display = "none";
+        updateRoleHeader(); renderAll();
         switchView("alerts");
+      });
+      document.getElementById("toggleInsightsBtn").addEventListener("click", () => {
+        insightsOpen = !insightsOpen;
+        renderInsightsStrip();
+      });
+      document.querySelectorAll("#timePills .time-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          timeWindow = btn.dataset.tw;
+          renderAll();
+        });
+      });
+      document.getElementById("dateFromInput").addEventListener("change", (ev) => { customDateFrom = ev.target.value; renderAll(); });
+      document.getElementById("dateToInput").addEventListener("change", (ev) => { customDateTo = ev.target.value; renderAll(); });
+      document.querySelectorAll("#admTimePills .time-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          admTimeWindow = btn.dataset.atw;
+          renderAdminView();
+        });
       });
       document.querySelectorAll(".admin-entry-btn").forEach(el => {
         el.addEventListener("click", () => { if (adminPin) fetchAdminStats(adminPin); else openPinModal(""); });
@@ -2281,6 +2711,10 @@
 
       document.getElementById("resetFiltersBtn").addEventListener("click", () => {
         activeCat = "all";
+        timeWindow = "all";
+        customDateFrom = ""; customDateTo = "";
+        document.getElementById("dateFromInput").value = "";
+        document.getElementById("dateToInput").value = "";
         document.getElementById("searchInput").value = "";
         document.getElementById("hazardFilter").value = "all";
         document.getElementById("focusOnly").checked = false;
@@ -2391,6 +2825,16 @@
           if (json && json.ok) {
             activeRole = role; sessionPin = pin; guestEmail = ""; guestName = ""; guestSeenIds = new Set(); hasChosenRole = true;
             ssSet(SS_ROLE, role); ssSet(SS_PIN, pin); ssSet(SS_NAME, json.name || role); ssRemove(SS_GUEST_EMAIL);
+            if (role === "מנהל טכני") {
+              adminPin = pin;
+              document.getElementById("tabAdminBtn").style.display = "inline-flex";
+              document.getElementById("refreshAdminBtn").style.display = "inline-flex";
+              fetchAdminStats(pin, false);
+            } else {
+              adminPin = ""; adminStatsCache = null;
+              document.getElementById("tabAdminBtn").style.display = "none";
+              document.getElementById("refreshAdminBtn").style.display = "none";
+            }
             closeEntryModal(); updateRoleHeader(); renderAll();
             openPendingDeepLinkAlert();
             return;
@@ -2532,6 +2976,12 @@
           setTimeout(() => { const pi = document.getElementById("entryPinInput"); if (pi) pi.focus(); }, 60);
         }
       } else {
+        if (activeRole === "מנהל טכני" && sessionPin) {
+          adminPin = sessionPin;
+          document.getElementById("tabAdminBtn").style.display = "inline-flex";
+          document.getElementById("refreshAdminBtn").style.display = "inline-flex";
+          fetchAdminStats(sessionPin, false);
+        }
         openPendingDeepLinkAlert();
       }
       setInterval(() => { if (document.visibilityState === "visible") fetchSharedState(); }, 60000);

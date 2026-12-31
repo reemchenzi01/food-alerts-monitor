@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-30T20:13:48Z",
-    "generated_at_il": "30/12/2026 22:13",
+    "generated_at_utc": "2026-12-31T01:42:11Z",
+    "generated_at_il": "31/12/2026 03:42",
     "mode": "phase1_deterministic",
     "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
     "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
     "counts": {
-      "total": 186,
+      "total": 187,
       "severity_1": 14,
       "severity_2": 117,
-      "severity_3": 55,
+      "severity_3": 56,
       "public_exposure": 4,
       "sensitive_pop": 1
     },
@@ -86,6 +86,68 @@
       }
     ],
     "runs_history": [
+      {
+        "run_at_il": "31/12/2026 03:42",
+        "run_at_utc": "2026-12-31T01:42:11Z",
+        "duration_sec": 19.1,
+        "status": "ok",
+        "total_alerts": 187,
+        "ok_sources": 10,
+        "total_sources": 10,
+        "new_translations": 5,
+        "sources": [
+          {
+            "code": "EU_RASFF",
+            "status": "ok",
+            "count": 38
+          },
+          {
+            "code": "US_FDA_LIVE",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "US_OPENFDA",
+            "status": "ok",
+            "count": 17
+          },
+          {
+            "code": "IE_FSAI",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "HK_CFS",
+            "status": "ok",
+            "count": 14
+          },
+          {
+            "code": "SG_SFA",
+            "status": "ok",
+            "count": 18
+          },
+          {
+            "code": "KR_MFDS",
+            "status": "ok",
+            "count": 10
+          },
+          {
+            "code": "FR_RAPPELCONSO",
+            "status": "ok",
+            "count": 30
+          },
+          {
+            "code": "UK_FSA",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "CA_CFIA",
+            "status": "ok",
+            "count": 3
+          }
+        ]
+      },
       {
         "run_at_il": "30/12/2026 22:13",
         "run_at_utc": "2026-12-30T20:13:48Z",
@@ -975,7 +1037,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "88a0fc6b079d",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Undeclared egg in Nestle Walnut Whip",
       "hazard_orig": "Allergen Alert: Undeclared egg in Nestle Walnut Whip",
       "brand": "ראה כותרת",
@@ -1107,7 +1169,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "e9c86b34518a",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Tesco Finest 6 Pork & Apple Sausages Recall of a batch of Tesco Finest 6 Pork & Apple Sausages",
       "hazard_orig": "Food Alert: Tesco Finest 6 Pork & Apple Sausages Recall of a batch of Tesco Finest 6 Pork & Apple Sausages",
       "brand": "ראה כותרת",
@@ -1148,7 +1210,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "883c7ebf9a2e",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Undeclared milk in a batch of mispacked SuperValu Signature Tastes Irish Hampshire Stuffed Pork Steak with mixed fruit stuffing",
       "hazard_orig": "Allergen Alert: Undeclared milk in a batch of mispacked SuperValu Signature Tastes Irish Hampshire Stuffed Pork Steak with mixed fruit stuffing",
       "brand": "ראה כותרת",
@@ -1189,7 +1251,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "20d4d12c9380",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Sugar Plum Sweetery The Golden Gift Milk Chocolate Bueno Incorrectly declared hazelnut in specific batches of Sugar Plum Sweetery The Golden Gift Milk Chocolate Bueno",
       "hazard_orig": "Allergen Alert: Sugar Plum Sweetery The Golden Gift Milk Chocolate Bueno Incorrectly declared hazelnut in specific batches of Sugar Plum Sweetery The Golden Gift Milk Chocolate Bueno",
       "brand": "ראה כותרת",
@@ -2382,7 +2444,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "03a5a2bc0d8c",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Incorrectly declared allergens in Golden Bites Food Ham & Cheese Croquet and Golden Bites Food Chocolate Churros",
       "hazard_orig": "Allergen Alert: Incorrectly declared allergens in Golden Bites Food Ham & Cheese Croquet and Golden Bites Food Chocolate Churros",
       "brand": "ראה כותרת",
@@ -2423,7 +2485,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "821d78294c15",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Penguin Bites Baked Snack Crackers Undeclared milk in specific batches of mispacked McVities Penguin Bites Baked Snack Crackers Lightly Salted and McVities Penguin Bites Baked Snack Crackers Salt & Vinegar Flavour",
       "hazard_orig": "Allergen Alert: Penguin Bites Baked Snack Crackers Undeclared milk in specific batches of mispacked McVities Penguin Bites Baked Snack Crackers Lightly Salted and McVities Penguin Bites Baked Snack Crackers Salt & Vinegar Flavour",
       "brand": "ראה כותרת",
@@ -3495,7 +3557,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "98f3ac1b79fd",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Recall of specific batches of EL AVION Pink Pepper (Botes gigantes pimienta rosa)",
       "hazard_orig": "Food Alert: Recall of specific batches of EL AVION Pink Pepper (Botes gigantes pimienta rosa)",
       "brand": "ראה כותרת",
@@ -3536,7 +3598,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "168f33ed0156",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Recall of a batch of Marca Regional CO Pimienta Rosa",
       "hazard_orig": "Food Alert: Recall of a batch of Marca Regional CO Pimienta Rosa",
       "brand": "ראה כותרת",
@@ -3697,11 +3759,52 @@
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
+      "id": "US_FDA_LIVE:276c60284b0e",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "276c60284b0e",
+      "date": "2026-12-31",
+      "title_orig": "Gascó Industrial Corp. Issues Voluntary Recall of Five Lots of Ethyl Alcohol 70% Products Due to the Possible Presence of Methanol",
+      "hazard_orig": "Gascó Industrial Corp. Issues Voluntary Recall of Five Lots of Ethyl Alcohol 70% Products Due to the Possible Presence of Methanol U.S. Food and Drug Administration (.gov)",
+      "brand": "Gascó Industrial Corp.",
+      "manufacturer": "Gascó Industrial Corp.",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQMUFxM2Y5bTZvNWhxSVNuTFlaYVJXOFZvTmNSMURmYmtPckJBZjFzVXg5bVhvVVBId0FWSWdiT0xEaUV4WHBiNDdfd3ZrQ2VKVFR2LWVLNkY5ZjBkY3dMemk4RXFOWWpTeHdpOF9uOVJfczJJMmV5VXhhVndnRVFEYlUyUzRCYktFUGlSX1NnX3MyZEw0NEREb1FwbW8zWEo2b203am8yMElsOFhEakRuQWJIWllORkU4OGo1c0NaV2JUTEpoRUpRbVF5THNsdFF2S3ZaajVkdXhBS1UzRUpRcXp3QjBNbDBBRlN4MDdIckk4NUYx?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "ארצות הברית",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "US_FDA_LIVE"
+      ],
+      "title_he": "Gascó Industrial Corp. Issues Voluntary Recall of Five Lots of Ethyl Alcohol 70% Products Due to the Possible Presence of Methanol",
+      "hazard_he": "Gascó Industrial Corp. Issues Voluntary Recall of Five Lots of Ethyl Alcohol 70% Products Due to the Possible Presence of Methanol U.S. Food and Drug Administration (.gov)",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
       "id": "IE_FSAI:d1bfb0ed36a8",
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "d1bfb0ed36a8",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Recall of specific batches of Total Fitness and Fresh Choice Kitchen prepared meals",
       "hazard_orig": "Food Alert: Recall of specific batches of Total Fitness and Fresh Choice Kitchen prepared meals",
       "brand": "ראה כותרת",
@@ -3742,7 +3845,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "6d9146ebc8dc",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Front of label of Red Sterol Complex Recall of a specific batch of Higher Nature Red Sterol Complex",
       "hazard_orig": "Food Alert: Front of label of Red Sterol Complex Recall of a specific batch of Higher Nature Red Sterol Complex",
       "brand": "ראה כותרת",
@@ -3783,7 +3886,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "fa5465c2b69c",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Perfetto Moka Coffee Update to recall of a batch of Bialetti Perfetto Moka coffee (Update 1)",
       "hazard_orig": "Food Alert: Perfetto Moka Coffee Update to recall of a batch of Bialetti Perfetto Moka coffee (Update 1)",
       "brand": "ראה כותרת",
@@ -3824,7 +3927,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "53cc0d0cb9bb",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Card Factory Candy Canes Recall of a batch of Candy Canes",
       "hazard_orig": "Food Alert: Card Factory Candy Canes Recall of a batch of Candy Canes",
       "brand": "ראה כותרת",
@@ -3865,7 +3968,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "8d4b0aa97dd5",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Bialetti Perfetto Moka Caffe Macinato Caramello Recall of a batch of Bialetti Perfetto Moka Caramello coffee",
       "hazard_orig": "Food Alert: Bialetti Perfetto Moka Caffe Macinato Caramello Recall of a batch of Bialetti Perfetto Moka Caramello coffee",
       "brand": "ראה כותרת",
@@ -3906,7 +4009,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "08354d077112",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Recall of specific Supervalu and Inspired By Centra Smoked Salmon, Mackerel and Prawn Cocktail products",
       "hazard_orig": "Food Alert: Recall of specific Supervalu and Inspired By Centra Smoked Salmon, Mackerel and Prawn Cocktail products",
       "brand": "ראה כותרת",
@@ -3947,7 +4050,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "aba02a54cc77",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Recall of specific batches of Supervalu and Inspired By Centra Smoked Salmon products",
       "hazard_orig": "Food Alert: Recall of specific batches of Supervalu and Inspired By Centra Smoked Salmon products",
       "brand": "ראה כותרת",
@@ -3988,7 +4091,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "1c35b510fd10",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Incorrectly declared egg in Pret Brownie Bar",
       "hazard_orig": "Allergen Alert: Incorrectly declared egg in Pret Brownie Bar",
       "brand": "ראה כותרת",
@@ -4029,7 +4132,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "d931e55fde8d",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Dunnes Stores Crispy Battered Salt & Vinegar Irish Haddock Goujons Possible presence of prawn in a batch of Dunnes Stores Crispy Battered Salt & Vinegar Irish Haddock Goujons",
       "hazard_orig": "Allergen Alert: Dunnes Stores Crispy Battered Salt & Vinegar Irish Haddock Goujons Possible presence of prawn in a batch of Dunnes Stores Crispy Battered Salt & Vinegar Irish Haddock Goujons",
       "brand": "ראה כותרת",
@@ -4070,7 +4173,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "24cb1729117b",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Front of packs of 4 Healthy Fit Protein Bar varieties Update 3: Presence of peanut or nuts in all batches of specific Healthy Fit Protein Bars",
       "hazard_orig": "Allergen Alert: Front of packs of 4 Healthy Fit Protein Bar varieties Update 3: Presence of peanut or nuts in all batches of specific Healthy Fit Protein Bars",
       "brand": "ראה כותרת",
@@ -4098,18 +4201,9 @@
       "growing_region_he": "אירלנד",
       "sensitive_pop": false,
       "public_exposure": false,
-      "also_reported_by": [
-        {
-          "source_code": "UK_FSA",
-          "source_name_he": "בריטניה",
-          "source_url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-54-2026-update-2",
-          "date": "2026-12-09",
-          "title_orig": "Update 2 - Healthy Fit recalls Protein Bars because of undeclared peanuts"
-        }
-      ],
+      "also_reported_by": [],
       "all_source_codes": [
-        "IE_FSAI",
-        "UK_FSA"
+        "IE_FSAI"
       ],
       "title_he": "חזית חבילות של 4 זנים של חטיפי חלבון בריא בכושר עדכון 3: נוכחות של בוטנים או אגוזים בכל המנות של חטיפי חלבון בכושר בריא ספציפי",
       "hazard_he": "התראת אלרגנים: חזית חבילות של 4 זני חטיפי חלבון בריאים בכושר עדכון 3: נוכחות של בוטנים או אגוזים בכל המנות של חטיפי חלבון בכושר בריא ספציפי",
@@ -4120,7 +4214,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "b1548f2aac7b",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Healthy Fit Vegan Protein Bar Hazelnut Nougat. Update 2: Presence of peanut in all batches of Healthy Fit Vegan Protein Bar Hazelnut Nougat",
       "hazard_orig": "Allergen Alert: Healthy Fit Vegan Protein Bar Hazelnut Nougat. Update 2: Presence of peanut in all batches of Healthy Fit Vegan Protein Bar Hazelnut Nougat",
       "brand": "ראה כותרת",
@@ -4161,7 +4255,7 @@
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
       "source_ref": "9111e408cd02",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "title_orig": "Vegan Bar Update 1: Presence of peanut in an additional batch of Healthy Fit Vegan Protein Bar Hazelnut Nougat",
       "hazard_orig": "Allergen Alert: Vegan Bar Update 1: Presence of peanut in an additional batch of Healthy Fit Vegan Protein Bar Hazelnut Nougat",
       "brand": "ראה כותרת",
@@ -7277,47 +7371,6 @@
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
-      "id": "US_FDA_LIVE:e3fc3f7aab02",
-      "source_code": "US_FDA_LIVE",
-      "source_name_he": "FDA — פרסומים שוטפים",
-      "source_ref": "e3fc3f7aab02",
-      "date": "2026-12-10",
-      "title_orig": "Iyasa Holistics LLC Recalls 8 oz Organic Neem Leaf Powder (Lot No. 25247) Due to Possible Salmonella Health Risk",
-      "hazard_orig": "Iyasa Holistics LLC Recalls 8 oz Organic Neem Leaf Powder (Lot No. 25247) Due to Possible Salmonella Health Risk U.S. Food and Drug Administration (.gov)",
-      "brand": "Iyasa Holistics LLC",
-      "manufacturer": "Iyasa Holistics LLC",
-      "category_orig": "food recall (live)",
-      "reporting_country_he": "ארצות הברית",
-      "origin_country_he": "ארצות הברית",
-      "origin_countries_orig": [
-        "United States"
-      ],
-      "lot_info": "ראה פירוט אצוות בקישור",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPWXQ3UHpIUndsX0wyRFlaTm1SMkRxYTIwc25XS2dpelROVUctc1dQbVB2UGIzOUptc3Q4Ri1RNFpla0ZieFpQYVB5R2loN1NnMHNFMnRtUVBoNDJGY1JGajFKQThiQ3ZQem1Za1RmaVVhNWp3bFE4bnVyX0s0WC1wYTd5YlJELWlGLVhqQm5JR0J5eERKZ2lmMkdBRk9pOW50WW9TWEFnRi1FdEhfdi0wZW9ZLWxKTWgtUWhucFZkRlhDNFlfRUdfMHlKRk15OVhBUnNXMlk5X0pUWVBKU01OLVJPNE1mTFVhRmhsOW4yZDJCMm91?oc=5",
-      "raw_class": "FDA Live (אינדקס שוטף)",
-      "hazard_type_he": "ביולוגי",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "ארצות הברית",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "US_FDA_LIVE"
-      ],
-      "title_he": "Iyasa Holistics LLC מבצעת ריקול של 8 אונקיות של אבקת עלי נים אורגני (חלקה מס' 25247) עקב סיכון אפשרי לבריאות סלמונלה",
-      "hazard_he": "Iyasa Holistics LLC מבצעת ריקול של אבקת עלי נים אורגנית בנפח 8 אונקיות (חלקה מס' 25247) עקב סיכון אפשרי לבריאות סלמונלה, מנהל המזון והתרופות האמריקאי (.gov)",
-      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
-    },
-    {
       "id": "US_OPENFDA:100259",
       "source_code": "US_OPENFDA",
       "source_name_he": "FDA — דוחות אכיפה",
@@ -7440,6 +7493,47 @@
       "title_he": "השעיית פעילות עסק המזון המרכזי במטבח של Komala's Foods & Services Pte Ltd",
       "hazard_he": "השעיית פעילות עסק המזון המרכזי במטבח של Komala's Foods & Services Pte Ltd",
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
+      "id": "UK_FSA:FSA-AA-54-2026-update-2",
+      "source_code": "UK_FSA",
+      "source_name_he": "בריטניה",
+      "source_ref": "FSA-AA-54-2026-update-2",
+      "date": "2026-12-09",
+      "title_orig": "Update 2 - Healthy Fit recalls Protein Bars because of undeclared peanuts",
+      "hazard_orig": "Allergen: Peanuts\nThese products contain peanuts making them a possible health risk for anyone with an allergy to peanuts.",
+      "brand": "ראה כותרת",
+      "manufacturer": "ראה מקור",
+      "category_orig": "food alert",
+      "reporting_country_he": "בריטניה",
+      "origin_country_he": "בריטניה (או מופץ בבריטניה)",
+      "origin_countries_orig": [
+        "United Kingdom"
+      ],
+      "lot_info": "ראה קישור מקור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-54-2026-update-2",
+      "raw_class": "FSA Alert",
+      "hazard_type_he": "אלרגני",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "בריטניה",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "UK_FSA"
+      ],
+      "title_he": "Update 2 - Healthy Fit recalls Protein Bars because of undeclared peanuts",
+      "hazard_he": "Allergen: Peanuts\nThese products contain peanuts making them a possible health risk for anyone with an allergy to peanuts.",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "UK_FSA:FSA-AA-57-2026",
@@ -8139,13 +8233,13 @@
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
-      "id": "SG_SFA:c893c3623a62",
+      "id": "SG_SFA:1d53134bc754",
       "source_code": "SG_SFA",
       "source_name_he": "סינגפור",
-      "source_ref": "c893c3623a62",
+      "source_ref": "1d53134bc754",
       "date": "2026-11-02",
-      "title_orig": "Salmonella and Eggs",
-      "hazard_orig": "Salmonella and Eggs",
+      "title_orig": "SFA | Salmonella and Eggs",
+      "hazard_orig": "SFA | Salmonella and Eggs",
       "brand": "ראה כותרת",
       "manufacturer": "ראה מקור",
       "category_orig": "food alert",
@@ -8157,7 +8251,7 @@
       "lot_info": "ראה קישור מקור",
       "gtin": "",
       "image_url": "",
-      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOVFVwLS0yd0U4VG5fYTUxZFRrRzVEX3o1RzRBXzdBcXF1SVJKMjJ6bjBIcFZRZnBCd19TVHVSTEdzZzk2blJRd1RieDVkYUFPaTZ4M0ZSVDV2U05lMU9mZmFhN3JJbDNBWkVjeUxGVzEtSFJ1aG5ldHNIdnV1UHh6LXI5aTY0Rk5EcU0xOV9waUY2VjByM1NfdXNRSQ?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRzBzQnh1QTVCRURfVXNaN01IUEoxb2V0a0RweXFhTXBPaUhpTDQxMWFWczdzOHkzZE9ncUlWNmNqNEl1RmZ2WXpIbUVZV0FrZWJXb2dpekRuREJzVXd0ejBVY1lSZ2tOVEIxTVNUMzFJY1BRNHQ0cFlmUVVQMlJYeXhB?oc=5",
       "raw_class": "SFA Live",
       "hazard_type_he": "ביולוגי",
       "severity": 2,
@@ -8175,8 +8269,8 @@
       "all_source_codes": [
         "SG_SFA"
       ],
-      "title_he": "סלמונלה וביצים",
-      "hazard_he": "סלמונלה וביצים",
+      "title_he": "SFA | Salmonella and Eggs",
+      "hazard_he": "SFA | Salmonella and Eggs",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {

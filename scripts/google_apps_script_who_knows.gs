@@ -1,7 +1,7 @@
 /**
  * סנכרון משותף חי של לוח "מי יודע" + אימות קוד אישי (PIN) + מעקב אורחים קבועים +
  * סטטוסים מדורגים סגורים + מייל בוקר חכם ואישי + תצוגת על למנהל טכני.
- * Google Apps Script + Google Sheets (גרסה 8 — חינם לחלוטין).
+ * Google Apps Script + Google Sheets (גרסה 9 — חינם לחלוטין).
  *
  * לשונית 1: "מי יודע"        — alert_id | role | status | note | updated_at | confirmed_by | recommendation (legacy) | sub_status
  * לשונית 2: "הרשאות"         — role | name | pin | email | digest_mode | last_seen_at
@@ -221,9 +221,7 @@ function buildAdminStats() {
     const n = String(authVals[i][1] || "").trim();
     if (!r) continue;
     configuredRoles.push({ role: r, name: n || r });
-    if (r !== "מנהל טכני") {
-      byRole[r] = emptyRoleBucket();
-    }
+    byRole[r] = emptyRoleBucket();
   }
 
   const whoVals = whoSh.getDataRange().getValues();
@@ -302,9 +300,10 @@ function buildAdminStats() {
       systemErrors++;
     }
 
-    if (recentLogs.length < 35) {
+    if (recentLogs.length < 250) {
       recentLogs.push({
         timestamp: ts instanceof Date ? Utilities.formatDate(ts, "Asia/Jerusalem", "dd/MM/yyyy HH:mm") : tsStr,
+        ts_ms: dt ? dt.getTime() : 0,
         event_type: evStr,
         role: rStr,
         alert_id: String(alertId || ""),

@@ -611,7 +611,7 @@
     .sub-branch-btn.branch-il { background: #FDF2F8; border-color: #FBCFE8; color: #9D174D; }
     .sub-branch-btn.branch-ok { background: var(--green-bg); border-color: #86EFAC; color: var(--green); }
     .sub-list-scroll {
-      max-height: 162px;
+      max-height: 142px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -640,7 +640,7 @@
     .sub-scroll-hint { font-size: 11px; color: var(--muted); text-align: center; margin-top: 4px; }
     .sub-other-wrap {
       border-top: 1px dashed #CBD5E1;
-      margin-top: 18px;
+      margin-top: 22px;
       padding-top: 10px;
       flex-shrink: 0;
     }
@@ -712,11 +712,14 @@
       display: none;
       position: fixed;
       inset: 0;
+      height: 100vh;
+      height: 100dvh;
+      overflow-y: auto;
       background: rgba(15, 23, 42, 0.5);
       z-index: 1000;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
@@ -725,12 +728,16 @@
       border: 1px solid var(--border);
       max-width: 520px;
       width: 100%;
-      max-height: 92vh;
+      max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      margin: auto;
       padding: 18px 20px;
       box-shadow: 0 14px 36px rgba(15,23,42,0.24);
     }
-    .modal-lg { max-width: 780px; }
+    .modal-lg { max-width: 780px; padding: 0 20px 20px; }
     .modal h3 { margin: 0 0 8px; color: var(--navy); font-size: 17px; }
     .modal p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     .modal input[type="password"], .modal select {
@@ -754,13 +761,17 @@
     }
     .entry-divider::before, .entry-divider::after { content: ""; flex: 1; height: 1px; background: #E2E8F0; }
     .ev-head {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 5;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       border-bottom: 1px solid #E2E8F0;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      padding: 14px 0 10px;
+      margin-bottom: 10px;
     }
     .ev-body-top { display: flex; gap: 14px; align-items: flex-start; }
     .ev-thumb {
@@ -817,7 +828,9 @@
       .ev-thumb { width: 100%; max-width: 240px; height: auto; max-height: 180px; object-fit: contain; background: #fff; }
       .sb-input, .sb-select, .note-input, .rec-input, .modal input, .modal select { font-size: 16px; min-height: 40px; }
       .who-actions .btn, .rec-save-btn, .guest-bar .btn { width: 100%; justify-content: center; min-height: 40px; }
-      .modal { padding: 14px; max-height: 94vh; }
+      .modal-backdrop { padding: 8px; align-items: flex-start; }
+      .modal { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); padding: 0 14px 20px; border-radius: 12px; }
+      .modal:not(.modal-lg) { padding: 14px 14px 18px; }
       .sort-controls { width: 100%; }
       .sort-controls select { flex: 1; min-width: 0; font-size: 14px; }
     }
@@ -1007,7 +1020,7 @@
                 <th>משווק בישראל</th>
                 <th>נבדק (לא משווק)</th>
                 <th>בבדיקה / ממתין</th>
-                <th>מעקב / סגור</th>
+                <th>מעקב שוטף</th>
                 <th>ממתינות במיקוד (1–6)</th>
               </tr>
             </thead>
@@ -1075,7 +1088,7 @@
         <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
         <div class="admin-table-wrap">
           <table class="admin-table">
-            <thead><tr><th>תפקיד</th><th>כניסות</th><th>משווק בישראל</th><th>נבדק (לא משווק)</th><th>בבדיקה / ממתין</th><th>מעקב / סגור</th><th>ממתינות במיקוד</th><th>קליקים למקור</th></tr></thead>
+            <thead><tr><th>תפקיד</th><th>כניסות</th><th>משווק בישראל</th><th>נבדק (לא משווק)</th><th>בבדיקה / ממתין</th><th>מעקב שוטף</th><th>ממתינות במיקוד</th><th>קליקים למקור</th></tr></thead>
             <tbody id="admRolesBody"></tbody>
           </table>
         </div>
@@ -1137,8 +1150,8 @@
     <div class="modal">
       <h3>כניסה ללוח ההתרעות הבינלאומיות</h3>
       <div class="entry-tabs">
-        <button class="entry-tab active" id="entryTabRole" type="button">תפקידן הנהלה (קוד)</button>
-        <button class="entry-tab" id="entryTabGuest" type="button">אורח קבוע (לפי מייל)</button>
+        <button class="entry-tab active" id="entryTabRole" type="button">תפקידן</button>
+        <button class="entry-tab" id="entryTabGuest" type="button">אורח</button>
       </div>
 
       <!-- Mode 1: Role + PIN -->
@@ -1154,24 +1167,24 @@
         </div>
       </div>
 
-      <!-- Mode 2: Regular Guest (email only, no password, isolated tracking sheet) -->
+      <!-- Mode 2: Guest (Email-tracked OR Continue without identification) -->
       <div id="entryGuestPane" style="display:none;">
-        <p>הזן כתובת מייל (ללא סיסמה) למעקב אישי אחרי התרעות שצפית בהן. מעקב זה נשמר בנפרד ואינו נכלל בלוח "מי יודע".</p>
+        <p>הזן מייל (ללא סיסמה) למעקב אישי אחרי התרעות שצפית בהן, בנפרד מלוח "מי יודע".</p>
         <label for="guestEmailInput" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">כתובת מייל:</label>
         <input type="email" id="guestEmailInput" dir="ltr" placeholder="name@example.com" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;margin-bottom:8px;text-align:left;" />
         <label for="guestNameInput" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">שם לתצוגה (אופציונלי):</label>
         <input type="text" id="guestNameInput" maxlength="50" placeholder="לדוגמה: מיכל — תחנת חיפה" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;margin-bottom:8px;" />
         <label class="check-label" style="margin-bottom:10px;"><input type="checkbox" id="guestDigestChk" /> שלח לי סיכום בוקר יומי במייל (רק מה שחדש מאז הכניסה האחרונה)</label>
-        <div class="modal-actions" style="margin-bottom:10px;">
-          <button class="btn btn-navy" id="entryRegularGuestBtn" type="button" style="flex:1;justify-content:center;">כניסה כאורח קבוע</button>
+        <div class="modal-actions" style="margin-bottom:8px;">
+          <button class="btn btn-navy" id="entryRegularGuestBtn" type="button" style="flex:1;justify-content:center;">כניסה עם מעקב אישי</button>
           <button class="btn" id="entryCancelBtnGuest" type="button" style="display:none;">ביטול</button>
         </div>
+        <div class="entry-divider"><span>או</span></div>
+        <button class="btn" id="entryGuestBtn" type="button" style="width:100%;justify-content:center;min-height:42px;">המשך ללא הזדהות</button>
       </div>
 
-      <div id="entryError" style="display:none;color:#B91C1C;background:#FDECEA;border:1px solid #F5C2C0;border-radius:8px;padding:7px 10px;font-size:12.5px;margin-bottom:10px;"></div>
-      <div class="entry-divider"><span>או</span></div>
-      <button class="btn" id="entryGuestBtn" type="button" style="width:100%;justify-content:center;min-height:42px;">כניסה כאורח חד-פעמי (ללא הזדהות — צפייה בלבד)</button>
-      <div style="text-align:center;margin-top:10px;">
+      <div id="entryError" style="display:none;color:#B91C1C;background:#FDECEA;border:1px solid #F5C2C0;border-radius:8px;padding:7px 10px;font-size:12.5px;margin-top:8px;"></div>
+      <div style="text-align:center;margin-top:12px;">
         <button class="admin-entry-btn" id="entryAdminBtn" type="button" style="background:none;border:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;">כניסת מנהל טכני ⚙</button>
       </div>
     </div>
@@ -1206,15 +1219,15 @@
     const REG_GUEST_ROLE = "אורח קבוע";
     const STATUS_META = {
       checked_il: { label: "משווק בישראל", cls: "st-il", group: "il" },
-      checked_not_il: { label: "נבדק — לא משווק", cls: "st-ok", group: "ok" },
+      checked_not_il: { label: "נבדק — לא משווק בישראל", cls: "st-ok", group: "ok" },
       in_check: { label: "בבדיקה", cls: "st-check", group: "progress" },
       waiting: { label: "ממתין", cls: "st-wait", group: "progress" },
       monitoring: { label: "במעקב שוטף", cls: "st-mon", group: "closed" },
-      closed_irrel: { label: "סגור — לא רלוונטי", cls: "st-irrel", group: "closed" },
       // Legacy compatibility
+      closed_irrel: { label: "לא משווק בישראל (ישן)", cls: "st-irrel", group: "ok" },
       read: { label: "נבדק (אושר)", cls: "st-ok", group: "ok" },
       check: { label: "בבדיקה", cls: "st-check", group: "progress" },
-      irrel: { label: "סגור — לא רלוונטי", cls: "st-irrel", group: "closed" }
+      irrel: { label: "לא משווק בישראל (ישן)", cls: "st-irrel", group: "ok" }
     };
     const STATUS_TREE = [
       {
@@ -1222,7 +1235,7 @@
         label: "נבדק",
         hint: "לא משווק / משווק בישראל",
         branches: [
-          { status: "checked_not_il", label: "לא משווק בישראל (סגירה מהירה)", sub: "לא משווק בישראל", cls: "branch-ok", immediate: true },
+          { status: "checked_not_il", label: "לא משווק בישראל (סגירה מהירה)", sub: "", cls: "branch-ok", immediate: true },
           {
             status: "checked_il",
             label: "משווק בישראל — דורש טיפול המשך ←",
@@ -1243,12 +1256,10 @@
         key: "in_check",
         status: "in_check",
         label: "בבדיקה",
-        hint: "אצל מי זה נבדק?",
-        prompt: "בבדיקה — אצל מי נמצאת הבדיקה?",
+        hint: "בדיקה פנימית פעילה",
+        prompt: "בבדיקה — איפה מתבצעת הבדיקה כרגע?",
         options: [
           "בדיקה בש.ה.מ / מטה",
-          "אצל היבואן",
-          "אצל יצרן / ספק בחו\"ל",
           "במחוז",
           "בתחנת הסגר",
           "במעבדה / דיגום"
@@ -1258,13 +1269,12 @@
         key: "waiting",
         status: "waiting",
         label: "ממתין",
-        hint: "ממתין למי / למה?",
-        prompt: "ממתין — למה או למי ממתינים?",
+        hint: "מחכים לתשובה מגורם אחר",
+        prompt: "ממתין — לתשובה של מי ממתינים?",
         options: [
           "לתשובת יבואן",
           "לתשובת יצרן / חברה בחו\"ל",
           "למידע מנקודת קשר בינלאומית",
-          "לבדיקת מחוז / תחנת הסגר",
           "לתוצאות מעבדה",
           "להחלטת הנהלה"
         ]
@@ -1278,22 +1288,8 @@
         options: [
           "מעקב משלוחים עתידיים בהסגר",
           "הגברת דיגום בקטגוריה / מדינה",
-          "מעקב פרסומים בינלאומיים נוספים",
+          "מעקב פרסומים נוספים בעולם",
           "מעקב תלונות ציבור"
-        ]
-      },
-      {
-        key: "closed_irrel",
-        status: "closed_irrel",
-        label: "סגור — לא רלוונטי",
-        hint: "סיבת סגירה",
-        prompt: "סגור — מהי סיבת הסגירה?",
-        options: [
-          "מוצר מקומי בלבד (ללא ייצוא)",
-          "מותג פרטי של רשת בחו\"ל",
-          "קטגוריה שאינה מיובאת לישראל",
-          "אצווה פגת תוקף / הוסרה מהשוק",
-          "אירוע כפול / טופל באירוע אחר"
         ]
       }
     ];
@@ -1360,7 +1356,15 @@
       if (!e) return "";
       const info = getStatusInfo(e.status);
       const sub = String(e.sub_status || "").trim();
-      return sub ? `${info.label} — ${sub}` : info.label;
+      if (!sub || info.label.includes(sub) || sub.includes(info.label)) return info.label;
+      return `${info.label} — ${sub}`;
+    }
+    function syncBodyScrollLock() {
+      const anyOpen = ["eventModal", "entryModal", "pinModal"].some(id => {
+        const el = document.getElementById(id);
+        return el && el.classList.contains("open");
+      });
+      document.body.style.overflow = anyOpen ? "hidden" : "";
     }
     function getDeviceLabel() { return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "") ? "מובייל" : "מחשב"; }
     function escapeHtml(s) {
@@ -1435,8 +1439,9 @@
       if (errorMsg) { errEl.textContent = errorMsg; errEl.style.display = "block"; }
       else errEl.style.display = "none";
       document.getElementById("entryModal").classList.add("open");
+      syncBodyScrollLock();
     }
-    function closeEntryModal() { document.getElementById("entryModal").classList.remove("open"); }
+    function closeEntryModal() { document.getElementById("entryModal").classList.remove("open"); syncBodyScrollLock(); }
 
     function openPinModal(errorMsg) {
       document.getElementById("pinInput").value = "";
@@ -1444,9 +1449,10 @@
       if (errorMsg) { errEl.textContent = errorMsg; errEl.style.display = "block"; }
       else errEl.style.display = "none";
       document.getElementById("pinModal").classList.add("open");
+      syncBodyScrollLock();
       setTimeout(() => document.getElementById("pinInput").focus(), 40);
     }
-    function closePinModal() { document.getElementById("pinModal").classList.remove("open"); }
+    function closePinModal() { document.getElementById("pinModal").classList.remove("open"); syncBodyScrollLock(); }
 
     function initEnabledSources() {
       const codes = (rawData.meta && rawData.meta.sources || []).map(s => s.code);
@@ -1700,6 +1706,7 @@
       resetModalStep(alertId);
       renderEventModal(a);
       document.getElementById("eventModal").classList.add("open");
+      syncBodyScrollLock();
 
       // Quietly track "seen" for Regular Guest in isolated sheet (never touches "מי יודע")
       if (isRegularGuest() && guestEmail && !guestSeenIds.has(alertId)) {
@@ -1715,6 +1722,7 @@
     function closeEventModal() {
       openEventId = "";
       document.getElementById("eventModal").classList.remove("open");
+      syncBodyScrollLock();
     }
 
     function saveNoteDraft() {

@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-31T01:42:11Z",
-    "generated_at_il": "31/12/2026 03:42",
+    "generated_at_utc": "2026-12-31T10:45:23Z",
+    "generated_at_il": "31/12/2026 12:45",
     "mode": "phase1_deterministic",
     "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
     "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
     "counts": {
-      "total": 187,
-      "severity_1": 14,
-      "severity_2": 117,
-      "severity_3": 56,
+      "total": 188,
+      "severity_1": 15,
+      "severity_2": 118,
+      "severity_3": 55,
       "public_exposure": 4,
       "sensitive_pop": 1
     },
@@ -46,7 +46,7 @@
         "code": "HK_CFS",
         "name_he": "הונג קונג",
         "status": "ok",
-        "count": 14,
+        "count": 15,
         "is_dorit_core": true
       },
       {
@@ -86,6 +86,68 @@
       }
     ],
     "runs_history": [
+      {
+        "run_at_il": "31/12/2026 12:45",
+        "run_at_utc": "2026-12-31T10:45:23Z",
+        "duration_sec": 18.4,
+        "status": "ok",
+        "total_alerts": 188,
+        "ok_sources": 10,
+        "total_sources": 10,
+        "new_translations": 8,
+        "sources": [
+          {
+            "code": "EU_RASFF",
+            "status": "ok",
+            "count": 38
+          },
+          {
+            "code": "US_FDA_LIVE",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "US_OPENFDA",
+            "status": "ok",
+            "count": 17
+          },
+          {
+            "code": "IE_FSAI",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "HK_CFS",
+            "status": "ok",
+            "count": 15
+          },
+          {
+            "code": "SG_SFA",
+            "status": "ok",
+            "count": 18
+          },
+          {
+            "code": "KR_MFDS",
+            "status": "ok",
+            "count": 10
+          },
+          {
+            "code": "FR_RAPPELCONSO",
+            "status": "ok",
+            "count": 30
+          },
+          {
+            "code": "UK_FSA",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "CA_CFIA",
+            "status": "ok",
+            "count": 3
+          }
+        ]
+      },
       {
         "run_at_il": "31/12/2026 03:42",
         "run_at_utc": "2026-12-31T01:42:11Z",
@@ -1101,7 +1163,7 @@
       "lot_info": "ראה קישור מקור",
       "gtin": "",
       "image_url": "",
-      "source_url": "https://recalls-rappels.canada.ca/en/alert-recall/cadbury-brand-dairy-milk-oreo-candy-treat-size-bar-recalled-due-undeclared-pistachio-0",
+      "source_url": "http://rsams-drupal-nginx/en/alert-recall/cadbury-brand-dairy-milk-oreo-candy-treat-size-bar-recalled-due-undeclared-pistachio-0",
       "raw_class": "CFIA Recall",
       "hazard_type_he": "אלרגני",
       "severity": 1,
@@ -2440,6 +2502,47 @@
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
+      "id": "US_FDA_LIVE:acc3e2b64a39",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "acc3e2b64a39",
+      "date": "2026-12-31",
+      "title_orig": "Robert Giacomini Dairy, Inc. dba Point Reyes Farmstead Cheese Company Voluntarily Recalls Soft-Ripened Cheese Products Because of Listeria Monocytogenes",
+      "hazard_orig": "Robert Giacomini Dairy, Inc. dba Point Reyes Farmstead Cheese Company Voluntarily Recalls Soft-Ripened Cheese Products Because of Listeria Monocytogenes U.S. Food and Drug Administration (.gov)",
+      "brand": "Robert Giacomini Dairy, Inc. dba Point Reyes Farmstead Chees",
+      "manufacturer": "Robert Giacomini Dairy, Inc. dba Point Reyes Farmstead Chees",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPXzI2WmhnVDlxNEU2bEhILVdYTWhlVE10NVRUUWUwcXFmamFod2s4SW92LXpfWUdtdjhGeGwtWkFpd0VnaG16LW1yNUlCV0VlU1RnSW1SQjFidzVtQ2tRWnNQZ08wN2VSWVZ0QllxTzVjTzI4MUNBXzl0NFhNUnB1SkNTUE5QQUJoZVZsU1pRU0YwTHE4Nk81WVFnU2ZHT2J0ejNZdTZHZUFiMUtkMVczQlpuak56QjB0dU1sdm9nMnZCN3JoLXN6M3RYVEM1cDlDbGVoWnNJSG1YR3FpMmZTdXdqdF9BQTNnVkloVW1SeE1tbkI0S2UtV1NBWE0?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "ביולוגי",
+      "severity": 1,
+      "severity_he": "אדום — קריטי",
+      "severity_reason": "התרעת שוק פעילה לפתוגן מסוכן",
+      "priority_group": 4,
+      "priority_group_he": "גבינות ומוצרי חלב",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": true,
+      "growing_region_he": "ארצות הברית",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "US_FDA_LIVE"
+      ],
+      "title_he": "Robert Giacomini Dairy, Inc. dba Point Reyes Farmstead Cheese Company מנפיקה החזרת מזון מרצון למוצרי גבינה רכה בשלה בגלל Listeria Monocytogenes",
+      "hazard_he": "Robert Giacomini Dairy, Inc. dba Point Reyes Farmstead Cheese Company מנפיקה החזרת מזון מרצון למוצרי גבינה שהבשילו ברכות בגלל Listeria Monocytogenes. מנהל המזון והתרופות האמריקאי (.gov)",
+      "recommendation_he": "בדיקה דחופה בש.ה.מ לאיתור משלוחים פעילים ומסוכנות מוצר-מדינה; במקרה זיקה — עצירת שחרור בהסגר ושקילת דיגום."
+    },
+    {
       "id": "IE_FSAI:03a5a2bc0d8c",
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
@@ -2973,47 +3076,6 @@
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
-      "id": "US_FDA_LIVE:daaae6325011",
-      "source_code": "US_FDA_LIVE",
-      "source_name_he": "FDA — פרסומים שוטפים",
-      "source_ref": "daaae6325011",
-      "date": "2026-12-16",
-      "title_orig": "Rize of Hope Recalls Three Chocolate Bar Flavors Because of Undeclared Milk, Wheat and Soy",
-      "hazard_orig": "Rize of Hope Recalls Three Chocolate Bar Flavors Because of Undeclared Milk, Wheat and Soy U.S. Food and Drug Administration (.gov)",
-      "brand": "Rize of Hope",
-      "manufacturer": "Rize of Hope",
-      "category_orig": "food recall (live)",
-      "reporting_country_he": "ארצות הברית",
-      "origin_country_he": "ארצות הברית",
-      "origin_countries_orig": [
-        "United States"
-      ],
-      "lot_info": "ראה פירוט אצוות בקישור",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNOGtCejczMTNWWnZnMWp5YlMxb2xwWWp2R1EwM1lkd0EzX3haRGhhSkI0Mkk4NVVhWVlRZExwZkROQXhYVzdOdlczOHI3OEs5bGl4d0x0TFNjN05kcVhzOTRYaFdoVmVBMFlUeThjbUJ0SnhzNld0U2QtVzROMkZzN29waS1HN3EzVG9vbm5VVGdzSTVUelJNaW4xNTRrQXZFdVNfaEJocUlrXzc2cjRETFhzVjFDQ2Jka2ZPWUVvaldPcDh3Y0FyM1BOaTdadFJZMGtoZVdmQUhYX2NxQlJnb1RaUDA4QQ?oc=5",
-      "raw_class": "FDA Live (אינדקס שוטף)",
-      "hazard_type_he": "אלרגני",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
-      "priority_group": 4,
-      "priority_group_he": "גבינות ומוצרי חלב",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": true,
-      "growing_region_he": "ארצות הברית",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "US_FDA_LIVE"
-      ],
-      "title_he": "Rize of Hope מנפיקה ריקול מזון לשלושה טעמים של חטיפי שוקולד בגלל חלב, חיטה וסויה לא מסומנים",
-      "hazard_he": "Rize of Hope מנפיקה ריקול מזון לשלושה טעמים של חטיפי שוקולד בגלל חלב, חיטה וסויה לא מסומנים, מנהל המזון והתרופות האמריקאי (.gov)",
-      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
-    },
-    {
       "id": "US_FDA_LIVE:e3e0d49616b6",
       "source_code": "US_FDA_LIVE",
       "source_name_he": "FDA — פרסומים שוטפים",
@@ -3052,6 +3114,47 @@
       ],
       "title_he": "Amy's Kitchen, LLC מנפיקה ריקול מזון לארוחת בוקר ללא גלוטן ב-Tofu Scramble Wrap עקב חלב לא מסומן",
       "hazard_he": "Amy's Kitchen, LLC מנפיקה ריקול מזון לארוחת בוקר ללא גלוטן Tofu Scramble Wrap עקב חלב לא מסומן. מנהל המזון והתרופות האמריקאי (.gov)",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    },
+    {
+      "id": "US_FDA_LIVE:daaae6325011",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "daaae6325011",
+      "date": "2026-12-16",
+      "title_orig": "Rize of Hope Recalls Three Chocolate Bar Flavors Because of Undeclared Milk, Wheat and Soy",
+      "hazard_orig": "Rize of Hope Recalls Three Chocolate Bar Flavors Because of Undeclared Milk, Wheat and Soy U.S. Food and Drug Administration (.gov)",
+      "brand": "Rize of Hope",
+      "manufacturer": "Rize of Hope",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNOGtCejczMTNWWnZnMWp5YlMxb2xwWWp2R1EwM1lkd0EzX3haRGhhSkI0Mkk4NVVhWVlRZExwZkROQXhYVzdOdlczOHI3OEs5bGl4d0x0TFNjN05kcVhzOTRYaFdoVmVBMFlUeThjbUJ0SnhzNld0U2QtVzROMkZzN29waS1HN3EzVG9vbm5VVGdzSTVUelJNaW4xNTRrQXZFdVNfaEJocUlrXzc2cjRETFhzVjFDQ2Jka2ZPWUVvaldPcDh3Y0FyM1BOaTdadFJZMGtoZVdmQUhYX2NxQlJnb1RaUDA4QQ?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "אלרגני",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 4,
+      "priority_group_he": "גבינות ומוצרי חלב",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": true,
+      "growing_region_he": "ארצות הברית",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "US_FDA_LIVE"
+      ],
+      "title_he": "Rize of Hope מנפיקה ריקול מזון לשלושה טעמים של חטיפי שוקולד בגלל חלב, חיטה וסויה לא מסומנים",
+      "hazard_he": "Rize of Hope מנפיקה ריקול מזון לשלושה טעמים של חטיפי שוקולד בגלל חלב, חיטה וסויה לא מסומנים, מנהל המזון והתרופות האמריקאי (.gov)",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
@@ -3759,47 +3862,6 @@
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
-      "id": "US_FDA_LIVE:276c60284b0e",
-      "source_code": "US_FDA_LIVE",
-      "source_name_he": "FDA — פרסומים שוטפים",
-      "source_ref": "276c60284b0e",
-      "date": "2026-12-31",
-      "title_orig": "Gascó Industrial Corp. Issues Voluntary Recall of Five Lots of Ethyl Alcohol 70% Products Due to the Possible Presence of Methanol",
-      "hazard_orig": "Gascó Industrial Corp. Issues Voluntary Recall of Five Lots of Ethyl Alcohol 70% Products Due to the Possible Presence of Methanol U.S. Food and Drug Administration (.gov)",
-      "brand": "Gascó Industrial Corp.",
-      "manufacturer": "Gascó Industrial Corp.",
-      "category_orig": "food recall (live)",
-      "reporting_country_he": "ארצות הברית",
-      "origin_country_he": "ארצות הברית",
-      "origin_countries_orig": [
-        "United States"
-      ],
-      "lot_info": "ראה פירוט אצוות בקישור",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQMUFxM2Y5bTZvNWhxSVNuTFlaYVJXOFZvTmNSMURmYmtPckJBZjFzVXg5bVhvVVBId0FWSWdiT0xEaUV4WHBiNDdfd3ZrQ2VKVFR2LWVLNkY5ZjBkY3dMemk4RXFOWWpTeHdpOF9uOVJfczJJMmV5VXhhVndnRVFEYlUyUzRCYktFUGlSX1NnX3MyZEw0NEREb1FwbW8zWEo2b203am8yMElsOFhEakRuQWJIWllORkU4OGo1c0NaV2JUTEpoRUpRbVF5THNsdFF2S3ZaajVkdXhBS1UzRUpRcXp3QjBNbDBBRlN4MDdIckk4NUYx?oc=5",
-      "raw_class": "FDA Live (אינדקס שוטף)",
-      "hazard_type_he": "סימון ואיכות",
-      "severity": 3,
-      "severity_he": "צהוב — אופק",
-      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "ארצות הברית",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "US_FDA_LIVE"
-      ],
-      "title_he": "Gascó Industrial Corp. Issues Voluntary Recall of Five Lots of Ethyl Alcohol 70% Products Due to the Possible Presence of Methanol",
-      "hazard_he": "Gascó Industrial Corp. Issues Voluntary Recall of Five Lots of Ethyl Alcohol 70% Products Due to the Possible Presence of Methanol U.S. Food and Drug Administration (.gov)",
-      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
-    },
-    {
       "id": "IE_FSAI:d1bfb0ed36a8",
       "source_code": "IE_FSAI",
       "source_name_he": "אירלנד",
@@ -4292,6 +4354,88 @@
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
+      "id": "KR_MFDS:f849c0fe3a71",
+      "source_code": "KR_MFDS",
+      "source_name_he": "דרום קוריאה",
+      "source_ref": "f849c0fe3a71",
+      "date": "2026-12-31",
+      "title_orig": "주식회사 진리시스템 — PVC 식품용 랩",
+      "hazard_orig": "디에틸헥실아디페이트(DEHA) 기준 초과",
+      "brand": "주식회사 진리시스템",
+      "manufacturer": "주식회사 진리시스템",
+      "category_orig": "기구용기포장",
+      "reporting_country_he": "דרום קוריאה",
+      "origin_country_he": "דרום קוריאה",
+      "origin_countries_orig": [
+        "South Korea"
+      ],
+      "lot_info": "-",
+      "gtin": "88024271114356",
+      "image_url": "",
+      "source_url": "https://www.foodsafetykorea.go.kr/portal/fooddanger/rtrvl.do?menu_grp=MENU_NEW02&menu_no=2713",
+      "raw_class": "MFDS I0490",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "דרום קוריאה",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "KR_MFDS"
+      ],
+      "title_he": "Jinri System Co., Ltd - עטיפת מזון PVC",
+      "hazard_he": "עולה על תקני diethylhexyl adipate (DEHA).",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
+      "id": "FR_RAPPELCONSO:2026-12-0302",
+      "source_code": "FR_RAPPELCONSO",
+      "source_name_he": "צרפת",
+      "source_ref": "2026-12-0302",
+      "date": "2026-12-31",
+      "title_orig": "hoa nam — samoussa poulet",
+      "hazard_orig": "détection salmonella. salmonella spp (agent responsable de la salmonellose)",
+      "brand": "hoa nam",
+      "manufacturer": "hoa nam",
+      "category_orig": "viandes",
+      "reporting_country_he": "צרפת",
+      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "origin_countries_orig": [
+        "France"
+      ],
+      "lot_info": "3474930707167 | 120827 | עדיף להשתמש לפני | 2027-08-12",
+      "gtin": "3474930707167",
+      "image_url": "https://rappel.conso.gouv.fr/image/528ed543-f106-4695-a9dd-35f5120c2d34.jpg",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24537/interne",
+      "raw_class": "volontaire (sans arrêté préfectoral)",
+      "hazard_type_he": "ביולוגי",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "צרפת",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "FR_RAPPELCONSO"
+      ],
+      "title_he": "hoa nam - עוף סמוסה",
+      "hazard_he": "גילוי סלמונלה. salmonella spp (גורם לסלמונלוזיס)",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    },
+    {
       "id": "FR_RAPPELCONSO:2026-12-0156",
       "source_code": "FR_RAPPELCONSO",
       "source_name_he": "צרפת",
@@ -4556,7 +4700,7 @@
       "lot_info": "ראה קישור מקור",
       "gtin": "",
       "image_url": "",
-      "source_url": "https://recalls-rappels.canada.ca/en/alert-recall/fitcook-foodz-brand-squick-squick-poutine-sauce-recalled-due-undeclared-soy",
+      "source_url": "http://rsams-drupal-nginx/en/alert-recall/fitcook-foodz-brand-squick-squick-poutine-sauce-recalled-due-undeclared-soy",
       "raw_class": "CFIA Recall",
       "hazard_type_he": "אלרגני",
       "severity": 2,
@@ -5377,7 +5521,7 @@
       "lot_info": "ראה קישור מקור",
       "gtin": "",
       "image_url": "",
-      "source_url": "https://recalls-rappels.canada.ca/en/alert-recall/farm-boy-and-king-s-vegetarian-brand-vegan-tikka-masala-recalled-due-undeclared-peanut",
+      "source_url": "http://rsams-drupal-nginx/en/alert-recall/farm-boy-and-king-s-vegetarian-brand-vegan-tikka-masala-recalled-due-undeclared-peanut",
       "raw_class": "CFIA Recall",
       "hazard_type_he": "אלרגני",
       "severity": 2,
@@ -6097,47 +6241,6 @@
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
-      "id": "FR_RAPPELCONSO:2026-12-0263",
-      "source_code": "FR_RAPPELCONSO",
-      "source_name_he": "צרפת",
-      "source_ref": "2026-12-0263",
-      "date": "2026-12-28",
-      "title_orig": "les gourmets du perche — terrines",
-      "hazard_orig": "stérilisation en l'absence d'un enregistrement de précision de température. autre risque",
-      "brand": "les gourmets du perche",
-      "manufacturer": "les gourmets du perche",
-      "category_orig": "viandes",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "צרפת (או מופץ בצרפת)",
-      "origin_countries_orig": [
-        "France"
-      ],
-      "lot_info": "כל האצוות | תאריך תפוגה | 2028-05-01",
-      "gtin": "",
-      "image_url": "https://rappel.conso.gouv.fr/image/95c90533-171d-40b3-91e5-9540e563c42a.jpg",
-      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24496/interne",
-      "raw_class": "volontaire (sans arrêté préfectoral)",
-      "hazard_type_he": "סימון ואיכות",
-      "severity": 3,
-      "severity_he": "צהוב — אופק",
-      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "צרפת",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "FR_RAPPELCONSO"
-      ],
-      "title_he": "אניני פרץ' - טרינים",
-      "hazard_he": "עיקור בהעדר רישום טמפרטורה מדויק. סיכון אחר",
-      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
-    },
-    {
       "id": "EU_RASFF:2026.11611",
       "source_code": "EU_RASFF",
       "source_name_he": "האיחוד האירופי",
@@ -6546,47 +6649,6 @@
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
-      "id": "US_FDA_LIVE:cb9209669799",
-      "source_code": "US_FDA_LIVE",
-      "source_name_he": "FDA — פרסומים שוטפים",
-      "source_ref": "cb9209669799",
-      "date": "2026-12-22",
-      "title_orig": "Cub Foods Issues Allergy Alert on Two-Count Filled Chocolate Croissants",
-      "hazard_orig": "Cub Foods Issues Allergy Alert on Two-Count Filled Chocolate Croissants U.S. Food and Drug Administration (.gov)",
-      "brand": "Cub Foods",
-      "manufacturer": "Cub Foods",
-      "category_orig": "food recall (live)",
-      "reporting_country_he": "ארצות הברית",
-      "origin_country_he": "ארצות הברית",
-      "origin_countries_orig": [
-        "United States"
-      ],
-      "lot_info": "ראה פירוט אצוות בקישור",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQV0ZHbmRpS3NmbmxQLVJGSWF3R1NEUXhad01ZUE5pNkpTYTRSUGwyeF9oRUxYQk5VVjdPSlcxTllVSG1tWVdzR25ZSi1lRmpLXy1lNThPMnZvT3kySWdsQ0tXYk5SSEdSekx6MjZZUWxsTG5nSTE5WHMyQW44V2sxVlBtUjFoZnF3dE5STDZsUHJ6MnpHdHZ1RXNqYkdhZUxfckdNdTY5b0VfamNJRlItbVhlWWZtd01PYV80aXR5YlB6b2oyMnl4RjFQYXU2UnFTRmc?oc=5",
-      "raw_class": "FDA Live (אינדקס שוטף)",
-      "hazard_type_he": "סימון ואיכות",
-      "severity": 3,
-      "severity_he": "צהוב — אופק",
-      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "ארצות הברית",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "US_FDA_LIVE"
-      ],
-      "title_he": "Cub Foods מנפיק התראה על אלרגיה על קרואסוני שוקולד ממולאים בשתי ספירות",
-      "hazard_he": "Cub Foods מנפיק התראה על אלרגיה על קרואסוני שוקולד ממולאים בשתי ספירות. מנהל המזון והתרופות האמריקאי (.gov)",
-      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
-    },
-    {
       "id": "US_FDA_LIVE:6bd05e5a7631",
       "source_code": "US_FDA_LIVE",
       "source_name_he": "FDA — פרסומים שוטפים",
@@ -6628,26 +6690,26 @@
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
-      "id": "KR_MFDS:58f54afb9440",
-      "source_code": "KR_MFDS",
-      "source_name_he": "דרום קוריאה",
-      "source_ref": "58f54afb9440",
+      "id": "US_FDA_LIVE:cb9209669799",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "cb9209669799",
       "date": "2026-12-22",
-      "title_orig": "(주)디앤푸드 여주공장 — 녹차모찌 붕어빵",
-      "hazard_orig": "보존료(데히드로초산나트륨) 사용 기준 부적합",
-      "brand": "(주)디앤푸드 여주공장",
-      "manufacturer": "(주)디앤푸드 여주공장",
-      "category_orig": "가공식품",
-      "reporting_country_he": "דרום קוריאה",
-      "origin_country_he": "דרום קוריאה",
+      "title_orig": "Cub Foods Issues Allergy Alert on Two-Count Filled Chocolate Croissants",
+      "hazard_orig": "Cub Foods Issues Allergy Alert on Two-Count Filled Chocolate Croissants U.S. Food and Drug Administration (.gov)",
+      "brand": "Cub Foods",
+      "manufacturer": "Cub Foods",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
       "origin_countries_orig": [
-        "South Korea"
+        "United States"
       ],
-      "lot_info": "(소비기한) 2027-10-29",
+      "lot_info": "ראה פירוט אצוות בקישור",
       "gtin": "",
       "image_url": "",
-      "source_url": "https://www.foodsafetykorea.go.kr/portal/fooddanger/rtrvl.do?menu_grp=MENU_NEW02&menu_no=2713",
-      "raw_class": "MFDS I0490",
+      "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQV0ZHbmRpS3NmbmxQLVJGSWF3R1NEUXhad01ZUE5pNkpTYTRSUGwyeF9oRUxYQk5VVjdPSlcxTllVSG1tWVdzR25ZSi1lRmpLXy1lNThPMnZvT3kySWdsQ0tXYk5SSEdSekx6MjZZUWxsTG5nSTE5WHMyQW44V2sxVlBtUjFoZnF3dE5STDZsUHJ6MnpHdHZ1RXNqYkdhZUxfckdNdTY5b0VfamNJRlItbVhlWWZtd01PYV80aXR5YlB6b2oyMnl4RjFQYXU2UnFTRmc?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
       "hazard_type_he": "סימון ואיכות",
       "severity": 3,
       "severity_he": "צהוב — אופק",
@@ -6657,15 +6719,15 @@
       "is_global_brand": false,
       "matched_global_brand": "",
       "is_dorit_focus": false,
-      "growing_region_he": "דרום קוריאה",
+      "growing_region_he": "ארצות הברית",
       "sensitive_pop": false,
       "public_exposure": false,
       "also_reported_by": [],
       "all_source_codes": [
-        "KR_MFDS"
+        "US_FDA_LIVE"
       ],
-      "title_he": "D&Food Co., Ltd. Yeoju Factory - תה ירוק Mochi Bungeobbang",
-      "hazard_he": "אי התאמה לתקני השימוש בחומרים משמרים (נתרן דהידרואצטט).",
+      "title_he": "Cub Foods מנפיק התראה על אלרגיה על קרואסוני שוקולד ממולאים בשתי ספירות",
+      "hazard_he": "Cub Foods מנפיק התראה על אלרגיה על קרואסוני שוקולד ממולאים בשתי ספירות. מנהל המזון והתרופות האמריקאי (.gov)",
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
@@ -7207,6 +7269,47 @@
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
+      "id": "HK_CFS:536c44047159",
+      "source_code": "HK_CFS",
+      "source_name_he": "הונג קונג",
+      "source_ref": "536c44047159",
+      "date": "2026-12-16",
+      "title_orig": "CFS urges public not to consume batch of prepackaged frozen coral clams",
+      "hazard_orig": "CFS urges public not to consume batch of prepackaged frozen coral clams",
+      "brand": "ראה כותרת",
+      "manufacturer": "ראה מקור",
+      "category_orig": "food alert",
+      "reporting_country_he": "הונג קונג",
+      "origin_country_he": "הונג קונג (או מיובא)",
+      "origin_countries_orig": [
+        "Hong Kong"
+      ],
+      "lot_info": "ראה קישור מקור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE01S3VjMF9oN21wMWZBYWNHQlYyYTM5ZFpiMVBHQVdZUU5aVVUwMV9nb1VvZW5TMDlkRlJOc25qZGNTQXZrMjBCUWUzc3JsREtraFNjZWNWdGxtcE9NbVZMRnFKQTEwM1U?oc=5",
+      "raw_class": "CFS Live",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "הונג קונג",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "HK_CFS"
+      ],
+      "title_he": "CFS קורא לציבור לא לצרוך אצווה של צדפות אלמוגים קפואות ארוזות מראש",
+      "hazard_he": "CFS קורא לציבור לא לצרוך אצווה של צדפות אלמוגים קפואות ארוזות מראש",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
       "id": "UK_FSA:FSA-AA-60-2026",
       "source_code": "UK_FSA",
       "source_name_he": "בריטניה",
@@ -7531,8 +7634,8 @@
       "all_source_codes": [
         "UK_FSA"
       ],
-      "title_he": "Update 2 - Healthy Fit recalls Protein Bars because of undeclared peanuts",
-      "hazard_he": "Allergen: Peanuts\nThese products contain peanuts making them a possible health risk for anyone with an allergy to peanuts.",
+      "title_he": "עדכון 2 - Healthy Fit מבצעת ריקול של חטיפי חלבון בגלל בוטנים לא מסומנים",
+      "hazard_he": "אלרגן: בוטנים\nמוצרים אלה מכילים בוטנים מה שהופך אותם לסיכון בריאותי אפשרי עבור כל מי שיש לו אלרגיה לבוטנים.",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
@@ -8269,8 +8372,8 @@
       "all_source_codes": [
         "SG_SFA"
       ],
-      "title_he": "SFA | Salmonella and Eggs",
-      "hazard_he": "SFA | Salmonella and Eggs",
+      "title_he": "SFA | סלמונלה וביצים",
+      "hazard_he": "SFA | סלמונלה וביצים",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {

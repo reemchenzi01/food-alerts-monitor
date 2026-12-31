@@ -515,63 +515,151 @@
     /* Pills & Boxes inside Event Modal */
     .role-pill {
       font-size: 11px;
-      padding: 2.5px 7px;
+      padding: 2.5px 8px;
       border-radius: 999px;
       border: 1px solid #E2E8F0;
       background: #FFFFFF;
       color: #64748B;
       display: inline-block;
     }
-    .role-pill.st-read { background: var(--green-bg); border-color: #86EFAC; color: var(--green); font-weight: 700; }
+    .role-pill.st-il { background: #FDF2F8; border-color: #FBCFE8; color: #9D174D; font-weight: 700; }
+    .role-pill.st-ok { background: var(--green-bg); border-color: #86EFAC; color: var(--green); font-weight: 700; }
     .role-pill.st-check { background: var(--blue-bg); border-color: #93C5FD; color: var(--blue); font-weight: 700; }
+    .role-pill.st-wait { background: #F3E8FF; border-color: #DDD6FE; color: #6D28D9; font-weight: 700; }
+    .role-pill.st-mon { background: #ECFEFF; border-color: #A5F3FC; color: #0E7490; font-weight: 700; }
     .role-pill.st-irrel { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
     .role-pill.is-me { box-shadow: 0 0 0 1.5px var(--navy); }
-    .auto-rec-box {
-      background: #F0F6FC;
-      border: 1px solid #BFDBFE;
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      color: #1E3A5F;
-      line-height: 1.5;
-      margin: 10px 0;
-    }
-    .mgmt-recs-box {
-      background: #EEF2FF;
-      border: 1px solid #C7D2FE;
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      color: #1E1B4B;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin: 8px 0;
-    }
-    .mgmt-recs-title { font-weight: 700; color: #3730A3; font-size: 12px; }
-    .rec-composer {
-      border-top: 1px dashed #CBD5E1;
-      padding-top: 10px;
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .rec-presets { display: flex; flex-wrap: wrap; gap: 5px; }
-    .rec-preset-btn {
-      background: #fff;
+    .b-il { background: #FDF2F8; color: #9D174D; border-color: #FBCFE8; }
+    .b-seen { background: #E6F4EA; color: #15803D; border-color: #86EFAC; }
+    .b-new-guest { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
+
+    /* Cascading Closed Status Flow (in-modal, no nested popup!) */
+    .my-status-banner {
+      background: #FFFFFF;
       border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      margin: 6px 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .status-primary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .status-main-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
       color: var(--navy);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
       font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+      min-height: 52px;
+    }
+    .status-main-btn:hover { background: #EAF2FB; border-color: #60A5FA; transform: translateY(-1px); }
+    .status-main-btn small { font-size: 10.5px; font-weight: 400; color: var(--muted); }
+    .step-panel {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-top: 8px;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .sub-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
+    .sub-branch-btn {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: right;
+    }
+    .sub-branch-btn:hover { background: #EAF2FB; border-color: #60A5FA; }
+    .sub-branch-btn.branch-il { background: #FDF2F8; border-color: #FBCFE8; color: #9D174D; }
+    .sub-branch-btn.branch-ok { background: var(--green-bg); border-color: #86EFAC; color: var(--green); }
+    .sub-list-scroll {
+      max-height: 162px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 8px;
+      background: #F8FAFC;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-opt-btn {
+      width: 100%;
+      text-align: right;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sub-opt-btn:hover { background: #EAF2FB; border-color: #60A5FA; color: var(--navy); }
+    .sub-scroll-hint { font-size: 11px; color: var(--muted); text-align: center; margin-top: 4px; }
+    .sub-other-wrap {
+      border-top: 1px dashed #CBD5E1;
+      margin-top: 18px;
+      padding-top: 10px;
+      flex-shrink: 0;
+    }
+    .sub-other-btn {
+      width: 100%;
+      text-align: center;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px dashed #94A3B8;
+      background: #F1F5F9;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .rec-preset-btn:hover { background: #EAF2FB; border-color: #93C5FD; }
-    .rec-input-row, .who-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .note-input, .rec-input {
+    .sub-other-btn:hover { color: var(--navy); border-color: var(--navy); }
+    .who-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+    .note-input {
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 7px 10px;
@@ -597,6 +685,27 @@
       font-weight: 700;
       margin-top: 8px;
     }
+    .entry-tabs {
+      display: flex;
+      gap: 6px;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .entry-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .entry-tab.active { background: #FFFFFF; color: var(--navy); box-shadow: 0 1px 4px rgba(15,23,42,0.1); }
 
     /* Modals */
     .modal-backdrop {
@@ -799,7 +908,7 @@
 
       <!-- Security Notice + Export -->
       <div class="security-note">
-        <span><strong>תזכורת אבטחה:</strong> הסוכן האזרחי מבוסס מידע פומבי בלבד. לחץ על כל התרעה לפתיחת חלון ניהול אירוע והמלצות.</span>
+        <span><strong>תזכורת אבטחה:</strong> הסוכן האזרחי מבוסס מידע פומבי בלבד. לחץ על כל התרעה לפתיחת חלון ניהול אירוע ועדכון סטטוס.</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="btn btn-navy btn-sm" id="exportJsonBtn" type="button">ייצוא פיד לש.ה.מ</button>
           <button class="btn btn-sm" id="exportCsvBtn" type="button">ייצוא לאקסל</button>
@@ -828,8 +937,7 @@
           <div style="display:flex;flex-direction:column;gap:6px;">
             <div class="sb-title" style="margin-bottom:0;">סינונים מהירים</div>
             <label class="check-label"><input type="checkbox" id="focusOnly" /> קטגוריות מיקוד בלבד (1–6)</label>
-            <label class="check-label"><input type="checkbox" id="unreadOnly" /> טרם אישרתי קריאה</label>
-            <label class="check-label"><input type="checkbox" id="recOnly" /> עם המלצות הנהלה בלבד</label>
+            <label class="check-label"><input type="checkbox" id="unreadOnly" /> <span id="unreadOnlyLabel">טרם עדכנתי סטטוס</span></label>
           </div>
           <button class="btn" id="resetFiltersBtn" type="button" style="justify-content:center;">נקה את כל הסינונים</button>
         </aside>
@@ -862,7 +970,7 @@
     <section id="whoOverviewView" style="display:none;">
       <div class="panel" style="margin-bottom:12px;">
         <h2 class="panel-title" style="font-size:16px;margin-bottom:3px;">תמונת מצב מרכזית — "מי יודע" (כלל האירועים יחד)</h2>
-        <div style="font-size:12.5px;color:var(--muted);">מבט הנהלה מרוכז על מצב אישורי הקריאה, אירועים בבדיקה והמלצות שניתנו — לחץ על כל אירוע לפתיחה ולטיפול.</div>
+        <div style="font-size:12.5px;color:var(--muted);">מבט הנהלה מרוכז על סטטוסי הטיפול של כל התפקידנים — לחץ על כל אירוע לפתיחה ולעדכון.</div>
       </div>
 
       <div class="kpi-grid-4">
@@ -871,36 +979,36 @@
           <div class="kpi-num" id="woTotal">0</div>
           <div class="kpi-sub">לפי כלל המקורות הפעילים</div>
         </div>
+        <div class="kpi-card kpi-cat-pink">
+          <div class="kpi-label">משווק בישראל — בטיפול</div>
+          <div class="kpi-num" id="woMarketedIL">0</div>
+          <div class="kpi-sub">דורש מעקב וטיפול המשך</div>
+        </div>
         <div class="kpi-card kpi-cat-blue">
+          <div class="kpi-label">בבדיקה / ממתין</div>
+          <div class="kpi-num" id="woInProgress">0</div>
+          <div class="kpi-sub">אירועים פתוחים בבירור</div>
+        </div>
+        <div class="kpi-card kpi-purple">
           <div class="kpi-label">בקטגוריות המיקוד (1–6)</div>
           <div class="kpi-num" id="woFocusTotal">0</div>
           <div class="kpi-sub">ללא קבוצת "כל היתר"</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">אירועים בבדיקה פנימית</div>
-          <div class="kpi-num" id="woInCheck">0</div>
-          <div class="kpi-sub">מסומן ע"י לפחות תפקידן אחד</div>
-        </div>
-        <div class="kpi-card kpi-purple">
-          <div class="kpi-label">אירועים עם המלצת הנהלה</div>
-          <div class="kpi-num" id="woWithRecs">0</div>
-          <div class="kpi-sub">כולל הנחיות פעילות</div>
-        </div>
       </div>
 
       <div class="panel" style="margin-bottom:12px;">
-        <h3 class="panel-title">כיסוי ומצב קריאה לפי תפקיד</h3>
+        <h3 class="panel-title">כיסוי וסטטוסי טיפול לפי תפקיד</h3>
         <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
         <div class="admin-table-wrap">
           <table class="admin-table">
             <thead>
               <tr>
                 <th>תפקיד</th>
-                <th>אושרה קריאה</th>
-                <th>בבדיקה פנימית</th>
-                <th>לא רלוונטי</th>
+                <th>משווק בישראל</th>
+                <th>נבדק (לא משווק)</th>
+                <th>בבדיקה / ממתין</th>
+                <th>מעקב / סגור</th>
                 <th>ממתינות במיקוד (1–6)</th>
-                <th>המלצות שניתנו</th>
               </tr>
             </thead>
             <tbody id="woRolesBody"></tbody>
@@ -913,9 +1021,9 @@
           <h3 class="panel-title" style="margin:0;">מטריצת אירועים וסטטוס תגובות</h3>
           <div class="pill-group" id="woFilterPills" style="flex:none;">
             <button class="pill-btn active" data-wo="focus" type="button">קטגוריות מיקוד (1–6)</button>
-            <button class="pill-btn" data-wo="unacked" type="button">ללא אף אישור</button>
-            <button class="pill-btn" data-wo="check" type="button">בבדיקה פנימית</button>
-            <button class="pill-btn" data-wo="recs" type="button">עם המלצות הנהלה</button>
+            <button class="pill-btn" data-wo="il" type="button">משווק בישראל</button>
+            <button class="pill-btn" data-wo="progress" type="button">בבדיקה / ממתין</button>
+            <button class="pill-btn" data-wo="unacked" type="button">ללא אף טיפול</button>
           </div>
         </div>
         <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
@@ -924,9 +1032,9 @@
             <thead>
               <tr>
                 <th>אירוע</th>
-                <th>עדיפות / מקור</th>
+                <th>קטגוריה / מקור</th>
                 <th>סטטוס תפקידים (מי יודע)</th>
-                <th>המלצות הנהלה</th>
+                <th>פירוט ותת-סטטוס</th>
                 <th>פעולה</th>
               </tr>
             </thead>
@@ -967,7 +1075,7 @@
         <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
         <div class="admin-table-wrap">
           <table class="admin-table">
-            <thead><tr><th>תפקיד</th><th>כניסות</th><th>אושרה קריאה</th><th>בבדיקה פנימית</th><th>לא רלוונטי</th><th>ממתינות במיקוד (1–6)</th><th>קליקים למקור</th></tr></thead>
+            <thead><tr><th>תפקיד</th><th>כניסות</th><th>משווק בישראל</th><th>נבדק (לא משווק)</th><th>בבדיקה / ממתין</th><th>מעקב / סגור</th><th>ממתינות במיקוד</th><th>קליקים למקור</th></tr></thead>
             <tbody id="admRolesBody"></tbody>
           </table>
         </div>
@@ -995,7 +1103,7 @@
         <div class="mobile-scroll-hint">← ניתן לגלול את הטבלה לצדדים →</div>
         <div class="admin-table-wrap">
           <table class="admin-table">
-            <thead><tr><th>מזהה</th><th>תפקיד</th><th>סטטוס</th><th>הערה / המלצה</th><th>עודכן</th><th>פעולה</th></tr></thead>
+            <thead><tr><th>מזהה</th><th>תפקיד</th><th>סטטוס</th><th>תת-סטטוס / הערה</th><th>עודכן</th><th>פעולה</th></tr></thead>
             <tbody id="admWhoRowsBody"></tbody>
           </table>
         </div>
@@ -1028,18 +1136,41 @@
   <div class="modal-backdrop" id="entryModal">
     <div class="modal">
       <h3>כניסה ללוח ההתרעות הבינלאומיות</h3>
-      <p>בחר תפקיד והזן קוד אישי בן ארבע ספרות לאישור קריאה, או היכנס כאורח לצפייה בלבד.</p>
-      <label for="entryRoleSelect" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">תפקיד:</label>
-      <select id="entryRoleSelect"></select>
-      <label for="entryPinInput" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">קוד אישי (4 ספרות):</label>
-      <input type="password" id="entryPinInput" inputmode="numeric" maxlength="8" placeholder="****" style="text-align:center;font-size:20px;letter-spacing:6px;" />
-      <div id="entryError" style="display:none;color:#B91C1C;background:#FDECEA;border:1px solid #F5C2C0;border-radius:8px;padding:7px 10px;font-size:12.5px;margin-bottom:10px;"></div>
-      <div class="modal-actions" style="margin-bottom:10px;">
-        <button class="btn btn-navy" id="entryRoleSubmitBtn" type="button" style="flex:1;justify-content:center;">כניסה כתפקידן</button>
-        <button class="btn" id="entryCancelBtn" type="button" style="display:none;">ביטול</button>
+      <div class="entry-tabs">
+        <button class="entry-tab active" id="entryTabRole" type="button">תפקידן הנהלה (קוד)</button>
+        <button class="entry-tab" id="entryTabGuest" type="button">אורח קבוע (לפי מייל)</button>
       </div>
+
+      <!-- Mode 1: Role + PIN -->
+      <div id="entryRolePane">
+        <p>בחר תפקיד והזן קוד אישי בן ארבע ספרות לעדכון סטטוסים בלוח "מי יודע".</p>
+        <label for="entryRoleSelect" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">תפקיד:</label>
+        <select id="entryRoleSelect"></select>
+        <label for="entryPinInput" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">קוד אישי (4 ספרות):</label>
+        <input type="password" id="entryPinInput" inputmode="numeric" maxlength="8" placeholder="****" style="text-align:center;font-size:20px;letter-spacing:6px;" />
+        <div class="modal-actions" style="margin-bottom:10px;">
+          <button class="btn btn-navy" id="entryRoleSubmitBtn" type="button" style="flex:1;justify-content:center;">כניסה כתפקידן</button>
+          <button class="btn" id="entryCancelBtn" type="button" style="display:none;">ביטול</button>
+        </div>
+      </div>
+
+      <!-- Mode 2: Regular Guest (email only, no password, isolated tracking sheet) -->
+      <div id="entryGuestPane" style="display:none;">
+        <p>הזן כתובת מייל (ללא סיסמה) למעקב אישי אחרי התרעות שצפית בהן. מעקב זה נשמר בנפרד ואינו נכלל בלוח "מי יודע".</p>
+        <label for="guestEmailInput" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">כתובת מייל:</label>
+        <input type="email" id="guestEmailInput" dir="ltr" placeholder="name@example.com" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;margin-bottom:8px;text-align:left;" />
+        <label for="guestNameInput" style="display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">שם לתצוגה (אופציונלי):</label>
+        <input type="text" id="guestNameInput" maxlength="50" placeholder="לדוגמה: מיכל — תחנת חיפה" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;margin-bottom:8px;" />
+        <label class="check-label" style="margin-bottom:10px;"><input type="checkbox" id="guestDigestChk" /> שלח לי סיכום בוקר יומי במייל (רק מה שחדש מאז הכניסה האחרונה)</label>
+        <div class="modal-actions" style="margin-bottom:10px;">
+          <button class="btn btn-navy" id="entryRegularGuestBtn" type="button" style="flex:1;justify-content:center;">כניסה כאורח קבוע</button>
+          <button class="btn" id="entryCancelBtnGuest" type="button" style="display:none;">ביטול</button>
+        </div>
+      </div>
+
+      <div id="entryError" style="display:none;color:#B91C1C;background:#FDECEA;border:1px solid #F5C2C0;border-radius:8px;padding:7px 10px;font-size:12.5px;margin-bottom:10px;"></div>
       <div class="entry-divider"><span>או</span></div>
-      <button class="btn" id="entryGuestBtn" type="button" style="width:100%;justify-content:center;min-height:42px;">כניסה כאורח (ללא קוד — צפייה בלבד)</button>
+      <button class="btn" id="entryGuestBtn" type="button" style="width:100%;justify-content:center;min-height:42px;">כניסה כאורח חד-פעמי (ללא הזדהות — צפייה בלבד)</button>
       <div style="text-align:center;margin-top:10px;">
         <button class="admin-entry-btn" id="entryAdminBtn" type="button" style="background:none;border:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;">כניסת מנהל טכני ⚙</button>
       </div>
@@ -1072,7 +1203,100 @@
       "אחראי התרעות בינלאומיות"
     ];
     const GUEST_ROLE = "אורח";
-    const STATUS_LABELS = { read: "אושרה קריאה", check: "בבדיקה פנימית", irrel: "לא רלוונטי" };
+    const REG_GUEST_ROLE = "אורח קבוע";
+    const STATUS_META = {
+      checked_il: { label: "משווק בישראל", cls: "st-il", group: "il" },
+      checked_not_il: { label: "נבדק — לא משווק", cls: "st-ok", group: "ok" },
+      in_check: { label: "בבדיקה", cls: "st-check", group: "progress" },
+      waiting: { label: "ממתין", cls: "st-wait", group: "progress" },
+      monitoring: { label: "במעקב שוטף", cls: "st-mon", group: "closed" },
+      closed_irrel: { label: "סגור — לא רלוונטי", cls: "st-irrel", group: "closed" },
+      // Legacy compatibility
+      read: { label: "נבדק (אושר)", cls: "st-ok", group: "ok" },
+      check: { label: "בבדיקה", cls: "st-check", group: "progress" },
+      irrel: { label: "סגור — לא רלוונטי", cls: "st-irrel", group: "closed" }
+    };
+    const STATUS_TREE = [
+      {
+        key: "checked",
+        label: "נבדק",
+        hint: "לא משווק / משווק בישראל",
+        branches: [
+          { status: "checked_not_il", label: "לא משווק בישראל (סגירה מהירה)", sub: "לא משווק בישראל", cls: "branch-ok", immediate: true },
+          {
+            status: "checked_il",
+            label: "משווק בישראל — דורש טיפול המשך ←",
+            cls: "branch-il",
+            prompt: "משווק בישראל — מהו שלב הטיפול הנוכחי?",
+            options: [
+              "בטיפול מול יבואן",
+              "בטיפול מול רשת / משווק",
+              "עצירת שחרור בהסגר",
+              "איסוף / ריקול פעיל בישראל",
+              "היערכות / הודעת דוברות",
+              "טופל ונסגר"
+            ]
+          }
+        ]
+      },
+      {
+        key: "in_check",
+        status: "in_check",
+        label: "בבדיקה",
+        hint: "אצל מי זה נבדק?",
+        prompt: "בבדיקה — אצל מי נמצאת הבדיקה?",
+        options: [
+          "בדיקה בש.ה.מ / מטה",
+          "אצל היבואן",
+          "אצל יצרן / ספק בחו\"ל",
+          "במחוז",
+          "בתחנת הסגר",
+          "במעבדה / דיגום"
+        ]
+      },
+      {
+        key: "waiting",
+        status: "waiting",
+        label: "ממתין",
+        hint: "ממתין למי / למה?",
+        prompt: "ממתין — למה או למי ממתינים?",
+        options: [
+          "לתשובת יבואן",
+          "לתשובת יצרן / חברה בחו\"ל",
+          "למידע מנקודת קשר בינלאומית",
+          "לבדיקת מחוז / תחנת הסגר",
+          "לתוצאות מעבדה",
+          "להחלטת הנהלה"
+        ]
+      },
+      {
+        key: "monitoring",
+        status: "monitoring",
+        label: "במעקב שוטף",
+        hint: "מעקב עתידי / דיגום",
+        prompt: "במעקב שוטף — בחר סוג מעקב:",
+        options: [
+          "מעקב משלוחים עתידיים בהסגר",
+          "הגברת דיגום בקטגוריה / מדינה",
+          "מעקב פרסומים בינלאומיים נוספים",
+          "מעקב תלונות ציבור"
+        ]
+      },
+      {
+        key: "closed_irrel",
+        status: "closed_irrel",
+        label: "סגור — לא רלוונטי",
+        hint: "סיבת סגירה",
+        prompt: "סגור — מהי סיבת הסגירה?",
+        options: [
+          "מוצר מקומי בלבד (ללא ייצוא)",
+          "מותג פרטי של רשת בחו\"ל",
+          "קטגוריה שאינה מיובאת לישראל",
+          "אצווה פגת תוקף / הוסרה מהשוק",
+          "אירוע כפול / טופל באירוע אחר"
+        ]
+      }
+    ];
     const PRIORITY_GROUPS = [
       { id: 1, label: "מזון לתינוקות ומזון ייעודי", short: "1. תינוקות וייעודי" },
       { id: 2, label: "מותגים בינלאומיים גלובליים", short: "2. מותגים גלובליים" },
@@ -1083,20 +1307,15 @@
       { id: 7, label: "כל היתר", short: "7. כל היתר" }
     ];
     const DORIT_CORE_CODES = new Set(["EU_RASFF", "US_FDA_LIVE", "US_OPENFDA", "IE_FSAI", "HK_CFS", "SG_SFA"]);
-    const REC_PRESETS = [
-      "עצירת שחרור בהסגר",
-      "בדיקה דחופה בש.ה.מ",
-      "פנייה לנקודת קשר",
-      "היערכות דוברות",
-      "הגברת דיגום",
-      "מעקב בלבד"
-    ];
 
     const SYNC_URL = "https://script.google.com/macros/s/AKfycbyZoEqRH8XLJXZxqyyAOYVhJQMCPAAl8LDROW7nI_poke9YRepGQ1H2to96JRG5OsQ3Ow/exec";
     const LS_STATE = "food_alerts_who_knows_v2";
+    const LS_GUEST_EMAIL = "fa_guest_email_v1";
+    const LS_GUEST_NAME = "fa_guest_name_v1";
     const SS_ROLE = "fa_session_role_v2";
     const SS_PIN = "fa_session_pin_v2";
     const SS_NAME = "fa_session_name_v2";
+    const SS_GUEST_EMAIL = "fa_session_guest_email_v1";
 
     const memStore = {};
     function safeGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : fb; } }
@@ -1109,9 +1328,22 @@
     let whoState = {};
     let activeRole = GUEST_ROLE;
     let sessionPin = "";
+    let guestEmail = "";
+    let guestName = "";
+    let guestDigestMode = "off";
+    let guestSeenIds = new Set();
     let hasChosenRole = false;
     let adminPin = "";
     let adminStatsCache = null;
+    let pendingDeepLinkAlert = "";
+
+    // Cascading modal state
+    let modalStep = "root"; // "root" | "checked_branch" | "sub_list"
+    let modalActiveStatus = "";
+    let modalActivePrompt = "";
+    let modalActiveOptions = [];
+    let modalShowCustom = false;
+    let modalNoteDraft = "";
 
     let enabledSources = new Set();
     let activeCat = "all"; // "all" | "1".."7" | "456"
@@ -1119,26 +1351,25 @@
     let openEventId = "";
     let collapsedGroups = new Set();
 
-    function isGuest() { return activeRole === GUEST_ROLE; }
+    function isAnonGuest() { return activeRole === GUEST_ROLE; }
+    function isRegularGuest() { return activeRole === REG_GUEST_ROLE; }
+    function isGuest() { return isAnonGuest() || isRegularGuest(); }
+    function isRoleUser() { return !isGuest() && ROLES.includes(activeRole); }
+    function getStatusInfo(st) { return STATUS_META[st] || { label: st || "לא צוין", cls: "st-irrel", group: "closed" }; }
+    function formatEntryLabel(e) {
+      if (!e) return "";
+      const info = getStatusInfo(e.status);
+      const sub = String(e.sub_status || "").trim();
+      return sub ? `${info.label} — ${sub}` : info.label;
+    }
     function getDeviceLabel() { return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "") ? "מובייל" : "מחשב"; }
     function escapeHtml(s) {
       return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
     function getRoleEntry(alertId, role) { return (whoState[alertId] && whoState[alertId][role]) || null; }
-    function getAlertRecs(alertId) {
-      const m = whoState[alertId] || {};
-      return Object.entries(m)
-        .filter(([, e]) => e && String(e.recommendation || "").trim())
-        .map(([role, e]) => ({ role, recommendation: String(e.recommendation).trim(), updated_at: String(e.updated_at || "") }));
-    }
-    function getAutoRec(a) {
-      if (a.recommendation_he) return String(a.recommendation_he).replace("התרעה אדומה עם מותג מושחר", "התרעה עם מותג מושחר");
-      if ((a.priority_group || 7) === 1) return "עדיפות עליונה (מזון לתינוקות / ייעודי): בדיקה מיידית בש.ה.מ, היערכות דוברות ובחינת עצירת שחרור בהסגר.";
-      if ((a.priority_group || 7) === 2) return "מותג בינלאומי גלובלי: בדיקה דחופה בש.ה.מ והיערכות מונעת מול הדוברות ותחנות ההסגר.";
-      return "מעקב ובדיקה ממוקדת לפי קטגוריית המוצר וארץ המקור.";
-    }
     function isUnreadByMe(alertId) {
-      if (isGuest()) return !whoState[alertId] || Object.keys(whoState[alertId]).length === 0;
+      if (isRegularGuest()) return !guestSeenIds.has(alertId);
+      if (isAnonGuest()) return !whoState[alertId] || Object.keys(whoState[alertId]).length === 0;
       return !getRoleEntry(alertId, activeRole);
     }
 
@@ -1157,23 +1388,49 @@
       const chip = document.getElementById("activeRoleChip");
       const swBtn = document.getElementById("switchRoleBtn");
       const unreadChk = document.getElementById("unreadOnly");
+      const unreadLbl = document.getElementById("unreadOnlyLabel");
       if (chip) {
-        chip.textContent = isGuest() ? "מצב: אורח (צפייה בלבד)" : `מחובר: ${activeRole} ✓`;
-        chip.classList.toggle("is-verified", !isGuest());
+        if (isRegularGuest()) {
+          chip.textContent = `אורח קבוע: ${guestName || guestEmail}`;
+          chip.classList.remove("is-verified");
+        } else if (isAnonGuest()) {
+          chip.textContent = "מצב: אורח (צפייה בלבד)";
+          chip.classList.remove("is-verified");
+        } else {
+          chip.textContent = `מחובר: ${activeRole} ✓`;
+          chip.classList.add("is-verified");
+        }
       }
-      if (swBtn) swBtn.textContent = isGuest() ? "התחבר כתפקידן" : "החלף תפקיד";
+      if (swBtn) swBtn.textContent = isGuest() ? "התחבר / החלף" : "החלף תפקיד";
       if (unreadChk) {
         const lbl = unreadChk.closest("label");
-        if (lbl) lbl.style.display = isGuest() ? "none" : "flex";
-        if (isGuest()) unreadChk.checked = false;
+        if (lbl) lbl.style.display = isAnonGuest() ? "none" : "flex";
+        if (unreadLbl) unreadLbl.textContent = isRegularGuest() ? "טרם צפיתי" : "טרם עדכנתי סטטוס";
+        if (isAnonGuest()) unreadChk.checked = false;
       }
     }
 
-    function openEntryModal(allowCancel, errorMsg) {
+    function switchEntryTab(tab) {
+      const isRole = tab === "role";
+      document.getElementById("entryTabRole").classList.toggle("active", isRole);
+      document.getElementById("entryTabGuest").classList.toggle("active", !isRole);
+      document.getElementById("entryRolePane").style.display = isRole ? "block" : "none";
+      document.getElementById("entryGuestPane").style.display = isRole ? "none" : "block";
+      document.getElementById("entryError").style.display = "none";
+    }
+
+    function openEntryModal(allowCancel, errorMsg, defaultTab) {
       document.getElementById("entryCancelBtn").style.display = allowCancel ? "inline-flex" : "none";
+      document.getElementById("entryCancelBtnGuest").style.display = allowCancel ? "inline-flex" : "none";
       const roleSel = document.getElementById("entryRoleSelect");
-      if (roleSel && !isGuest()) roleSel.value = activeRole;
+      if (roleSel && isRoleUser()) roleSel.value = activeRole;
       document.getElementById("entryPinInput").value = "";
+      const emInp = document.getElementById("guestEmailInput");
+      if (emInp && !emInp.value) emInp.value = guestEmail || safeGet(LS_GUEST_EMAIL, "");
+      const nmInp = document.getElementById("guestNameInput");
+      if (nmInp && !nmInp.value) nmInp.value = guestName || safeGet(LS_GUEST_NAME, "");
+      document.getElementById("guestDigestChk").checked = guestDigestMode === "daily";
+      switchEntryTab(defaultTab || (isRegularGuest() ? "guest" : "role"));
       const errEl = document.getElementById("entryError");
       if (errorMsg) { errEl.textContent = errorMsg; errEl.style.display = "block"; }
       else errEl.style.display = "none";
@@ -1254,11 +1511,14 @@
     function setPendingChip(id, count, cls) {
       const el = document.getElementById(id);
       if (!el) return;
-      if (isGuest()) {
+      if (isRegularGuest()) {
+        el.textContent = count <= 0 ? "צפית בכול ✓" : `טרם צפית: ${count}`;
+        el.className = count <= 0 ? "kpi-pending p-done" : `kpi-pending ${cls}`;
+      } else if (isAnonGuest()) {
         el.textContent = count <= 0 ? "טופל בצוות ✓" : `ללא מענה: ${count}`;
         el.className = count <= 0 ? "kpi-pending p-done" : `kpi-pending ${cls}`;
       } else {
-        el.textContent = count <= 0 ? "הכול אושר ✓" : `ממתין לאישורך: ${count}`;
+        el.textContent = count <= 0 ? "הכול טופל ✓" : `ממתין לסטטוס שלך: ${count}`;
         el.className = count <= 0 ? "kpi-pending p-done" : `kpi-pending ${cls}`;
       }
     }
@@ -1276,8 +1536,12 @@
       document.getElementById("kpiCat3").textContent = c3.length;
       document.getElementById("kpiCat456").textContent = c456.length;
       document.getElementById("kpiUnread").textContent = scoped.filter(a => isUnreadByMe(a.id)).length;
-      document.getElementById("kpiUnreadLabel").textContent = isGuest() ? "ללא אישור צוות" : "ממתין לאישור שלי";
-      document.getElementById("kpiRoleSub").textContent = isGuest() ? "מצב אורח — צפייה בלבד" : `עבור: ${activeRole}`;
+      document.getElementById("kpiUnreadLabel").textContent = isRegularGuest()
+        ? "טרם צפיתי"
+        : (isAnonGuest() ? "ללא טיפול צוות" : "ממתין לסטטוס שלי");
+      document.getElementById("kpiRoleSub").textContent = isRegularGuest()
+        ? `מעקב אישי: ${guestEmail}`
+        : (isAnonGuest() ? "מצב אורח — צפייה בלבד" : `עבור: ${activeRole}`);
 
       setPendingChip("kpiCat1Pending", c1.filter(a => isUnreadByMe(a.id)).length, "p-pink");
       setPendingChip("kpiCat2Pending", c2.filter(a => isUnreadByMe(a.id)).length, "p-purple");
@@ -1290,7 +1554,6 @@
       const haz = document.getElementById("hazardFilter").value;
       const focusOnly = document.getElementById("focusOnly").checked;
       const unreadOnly = document.getElementById("unreadOnly").checked;
-      const recOnly = document.getElementById("recOnly").checked;
 
       const list = getSourceScopedAlerts().filter(a => {
         const pg = a.priority_group || 7;
@@ -1302,7 +1565,6 @@
         if (focusOnly && pg > 6) return false;
         if (haz !== "all" && a.hazard_type_he !== haz) return false;
         if (unreadOnly && !isUnreadByMe(a.id)) return false;
-        if (recOnly && !getAlertRecs(a.id).length) return false;
         if (q) {
           const alsoSrcNames = (a.also_reported_by || []).map(x => x.source_name_he).join(" ");
           const hay = [a.title_he, a.title_orig, a.hazard_he, a.brand, a.origin_country_he, a.growing_region_he, a.source_name_he, alsoSrcNames, a.priority_group_he, a.gtin].join(" ").toLowerCase();
@@ -1327,9 +1589,12 @@
       const pgCls = pg === 1 ? "b-pg1" : (pg === 2 ? "b-pg2" : "b-pg");
       const pgLabel = a.priority_group_he || "כל היתר";
       const roleMap = whoState[a.id] || {};
-      const ackCount = Object.values(roleMap).filter(e => e && e.status === "read").length;
-      const chkCount = Object.values(roleMap).filter(e => e && e.status === "check").length;
-      const recs = getAlertRecs(a.id);
+      const vals = Object.values(roleMap);
+      const ilCount = vals.filter(e => e && getStatusInfo(e.status).group === "il").length;
+      const okCount = vals.filter(e => e && getStatusInfo(e.status).group === "ok").length;
+      const progCount = vals.filter(e => e && getStatusInfo(e.status).group === "progress").length;
+      const closedCount = vals.filter(e => e && getStatusInfo(e.status).group === "closed").length;
+      const guestSeen = isRegularGuest() && guestSeenIds.has(a.id);
       const regionTxt = a.growing_region_he || a.origin_country_he || "";
       const showRegion = (pg === 3 || pg === 6) && regionTxt && regionTxt !== "לא צוין";
 
@@ -1342,17 +1607,20 @@
             ${(Array.isArray(a.also_reported_by) && a.also_reported_by.length) ? a.also_reported_by.map(x => `<span class="badge b-src" title="אירוע זהה שדווח גם ב-${escapeHtml(x.source_name_he)}">+ ${escapeHtml(x.source_name_he)}</span>`).join("") : ""}
             <span class="badge b-haz">${escapeHtml(a.hazard_type_he || "מידע")}</span>
             ${showRegion ? `<span class="badge b-region">מקור/גידול: ${escapeHtml(regionTxt)}</span>` : ""}
+            ${isRegularGuest() ? (guestSeen ? `<span class="badge b-seen">נצפה ✓</span>` : `<span class="badge b-new-guest">חדש</span>`) : ""}
             <span class="date-tag">${escapeHtml(a.date)}</span>
           </div>
           <div class="compact-title">${escapeHtml(a.title_he || a.title_orig)}</div>
           <div class="compact-sub">${escapeHtml(a.hazard_he || a.hazard_orig)}</div>
           <div class="compact-foot">
             <div class="compact-who-sum">
-              ${ackCount ? `<span style="color:var(--green);">✓ ${ackCount} אישרו</span>` : `<span>טרם אושר בצוות</span>`}
-              ${chkCount ? `<span style="color:var(--blue);">• ${chkCount} בבדיקה</span>` : ""}
-              ${recs.length ? `<span class="badge b-rec">המלצת הנהלה (${recs.length})</span>` : ""}
+              ${ilCount ? `<span class="badge b-il">משווק בישראל (${ilCount})</span>` : ""}
+              ${okCount ? `<span style="color:var(--green);">✓ ${okCount} נבדק</span>` : ""}
+              ${progCount ? `<span style="color:var(--blue);">• ${progCount} בבדיקה/ממתין</span>` : ""}
+              ${closedCount && !ilCount && !okCount && !progCount ? `<span>${closedCount} מעקב/סגור</span>` : ""}
+              ${!vals.length ? `<span>טרם טופל בצוות</span>` : ""}
             </div>
-            <button class="btn btn-sm btn-navy" type="button" onclick="event.stopPropagation();openEventModal('${escapeHtml(a.id)}')">פתח אירוע לטיפול ←</button>
+            <button class="btn btn-sm btn-navy" type="button" onclick="event.stopPropagation();openEventModal('${escapeHtml(a.id)}')">פתח אירוע ←</button>
           </div>
         </div>
       </article>`;
@@ -1414,37 +1682,211 @@
       renderAlerts();
     }
 
-    /* ===== DEDICATED EVENT MANAGEMENT MODAL ===== */
+    /* ===== DEDICATED EVENT MANAGEMENT MODAL (CLOSED CASCADING STATUSES) ===== */
+    function resetModalStep(alertId) {
+      modalStep = "root";
+      modalActiveStatus = "";
+      modalActivePrompt = "";
+      modalActiveOptions = [];
+      modalShowCustom = false;
+      const myEntry = getRoleEntry(alertId, activeRole);
+      modalNoteDraft = myEntry ? String(myEntry.note || "") : "";
+    }
+
     function openEventModal(alertId) {
       const a = (rawData.alerts || []).find(x => x.id === alertId);
       if (!a) return;
       openEventId = alertId;
+      resetModalStep(alertId);
       renderEventModal(a);
       document.getElementById("eventModal").classList.add("open");
+
+      // Quietly track "seen" for Regular Guest in isolated sheet (never touches "מי יודע")
+      if (isRegularGuest() && guestEmail && !guestSeenIds.has(alertId)) {
+        guestSeenIds.add(alertId);
+        renderAll();
+        fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "guest_mark_seen", email: guestEmail, alert_id: alertId })
+        }).catch(() => {});
+      }
     }
     function closeEventModal() {
       openEventId = "";
       document.getElementById("eventModal").classList.remove("open");
     }
 
+    function saveNoteDraft() {
+      const ni = document.getElementById("evNoteInput");
+      if (ni) modalNoteDraft = ni.value;
+    }
+
+    function selectPrimaryStatus(key) {
+      saveNoteDraft();
+      const item = STATUS_TREE.find(x => x.key === key);
+      const a = (rawData.alerts || []).find(x => x.id === openEventId);
+      if (!item || !a) return;
+      if (item.branches) {
+        modalStep = "checked_branch";
+        renderEventModal(a);
+      } else {
+        modalStep = "sub_list";
+        modalActiveStatus = item.status;
+        modalActivePrompt = item.prompt;
+        modalActiveOptions = item.options;
+        modalShowCustom = false;
+        renderEventModal(a);
+      }
+    }
+
+    function selectCheckedBranch(branchStatus) {
+      saveNoteDraft();
+      const a = (rawData.alerts || []).find(x => x.id === openEventId);
+      const checkedItem = STATUS_TREE.find(x => x.key === "checked");
+      if (!a || !checkedItem) return;
+      const br = checkedItem.branches.find(b => b.status === branchStatus);
+      if (!br) return;
+      if (br.immediate) {
+        saveModalStatus(a.id, br.status, br.sub || "", null);
+      } else {
+        modalStep = "sub_list";
+        modalActiveStatus = br.status;
+        modalActivePrompt = br.prompt;
+        modalActiveOptions = br.options;
+        modalShowCustom = false;
+        renderEventModal(a);
+      }
+    }
+
+    function backModalStep() {
+      saveNoteDraft();
+      const a = (rawData.alerts || []).find(x => x.id === openEventId);
+      if (!a) return;
+      if (modalStep === "sub_list" && modalActiveStatus === "checked_il") {
+        modalStep = "checked_branch";
+      } else {
+        modalStep = "root";
+      }
+      modalShowCustom = false;
+      renderEventModal(a);
+    }
+
+    function revealCustomSubInput() {
+      saveNoteDraft();
+      const a = (rawData.alerts || []).find(x => x.id === openEventId);
+      if (!a) return;
+      modalShowCustom = true;
+      renderEventModal(a);
+      setTimeout(() => {
+        const inp = document.getElementById("customSubInput");
+        if (inp) { inp.scrollIntoView({ behavior: "smooth", block: "nearest" }); inp.focus(); }
+      }, 30);
+    }
+
+    function submitCustomSubStatus() {
+      const inp = document.getElementById("customSubInput");
+      const val = inp ? inp.value.trim() : "";
+      if (!val) { if (inp) { inp.placeholder = "יש להזין פירוט קצר"; inp.focus(); } return; }
+      saveModalStatus(openEventId, modalActiveStatus, val.slice(0, 120), document.getElementById("customSubSaveBtn"));
+    }
+
+    function renderStatusComposer(a) {
+      if (isRegularGuest()) {
+        return `<div class="guest-bar">
+          <span>מצב אורח קבוע — מעקב "נצפה" אישי בלבד (${escapeHtml(guestEmail)}), ללא עריכת לוח "מי יודע"</span>
+          <button class="btn btn-navy btn-sm" type="button" onclick="openEntryModal(true,'','role')">התחבר כתפקידן לעדכון סטטוס</button>
+        </div>`;
+      }
+      if (isAnonGuest()) {
+        return `<div class="guest-bar">
+          <span>מצב אורח (צפייה בלבד)</span>
+          <button class="btn btn-navy btn-sm" type="button" onclick="openEntryModal(true,'','role')">התחבר כתפקידן לעדכון סטטוס</button>
+        </div>`;
+      }
+
+      const myEntry = getRoleEntry(a.id, activeRole);
+      const myBanner = myEntry
+        ? `<div class="my-status-banner">
+            <span><strong>הסטטוס שלך כרגע (${escapeHtml(activeRole)}):</strong> <span class="role-pill ${getStatusInfo(myEntry.status).cls}">${escapeHtml(formatEntryLabel(myEntry))}</span></span>
+            <span style="font-size:11px;color:var(--muted);">${escapeHtml(myEntry.updated_at || "")}</span>
+          </div>`
+        : `<div class="my-status-banner" style="color:var(--muted);">טרם עדכנת סטטוס לאירוע זה — בחר סטטוס ראשי מתוך הרשימה הסגורה:</div>`;
+
+      const noteBox = `<div class="who-actions">
+        <input class="note-input" id="evNoteInput" type="text" maxlength="180" placeholder="הערה קצרה אופציונלית (ללא שמות יבואנים)" value="${escapeHtml(modalNoteDraft)}" oninput="modalNoteDraft=this.value" />
+      </div>`;
+
+      if (modalStep === "checked_branch") {
+        const checkedItem = STATUS_TREE.find(x => x.key === "checked");
+        return `${myBanner}
+          <div class="step-panel">
+            <div class="step-head">
+              <span>נבדק — האם המוצר משווק בישראל?</span>
+              <button class="btn btn-sm" type="button" onclick="backModalStep()">← חזרה</button>
+            </div>
+            <div class="sub-choice-grid">
+              ${checkedItem.branches.map(b => `<button class="sub-branch-btn ${b.cls}" type="button" onclick="selectCheckedBranch('${escapeHtml(b.status)}')">${escapeHtml(b.label)}</button>`).join("")}
+            </div>
+            ${noteBox}
+          </div>`;
+      }
+
+      if (modalStep === "sub_list") {
+        return `${myBanner}
+          <div class="step-panel">
+            <div class="step-head">
+              <span>${escapeHtml(modalActivePrompt)}</span>
+              <button class="btn btn-sm" type="button" onclick="backModalStep()">← חזרה</button>
+            </div>
+            <div class="sub-list-scroll" id="subListScroll">
+              ${modalActiveOptions.map(opt => `<button class="sub-opt-btn" type="button" onclick="saveModalStatus('${escapeHtml(a.id)}','${escapeHtml(modalActiveStatus)}','${escapeHtml(opt)}',this)">${escapeHtml(opt)}</button>`).join("")}
+              <div class="sub-other-wrap">
+                ${modalShowCustom ? `
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <input class="note-input" id="customSubInput" type="text" maxlength="120" placeholder="כתוב תת-סטטוס קצר (ללא שמות יבואנים)" />
+                    <button class="btn btn-navy btn-sm" id="customSubSaveBtn" type="button" onclick="submitCustomSubStatus()">שמור</button>
+                  </div>
+                ` : `
+                  <button class="sub-other-btn" type="button" onclick="revealCustomSubInput()">אחר (הזנה חופשית לתת-סטטוס בלבד)</button>
+                `}
+              </div>
+            </div>
+            <div class="sub-scroll-hint">גלול למטה לאפשרויות נוספות</div>
+            ${noteBox}
+          </div>`;
+      }
+
+      return `${myBanner}
+        <div class="status-primary-grid">
+          ${STATUS_TREE.map(item => `<button class="status-main-btn" type="button" onclick="selectPrimaryStatus('${escapeHtml(item.key)}')"><span>${escapeHtml(item.label)}</span><small>${escapeHtml(item.hint)}</small></button>`).join("")}
+        </div>
+        ${noteBox}`;
+    }
+
     function renderEventModal(a) {
       const pg = a.priority_group || 7;
       const pgCls = pg === 1 ? "b-pg1" : (pg === 2 ? "b-pg2" : "b-pg");
-      const myEntry = getRoleEntry(a.id, activeRole);
-      const recs = getAlertRecs(a.id);
 
       const rolePills = ROLES.map(r => {
         const e = getRoleEntry(a.id, r);
         let cls = "role-pill";
         let lbl = r;
+        let tip = "טרם טופל";
         if (e) {
-          if (e.status === "read") { cls += " st-read"; lbl = `${r} ✓`; }
-          else if (e.status === "check") { cls += " st-check"; lbl = `${r} (בבדיקה)`; }
-          else if (e.status === "irrel") { cls += " st-irrel"; lbl = `${r} (לא רלוונטי)`; }
+          const info = getStatusInfo(e.status);
+          cls += ` ${info.cls}`;
+          lbl = `${r}: ${formatEntryLabel(e)}`;
+          tip = `${e.updated_at || ""}${e.note ? " • " + e.note : ""}`;
         }
         if (r === activeRole) cls += " is-me";
-        return `<span class="${cls}" title="${e ? escapeHtml(e.updated_at + (e.note ? " • " + e.note : "")) : "טרם נצפה"}">${escapeHtml(lbl)}</span>`;
+        return `<span class="${cls}" title="${escapeHtml(tip)}">${escapeHtml(lbl)}</span>`;
       }).join("");
+
+      const notesList = ROLES.map(r => {
+        const e = getRoleEntry(a.id, r);
+        return (e && e.note) ? `<div><strong>${escapeHtml(r)}:</strong> ${escapeHtml(e.note)}</div>` : "";
+      }).filter(Boolean).join("");
 
       document.getElementById("eventModalContent").innerHTML = `
         <div class="ev-head">
@@ -1478,129 +1920,61 @@
           ${a.image_url ? `<img class="ev-thumb" src="${escapeHtml(a.image_url)}" alt="תמונת מוצר" onerror="this.style.display='none'" />` : ""}
         </div>
 
-        <div class="auto-rec-box">
-          <strong>המלצה תפעולית מוצעת (שלב 1):</strong> ${escapeHtml(getAutoRec(a))}
-        </div>
-
-        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;">
+        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 12px;margin-top:12px;">
           <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:6px;">סטטוס "מי יודע" בארגון:</div>
           <div class="badge-row" style="margin-bottom:6px;">${rolePills}</div>
-          ${recs.length ? `<div class="mgmt-recs-box">
-            <div class="mgmt-recs-title">המלצות והנחיות הנהלה באירוע:</div>
-            ${recs.map(r => `<div><strong>${escapeHtml(r.role)}:</strong> ${escapeHtml(r.recommendation)}${r.updated_at ? ` <span style="color:var(--muted);font-size:11px;">(${escapeHtml(r.updated_at)})</span>` : ""}</div>`).join("")}
-          </div>` : ""}
-
-          ${isGuest() ? `
-            <div class="guest-bar">
-              <span>מצב אורח (צפייה בלבד)</span>
-              <button class="btn btn-navy btn-sm" type="button" onclick="openEntryModal(true)">התחבר כתפקידן לאישור קריאה והמלצה</button>
-            </div>
-          ` : `
-            <div class="who-actions" style="margin-top:8px;">
-              <button class="btn btn-ok" type="button" onclick="handleModalStatus('${escapeHtml(a.id)}','read',this)">אשר קריאה (${escapeHtml(activeRole)})</button>
-              <button class="btn btn-warn" type="button" onclick="handleModalStatus('${escapeHtml(a.id)}','check',this)">בבדיקה פנימית</button>
-              <button class="btn btn-muted" type="button" onclick="handleModalStatus('${escapeHtml(a.id)}','irrel',this)">לא רלוונטי</button>
-              <input class="note-input" id="evNoteInput" type="text" maxlength="160" placeholder="הערה תפעולית קצרה (ללא שמות יבואנים)" value="${escapeHtml(myEntry ? myEntry.note : "")}" />
-            </div>
-            <div class="rec-composer">
-              <div style="font-size:12px;font-weight:700;color:var(--navy);">הוסף / עדכן המלצה או הנחיה לאירוע:</div>
-              <div class="rec-presets">
-                ${REC_PRESETS.map(p => `<button class="rec-preset-btn" type="button" onclick="applyModalPreset('${escapeHtml(p)}')">${escapeHtml(p)}</button>`).join("")}
-              </div>
-              <div class="rec-input-row">
-                <input class="rec-input" id="evRecInput" type="text" maxlength="260" placeholder="כתוב המלצה או בחר תגית למעלה (ללא שמות יבואנים)" value="${escapeHtml(myEntry && myEntry.recommendation ? myEntry.recommendation : "")}" />
-                <button class="btn btn-navy rec-save-btn" type="button" onclick="handleModalSaveRec('${escapeHtml(a.id)}',this)">שמור המלצה</button>
-              </div>
-            </div>
-          `}
+          ${notesList ? `<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;padding:7px 10px;font-size:12px;color:var(--text);margin-bottom:8px;line-height:1.5;">${notesList}</div>` : ""}
+          ${renderStatusComposer(a)}
         </div>
       `;
     }
 
-    function applyModalPreset(txt) {
-      const inp = document.getElementById("evRecInput");
-      if (!inp) return;
-      const cur = inp.value.trim();
-      if (!cur) inp.value = txt;
-      else if (!cur.includes(txt)) inp.value = `${cur} • ${txt}`.slice(0, 260);
-      inp.focus();
-    }
-
-    async function handleModalStatus(alertId, status, btn) {
-      if (isGuest() || !sessionPin) { openEntryModal(true, "יש להתחבר כתפקידן עם קוד אישי."); return; }
-      const note = (document.getElementById("evNoteInput") || {}).value || "";
-      const orig = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = "שומר...";
+    async function saveModalStatus(alertId, status, subStatus, btn) {
+      if (!isRoleUser() || !sessionPin) { openEntryModal(true, "יש להתחבר כתפקידן עם קוד אישי.", "role"); return; }
+      saveNoteDraft();
+      const note = String(modalNoteDraft || "").trim().slice(0, 200);
+      const orig = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "שומר..."; }
       try {
         const res = await fetch(SYNC_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "update_status", alert_id: alertId, role: activeRole, pin: sessionPin, status, note: note.trim().slice(0, 200), device: getDeviceLabel() })
+          body: JSON.stringify({
+            action: "update_status",
+            alert_id: alertId,
+            role: activeRole,
+            pin: sessionPin,
+            status,
+            sub_status: String(subStatus || "").trim().slice(0, 120),
+            note,
+            device: getDeviceLabel()
+          })
         });
         const json = await res.json();
         if (json && json.ok) {
           if (!whoState[alertId]) whoState[alertId] = {};
-          const prev = whoState[alertId][activeRole] || {};
           whoState[alertId][activeRole] = {
             status,
-            note: note.trim().slice(0, 200),
+            sub_status: json.sub_status || subStatus || "",
+            note,
             updated_at: json.updated_at || "",
-            confirmed_by: json.confirmed_by || activeRole,
-            recommendation: json.recommendation !== undefined ? json.recommendation : (prev.recommendation || "")
+            confirmed_by: json.confirmed_by || activeRole
           };
           safeSet(LS_STATE, JSON.stringify(whoState));
+          modalStep = "root";
+          modalShowCustom = false;
           renderAll();
           const a = (rawData.alerts || []).find(x => x.id === alertId);
           if (a && openEventId === alertId) renderEventModal(a);
         } else if (json && json.error === "invalid_pin") {
-          openEntryModal(true, "קוד אישי שגוי — הפעולה לא נשמרה.");
+          openEntryModal(true, "קוד אישי שגוי — הפעולה לא נשמרה.", "role");
+        } else {
+          alert("לא ניתן לשמור את הסטטוס כרגע.");
         }
       } catch (e) {
         alert("שגיאת תקשורת בשמירת הסטטוס.");
       } finally {
-        btn.disabled = false;
-        btn.textContent = orig;
-      }
-    }
-
-    async function handleModalSaveRec(alertId, btn) {
-      if (isGuest() || !sessionPin) { openEntryModal(true, "יש להתחבר כתפקידן עם קוד אישי."); return; }
-      const inp = document.getElementById("evRecInput");
-      const rec = inp ? inp.value.trim() : "";
-      if (!rec) { if (inp) { inp.placeholder = "יש להזין המלצה או לבחור תגית"; inp.focus(); } return; }
-      const orig = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = "שומר...";
-      try {
-        const res = await fetch(SYNC_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "save_recommendation", alert_id: alertId, role: activeRole, pin: sessionPin, recommendation: rec.slice(0, 260), device: getDeviceLabel() })
-        });
-        const json = await res.json();
-        if (json && json.ok) {
-          if (!whoState[alertId]) whoState[alertId] = {};
-          const prev = whoState[alertId][activeRole] || {};
-          whoState[alertId][activeRole] = {
-            status: json.status || prev.status || "read",
-            note: json.note !== undefined ? json.note : (prev.note || ""),
-            updated_at: json.updated_at || "",
-            confirmed_by: json.confirmed_by || activeRole,
-            recommendation: json.recommendation || rec
-          };
-          safeSet(LS_STATE, JSON.stringify(whoState));
-          renderAll();
-          const a = (rawData.alerts || []).find(x => x.id === alertId);
-          if (a && openEventId === alertId) renderEventModal(a);
-        } else if (json && json.error === "invalid_pin") {
-          openEntryModal(true, "קוד אישי שגוי — ההמלצה לא נשמרה.");
-        }
-      } catch (e) {
-        alert("שגיאת תקשורת בשמירת ההמלצה.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = orig;
+        if (btn) { btn.disabled = false; btn.textContent = orig; }
       }
     }
 
@@ -1608,55 +1982,59 @@
     function renderWhoOverview() {
       const alerts = rawData.alerts || [];
       const focusAlerts = alerts.filter(a => (a.priority_group || 7) <= 6);
+      const marketedIL = alerts.filter(a => Object.values(whoState[a.id] || {}).some(e => e && getStatusInfo(e.status).group === "il"));
+      const inProgress = alerts.filter(a => Object.values(whoState[a.id] || {}).some(e => e && getStatusInfo(e.status).group === "progress"));
       const unackedAll = alerts.filter(a => !whoState[a.id] || !Object.keys(whoState[a.id]).length);
-      const inCheck = alerts.filter(a => Object.values(whoState[a.id] || {}).some(e => e && e.status === "check"));
-      const withRecs = alerts.filter(a => getAlertRecs(a.id).length > 0);
 
       document.getElementById("woTotal").textContent = alerts.length;
+      document.getElementById("woMarketedIL").textContent = marketedIL.length;
+      document.getElementById("woInProgress").textContent = inProgress.length;
       document.getElementById("woFocusTotal").textContent = focusAlerts.length;
-      document.getElementById("woInCheck").textContent = inCheck.length;
-      document.getElementById("woWithRecs").textContent = withRecs.length;
 
       document.getElementById("woRolesBody").innerHTML = ROLES.map(r => {
-        let readC = 0, chkC = 0, irrC = 0, recC = 0;
+        let ilC = 0, okC = 0, progC = 0, closedC = 0;
         alerts.forEach(a => {
           const e = getRoleEntry(a.id, r);
           if (!e) return;
-          if (e.status === "read") readC++;
-          else if (e.status === "check") chkC++;
-          else if (e.status === "irrel") irrC++;
-          if (String(e.recommendation || "").trim()) recC++;
+          const grp = getStatusInfo(e.status).group;
+          if (grp === "il") ilC++;
+          else if (grp === "ok") okC++;
+          else if (grp === "progress") progC++;
+          else closedC++;
         });
         const pendingFocus = focusAlerts.filter(a => !getRoleEntry(a.id, r)).length;
         return `<tr>
           <td><strong>${escapeHtml(r)}</strong></td>
-          <td style="color:var(--green);font-weight:700;">${readC}</td>
-          <td style="color:var(--blue);font-weight:700;">${chkC}</td>
-          <td>${irrC}</td>
+          <td style="color:#9D174D;font-weight:700;">${ilC}</td>
+          <td style="color:var(--green);font-weight:700;">${okC}</td>
+          <td style="color:var(--blue);font-weight:700;">${progC}</td>
+          <td>${closedC}</td>
           <td style="color:${pendingFocus ? "var(--navy)" : "var(--green)"};font-weight:700;">${pendingFocus}</td>
-          <td style="color:#3730A3;font-weight:700;">${recC}</td>
         </tr>`;
       }).join("");
 
       let list = focusAlerts;
-      if (woFilter === "unacked") list = unackedAll;
-      else if (woFilter === "check") list = inCheck;
-      else if (woFilter === "recs") list = withRecs;
+      if (woFilter === "il") list = marketedIL;
+      else if (woFilter === "progress") list = inProgress;
+      else if (woFilter === "unacked") list = unackedAll;
 
       document.getElementById("woMatrixBody").innerHTML = list.length
         ? list.slice(0, 60).map(a => {
             const pills = ROLES.map(r => {
               const e = getRoleEntry(a.id, r);
               if (!e) return "";
-              const cls = e.status === "read" ? "st-read" : (e.status === "check" ? "st-check" : "st-irrel");
-              return `<span class="role-pill ${cls}">${escapeHtml(r)}</span>`;
-            }).join(" ") || `<span style="color:var(--muted);font-size:11.5px;">טרם הגיבו</span>`;
-            const recs = getAlertRecs(a.id).map(r => `<div><b>${escapeHtml(r.role)}:</b> ${escapeHtml(r.recommendation)}</div>`).join("") || "—";
+              return `<span class="role-pill ${getStatusInfo(e.status).cls}">${escapeHtml(r)}</span>`;
+            }).join(" ") || `<span style="color:var(--muted);font-size:11.5px;">טרם טופל</span>`;
+            const details = ROLES.map(r => {
+              const e = getRoleEntry(a.id, r);
+              if (!e) return "";
+              return `<div><b>${escapeHtml(r)}:</b> ${escapeHtml(formatEntryLabel(e))}${e.note ? ` (${escapeHtml(e.note)})` : ""}</div>`;
+            }).filter(Boolean).join("") || "—";
             return `<tr>
               <td style="min-width:200px;"><strong>${escapeHtml(a.title_he || a.title_orig)}</strong><br/><span style="font-size:11px;color:var(--muted);">${escapeHtml(a.date)}</span></td>
               <td>${escapeHtml(a.priority_group_he || "כל היתר")}<br/><span style="font-size:11px;color:var(--muted);">${escapeHtml(a.source_name_he)}</span></td>
               <td>${pills}</td>
-              <td style="min-width:170px;">${recs}</td>
+              <td style="min-width:190px;">${details}</td>
               <td><button class="btn btn-sm btn-navy" type="button" onclick="openEventModal('${escapeHtml(a.id)}')">פתח</button></td>
             </tr>`;
           }).join("")
@@ -1732,17 +2110,20 @@
       document.getElementById("admPinFails").textContent = st.pin_fails;
       document.getElementById("admSysErr").textContent = st.system_errors;
       const totAct = (st.who_rows || []).length;
-      const irrAct = (st.who_rows || []).filter(r => r.status === "irrel").length;
+      const irrAct = (st.who_rows || []).filter(r => r.status === "closed_irrel" || r.status === "irrel").length;
       document.getElementById("admNoise").textContent = totAct ? `${Math.round((irrAct / totAct) * 100)}%` : "0%";
 
       const alerts = rawData.alerts || [];
       const focusAlerts = alerts.filter(a => (a.priority_group || 7) <= 6);
       const guestStats = (st.by_role && st.by_role[GUEST_ROLE]) || { visits: 0, source_clicks: 0 };
+      const regGuestStats = (st.by_role && st.by_role[REG_GUEST_ROLE]) || { visits: 0, source_clicks: 0 };
       document.getElementById("admRolesBody").innerHTML = ROLES.map(r => {
-        const b = (st.by_role && st.by_role[r]) || { visits: 0, read: 0, check: 0, irrel: 0, source_clicks: 0 };
+        const b = (st.by_role && st.by_role[r]) || { visits: 0, checked_il: 0, checked_not_il: 0, in_check: 0, waiting: 0, monitoring: 0, closed_irrel: 0, source_clicks: 0 };
         const pendingFocus = focusAlerts.filter(a => !getRoleEntry(a.id, r)).length;
-        return `<tr><td><strong>${escapeHtml(r)}</strong></td><td>${b.visits}</td><td style="color:var(--green);font-weight:700;">${b.read}</td><td style="color:var(--blue);font-weight:700;">${b.check}</td><td>${b.irrel}</td><td style="color:${pendingFocus ? "var(--navy)" : "var(--green)"};font-weight:700;">${pendingFocus}</td><td>${b.source_clicks}</td></tr>`;
-      }).join("") + `<tr><td><strong>אורח (צפייה בלבד)</strong></td><td>${guestStats.visits}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>${guestStats.source_clicks}</td></tr>`;
+        return `<tr><td><strong>${escapeHtml(r)}</strong></td><td>${b.visits}</td><td style="color:#9D174D;font-weight:700;">${b.checked_il || 0}</td><td style="color:var(--green);font-weight:700;">${b.checked_not_il || 0}</td><td style="color:var(--blue);font-weight:700;">${(b.in_check || 0) + (b.waiting || 0)}</td><td>${(b.monitoring || 0) + (b.closed_irrel || 0)}</td><td style="color:${pendingFocus ? "var(--navy)" : "var(--green)"};font-weight:700;">${pendingFocus}</td><td>${b.source_clicks}</td></tr>`;
+      }).join("")
+        + `<tr><td><strong>אורח קבוע (מעקב מייל)</strong></td><td>${regGuestStats.visits}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>${regGuestStats.source_clicks}</td></tr>`
+        + `<tr><td><strong>אורח חד-פעמי</strong></td><td>${guestStats.visits}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>${guestStats.source_clicks}</td></tr>`;
 
       const runs = (rawData.meta && rawData.meta.runs_history) || [];
       document.getElementById("admRunsBody").innerHTML = runs.length
@@ -1759,15 +2140,16 @@
         <div>• <strong>התרעות עם ברקוד (GTIN):</strong> ${gtinCount}</div>
         <div>• <strong>התרעות עם תמונת מוצר:</strong> ${imgCount}</div>
         <div>• <strong>התרעות בקטגוריות מיקוד (1–6):</strong> ${focusAlerts.length} מתוך ${alerts.length}</div>
+        <div>• <strong>אורחים קבועים רשומים (גיליון נפרד):</strong> ${st.regular_guests_count || 0}</div>
       `;
 
       const whoRows = st.who_rows || [];
       document.getElementById("admWhoRowsBody").innerHTML = whoRows.length
         ? whoRows.map(wr => {
-            const nr = [wr.note ? `הערה: ${wr.note}` : "", wr.recommendation ? `המלצה: ${wr.recommendation}` : ""].filter(Boolean).join(" | ") || "—";
-            return `<tr><td style="direction:ltr;text-align:left;">${escapeHtml(wr.alert_id)}</td><td>${escapeHtml(wr.role)}</td><td>${escapeHtml(STATUS_LABELS[wr.status] || wr.status)}</td><td>${escapeHtml(nr)}</td><td>${escapeHtml(wr.updated_at)}</td><td><button class="btn-danger-outline" type="button" onclick="adminClearRow('${escapeHtml(wr.alert_id)}','${escapeHtml(wr.role)}')">מחק</button></td></tr>`;
+            const detail = [wr.sub_status || "", wr.note ? `הערה: ${wr.note}` : ""].filter(Boolean).join(" | ") || "—";
+            return `<tr><td style="direction:ltr;text-align:left;">${escapeHtml(wr.alert_id)}</td><td>${escapeHtml(wr.role)}</td><td>${escapeHtml(getStatusInfo(wr.status).label)}</td><td>${escapeHtml(detail)}</td><td>${escapeHtml(wr.updated_at)}</td><td><button class="btn-danger-outline" type="button" onclick="adminClearRow('${escapeHtml(wr.alert_id)}','${escapeHtml(wr.role)}')">מחק</button></td></tr>`;
           }).join("")
-        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין שורות אישור פעילות.</td></tr>`;
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">אין שורות טיפול פעילות.</td></tr>`;
 
       const logs = st.recent_logs || [];
       document.getElementById("admLogsBody").innerHTML = logs.length
@@ -1809,8 +2191,8 @@
     function exportCsv() {
       logEvent("export_click", "", "CSV");
       const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const headers = ["מזהה", "תאריך", "קטגוריה", "מקור", "סוג מפגע", "כותרת", "מותג", "ארץ מקור/גידול", "ברקוד", "המלצה מוצעת", "קישור"];
-      const lines = [headers.map(esc).join(","), ...getFilteredAlerts().map(a => [a.id, a.date, a.priority_group_he, a.source_name_he, a.hazard_type_he, a.title_he, a.brand, a.growing_region_he || a.origin_country_he, a.gtin, getAutoRec(a), a.source_url].map(esc).join(","))];
+      const headers = ["מזהה", "תאריך", "קטגוריה", "מקור", "סוג מפגע", "כותרת", "מותג", "ארץ מקור/גידול", "ברקוד", "קישור"];
+      const lines = [headers.map(esc).join(","), ...getFilteredAlerts().map(a => [a.id, a.date, a.priority_group_he, a.source_name_he, a.hazard_type_he, a.title_he, a.brand, a.growing_region_he || a.origin_country_he, a.gtin, a.source_url].map(esc).join(","))];
       downloadFile("food_alerts_export.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
     }
     function exportAdminCsv() {
@@ -1870,7 +2252,6 @@
       document.getElementById("hazardFilter").addEventListener("change", renderAlerts);
       document.getElementById("focusOnly").addEventListener("change", renderAlerts);
       document.getElementById("unreadOnly").addEventListener("change", renderAlerts);
-      document.getElementById("recOnly").addEventListener("change", renderAlerts);
       document.getElementById("groupSelect").addEventListener("change", renderAlerts);
       document.getElementById("sortSelect").addEventListener("change", renderAlerts);
 
@@ -1896,7 +2277,6 @@
         document.getElementById("hazardFilter").value = "all";
         document.getElementById("focusOnly").checked = false;
         document.getElementById("unreadOnly").checked = false;
-        document.getElementById("recOnly").checked = false;
         renderAll();
       });
 
@@ -1949,14 +2329,43 @@
       });
 
       // Entry Modal
+      document.getElementById("entryTabRole").addEventListener("click", () => switchEntryTab("role"));
+      document.getElementById("entryTabGuest").addEventListener("click", () => switchEntryTab("guest"));
       document.getElementById("switchRoleBtn").addEventListener("click", () => openEntryModal(true));
       document.getElementById("entryCancelBtn").addEventListener("click", closeEntryModal);
+      document.getElementById("entryCancelBtnGuest").addEventListener("click", closeEntryModal);
       document.getElementById("entryGuestBtn").addEventListener("click", () => {
-        activeRole = GUEST_ROLE; sessionPin = ""; hasChosenRole = true;
-        ssSet(SS_ROLE, GUEST_ROLE); ssRemove(SS_PIN); ssRemove(SS_NAME);
+        activeRole = GUEST_ROLE; sessionPin = ""; guestEmail = ""; guestName = ""; guestSeenIds = new Set(); hasChosenRole = true;
+        ssSet(SS_ROLE, GUEST_ROLE); ssRemove(SS_PIN); ssRemove(SS_NAME); ssRemove(SS_GUEST_EMAIL);
         closeEntryModal(); updateRoleHeader(); renderAll();
         logEvent("page_view", "", "כניסה כאורח (צפייה בלבד)");
+        openPendingDeepLinkAlert();
       });
+      document.getElementById("entryRegularGuestBtn").addEventListener("click", async () => {
+        const em = document.getElementById("guestEmailInput").value.trim().toLowerCase();
+        const nm = document.getElementById("guestNameInput").value.trim();
+        const dig = document.getElementById("guestDigestChk").checked ? "daily" : "off";
+        const errEl = document.getElementById("entryError");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+          errEl.textContent = "יש להזין כתובת מייל תקינה."; errEl.style.display = "block"; return;
+        }
+        const btn = document.getElementById("entryRegularGuestBtn");
+        btn.disabled = true; btn.textContent = "מתחבר...";
+        try {
+          const ok = await loginRegularGuest(em, nm, dig);
+          if (ok) {
+            closeEntryModal(); updateRoleHeader(); renderAll();
+            openPendingDeepLinkAlert();
+          } else {
+            errEl.textContent = "לא ניתן להתחבר כאורח קבוע כרגע."; errEl.style.display = "block";
+          }
+        } catch (e) {
+          errEl.textContent = "שגיאת תקשורת."; errEl.style.display = "block";
+        } finally {
+          btn.disabled = false; btn.textContent = "כניסה כאורח קבוע";
+        }
+      });
+      document.getElementById("guestEmailInput").addEventListener("keydown", ev => { if (ev.key === "Enter") document.getElementById("entryRegularGuestBtn").click(); });
       document.getElementById("entryRoleSubmitBtn").addEventListener("click", async () => {
         const role = document.getElementById("entryRoleSelect").value.trim();
         const pin = document.getElementById("entryPinInput").value.trim();
@@ -1972,9 +2381,10 @@
           });
           const json = await res.json();
           if (json && json.ok) {
-            activeRole = role; sessionPin = pin; hasChosenRole = true;
-            ssSet(SS_ROLE, role); ssSet(SS_PIN, pin); ssSet(SS_NAME, json.name || role);
+            activeRole = role; sessionPin = pin; guestEmail = ""; guestName = ""; guestSeenIds = new Set(); hasChosenRole = true;
+            ssSet(SS_ROLE, role); ssSet(SS_PIN, pin); ssSet(SS_NAME, json.name || role); ssRemove(SS_GUEST_EMAIL);
             closeEntryModal(); updateRoleHeader(); renderAll();
+            openPendingDeepLinkAlert();
             return;
           }
           errEl.textContent = json && json.error === "invalid_pin" ? "קוד אישי שגוי לתפקיד שנבחר." : "שגיאה באימות מול השרת.";
@@ -2005,15 +2415,74 @@
       document.getElementById("hazardFilter").innerHTML = `<option value="all">כל המפגעים</option>` + hazs.map(h => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join("");
     }
 
+    async function loginRegularGuest(em, nm, digestMode) {
+      const payload = { action: "guest_login", email: em, name: nm || "", device: getDeviceLabel() };
+      if (digestMode !== undefined) payload.digest_mode = digestMode;
+      const res = await fetch(SYNC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json && json.ok) {
+        activeRole = REG_GUEST_ROLE;
+        sessionPin = "";
+        guestEmail = json.email || em;
+        guestName = json.name || nm || "";
+        guestDigestMode = json.digest_mode || "off";
+        guestSeenIds = new Set(Array.isArray(json.seen_ids) ? json.seen_ids : []);
+        hasChosenRole = true;
+        safeSet(LS_GUEST_EMAIL, guestEmail);
+        if (guestName) safeSet(LS_GUEST_NAME, guestName);
+        ssSet(SS_ROLE, REG_GUEST_ROLE);
+        ssSet(SS_GUEST_EMAIL, guestEmail);
+        ssRemove(SS_PIN);
+        return true;
+      }
+      return false;
+    }
+
+    function openPendingDeepLinkAlert() {
+      if (!pendingDeepLinkAlert) return;
+      const targetId = pendingDeepLinkAlert;
+      const exists = (rawData.alerts || []).some(a => a.id === targetId);
+      if (!exists) return;
+      pendingDeepLinkAlert = "";
+      openEventModal(targetId);
+      try {
+        const u = new URL(location.href);
+        u.searchParams.delete("alert");
+        history.replaceState({}, "", u.toString());
+      } catch (e) {}
+    }
+
     async function init() {
       try { whoState = JSON.parse(safeGet(LS_STATE, "{}") || "{}"); } catch (e) { whoState = {}; }
+      let params = null;
+      try { params = new URLSearchParams(location.search); } catch (e) {}
+      const urlRole = params ? (params.get("role") || "").trim() : "";
+      const urlGuestEmail = params ? (params.get("guest_email") || "").trim().toLowerCase() : "";
+      pendingDeepLinkAlert = params ? (params.get("alert") || "").trim() : "";
+
       const savedRole = ssGet(SS_ROLE, "");
-      if (savedRole && (savedRole === GUEST_ROLE || ROLES.includes(savedRole))) {
+      const savedGuestEmail = ssGet(SS_GUEST_EMAIL, "");
+      if (urlGuestEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(urlGuestEmail)) {
+        guestEmail = urlGuestEmail;
+      } else if (savedRole === REG_GUEST_ROLE && savedGuestEmail) {
+        activeRole = REG_GUEST_ROLE;
+        guestEmail = savedGuestEmail;
+        guestName = safeGet(LS_GUEST_NAME, "");
+        hasChosenRole = true;
+      } else if (!urlRole && savedRole && (savedRole === GUEST_ROLE || ROLES.includes(savedRole))) {
         activeRole = savedRole;
         sessionPin = savedRole === GUEST_ROLE ? "" : ssGet(SS_PIN, "");
         hasChosenRole = true;
       }
+
       document.getElementById("entryRoleSelect").innerHTML = ROLES.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+      if (urlRole && ROLES.includes(urlRole)) {
+        document.getElementById("entryRoleSelect").value = urlRole;
+      }
       updateRoleHeader();
       bindEvents();
 
@@ -2038,8 +2507,25 @@
         }
       } catch (e) {}
 
-      fetchSharedState();
-      if (!hasChosenRole) openEntryModal(false);
+      await fetchSharedState();
+      if (urlGuestEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(urlGuestEmail)) {
+        const ok = await loginRegularGuest(urlGuestEmail, safeGet(LS_GUEST_NAME, ""));
+        if (ok) {
+          updateRoleHeader(); renderAll(); openPendingDeepLinkAlert();
+        } else {
+          openEntryModal(false, "", "guest");
+        }
+      } else if (isRegularGuest() && guestEmail) {
+        await loginRegularGuest(guestEmail, guestName);
+        updateRoleHeader(); renderAll(); openPendingDeepLinkAlert();
+      } else if (!hasChosenRole || (urlRole && !ROLES.includes(activeRole))) {
+        openEntryModal(false, "", "role");
+        if (urlRole && ROLES.includes(urlRole)) {
+          setTimeout(() => { const pi = document.getElementById("entryPinInput"); if (pi) pi.focus(); }, 60);
+        }
+      } else {
+        openPendingDeepLinkAlert();
+      }
       setInterval(() => { if (document.visibilityState === "visible") fetchSharedState(); }, 60000);
     }
 

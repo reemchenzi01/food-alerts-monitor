@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_utc": "2027-01-01T13:50:20Z",
-    "generated_at_il": "01/01/2027 15:50",
+    "generated_at_utc": "2027-01-01T17:21:12Z",
+    "generated_at_il": "01/01/2027 19:21",
     "mode": "phase1_deterministic",
     "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
     "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
@@ -86,6 +86,68 @@
       }
     ],
     "runs_history": [
+      {
+        "run_at_il": "01/01/2027 19:21",
+        "run_at_utc": "2027-01-01T17:21:12Z",
+        "duration_sec": 21.4,
+        "status": "ok",
+        "total_alerts": 187,
+        "ok_sources": 10,
+        "total_sources": 10,
+        "new_translations": 4,
+        "sources": [
+          {
+            "code": "EU_RASFF",
+            "status": "ok",
+            "count": 39
+          },
+          {
+            "code": "US_FDA_LIVE",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "US_OPENFDA",
+            "status": "ok",
+            "count": 17
+          },
+          {
+            "code": "IE_FSAI",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "HK_CFS",
+            "status": "ok",
+            "count": 14
+          },
+          {
+            "code": "SG_SFA",
+            "status": "ok",
+            "count": 18
+          },
+          {
+            "code": "KR_MFDS",
+            "status": "ok",
+            "count": 10
+          },
+          {
+            "code": "FR_RAPPELCONSO",
+            "status": "ok",
+            "count": 30
+          },
+          {
+            "code": "UK_FSA",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "CA_CFIA",
+            "status": "ok",
+            "count": 3
+          }
+        ]
+      },
       {
         "run_at_il": "01/01/2027 15:50",
         "run_at_utc": "2027-01-01T13:50:20Z",
@@ -2156,7 +2218,7 @@
       "source_code": "US_FDA_LIVE",
       "source_name_he": "FDA — פרסומים שוטפים",
       "source_ref": "e1379bd0515f",
-      "date": "2026-12-25",
+      "date": "2026-12-24",
       "title_orig": "Ballerina Farm Issues Voluntary Recall on Tomato Relish and Chunky Pear & Apple Sauce Because of Possible Health Risk",
       "hazard_orig": "Ballerina Farm Issues Voluntary Recall on Tomato Relish and Chunky Pear & Apple Sauce Because of Possible Health Risk U.S. Food and Drug Administration (.gov)",
       "brand": "Ballerina Farm",
@@ -3096,47 +3158,6 @@
       ],
       "title_he": "e.leclerc decize - איכר נקטר הקדוש",
       "hazard_he": "נוכחות של ליסטריה מונוציטוגנים. listeria monocytogenes (גורם לליסטריוזיס)",
-      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
-    },
-    {
-      "id": "FR_RAPPELCONSO:2026-12-0270",
-      "source_code": "FR_RAPPELCONSO",
-      "source_name_he": "צרפת",
-      "source_ref": "2026-12-0270",
-      "date": "2026-12-28",
-      "title_orig": "milk chocolate 100g - 200mg thc - marque cookies",
-      "hazard_orig": "non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc.¤. présence de substance interdite",
-      "brand": "cookies",
-      "manufacturer": "cookies",
-      "category_orig": "produits sucrés",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "צרפת (או מופץ בצרפת)",
-      "origin_countries_orig": [
-        "France"
-      ],
-      "lot_info": "כל האצוות | non concerné",
-      "gtin": "",
-      "image_url": "https://rappel.conso.gouv.fr/image/52722d8d-c878-4290-8d8e-b7d79e4fabc9.jpg",
-      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24503/interne",
-      "raw_class": "volontaire (sans arrêté préfectoral)",
-      "hazard_type_he": "אלרגני",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
-      "priority_group": 4,
-      "priority_group_he": "גבינות ומוצרי חלב",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": true,
-      "growing_region_he": "צרפת",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "FR_RAPPELCONSO"
-      ],
-      "title_he": "שוקולד חלב 100 גרם - 200 מ\"ג thc - מותג עוגיות",
-      "hazard_he": "אי התאמה של מוצרים עקב רמת THC גבוהה מדי המובילה לחרוג ממינון הייחוס החריף של delta 9 THC.¤. נוכחות של חומר אסור",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
@@ -4579,6 +4600,129 @@
       ],
       "title_he": "עדכון בר טבעוני 1: נוכחות של בוטנים באצווה נוספת של Healthy Fit Bar חלבון טבעוני נוגט אגוזי לוז",
       "hazard_he": "התראת אלרגנים: עדכון בר טבעוני 1: נוכחות של בוטנים באצווה נוספת של Healthy Fit Bar חלבון טבעוני נוגט אגוזי לוז",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    },
+    {
+      "id": "FR_RAPPELCONSO:2027-01-0001",
+      "source_code": "FR_RAPPELCONSO",
+      "source_name_he": "צרפת",
+      "source_ref": "2027-01-0001",
+      "date": "2027-01-01",
+      "title_orig": "graine de lin 650g metro chef",
+      "hazard_orig": "acide cyanhydrique supérieur à la teneur maximale. autres contaminants chimiques",
+      "brand": "metro chef",
+      "manufacturer": "metro chef",
+      "category_orig": "noix et graines",
+      "reporting_country_he": "צרפת",
+      "origin_country_he": "צרפת (או מופץ בצרפת)",
+      "origin_countries_orig": [
+        "France"
+      ],
+      "lot_info": "4337182082293 | p230718 | עדיף להשתמש לפני | 2029-02-01",
+      "gtin": "4337182082293",
+      "image_url": "https://rappel.conso.gouv.fr/image/532282d7-4eba-4beb-8454-1b6d3fab073c.jpg",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/24549/interne",
+      "raw_class": "volontaire (sans arrêté préfectoral)",
+      "hazard_type_he": "אלרגני",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "צרפת",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "FR_RAPPELCONSO"
+      ],
+      "title_he": "זרעי פשתן 650 גרם מטרו שף",
+      "hazard_he": "חומצה הידרוציאנית מעל הרמה המרבית. מזהמים כימיים אחרים",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    },
+    {
+      "id": "EU_RASFF:2026.11709",
+      "source_code": "EU_RASFF",
+      "source_name_he": "האיחוד האירופי",
+      "source_ref": "2026.11709",
+      "date": "2026-12-31",
+      "title_orig": "Undeclared allergen peanut in poppy seed paste from Türkiye",
+      "hazard_orig": "alert notification | serious",
+      "brand": "מושחר בפורטל האירופי",
+      "manufacturer": "מושחר בפורטל האירופי",
+      "category_orig": "nuts, nut products and seeds",
+      "reporting_country_he": "הולנד",
+      "origin_country_he": "טורקיה",
+      "origin_countries_orig": [
+        "Türkiye"
+      ],
+      "lot_info": "ראה פרטים במקור הרשמי",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://webgate.ec.europa.eu/rasff-window/screen/notification/896855",
+      "raw_class": "alert notification / serious",
+      "hazard_type_he": "אלרגני",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "טורקיה",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "EU_RASFF"
+      ],
+      "title_he": "בוטנים אלרגניים לא מסומנים במשחת פרג מטורקיה",
+      "hazard_he": "הודעת התראה | רְצִינִי",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    },
+    {
+      "id": "EU_RASFF:2026.11708",
+      "source_code": "EU_RASFF",
+      "source_name_he": "האיחוד האירופי",
+      "source_ref": "2026.11708",
+      "date": "2026-12-31",
+      "title_orig": "High levels of vitamin B6 in a dietary supplement from the Netherlands./// Altos niveles de vitamina B6 en complemento alimenticio procedente de Países Bajos.",
+      "hazard_orig": "alert notification | serious",
+      "brand": "מושחר בפורטל האירופי",
+      "manufacturer": "מושחר בפורטל האירופי",
+      "category_orig": "dietetic foods, food supplements and fortified foods",
+      "reporting_country_he": "ספרד",
+      "origin_country_he": "הולנד",
+      "origin_countries_orig": [
+        "Netherlands"
+      ],
+      "lot_info": "ראה פרטים במקור הרשמי",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://webgate.ec.europa.eu/rasff-window/screen/notification/896456",
+      "raw_class": "alert notification / serious",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "הולנד",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "EU_RASFF"
+      ],
+      "title_he": "רמות גבוהות של ויטמין B6 בתוסף תזונה מהולנד./// Altos niveles de vitamina B6 en complemento alimenticio procedente de Países Bajos.",
+      "hazard_he": "הודעת התראה | רְצִינִי",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
@@ -6959,88 +7103,6 @@
       "title_he": "זיהוי של סלמונלה בצדפות קשות חיות מבריטניה",
       "hazard_he": "הודעת התראה | רְצִינִי",
       "recommendation_he": "התרעה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
-    },
-    {
-      "id": "EU_RASFF:2026.11609",
-      "source_code": "EU_RASFF",
-      "source_name_he": "האיחוד האירופי",
-      "source_ref": "2026.11609",
-      "date": "2026-12-24",
-      "title_orig": "ingredient not authorized in the EU   ALLULOSE",
-      "hazard_orig": "information notification for follow-up | potential risk",
-      "brand": "מושחר בפורטל האירופי",
-      "manufacturer": "מושחר בפורטל האירופי",
-      "category_orig": "other food product / mixed",
-      "reporting_country_he": "רומניה",
-      "origin_country_he": "אסטוניה",
-      "origin_countries_orig": [
-        "Estonia"
-      ],
-      "lot_info": "ראה פרטים במקור הרשמי",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://webgate.ec.europa.eu/rasff-window/screen/notification/895753",
-      "raw_class": "information notification for follow-up / potential risk",
-      "hazard_type_he": "סימון ואיכות",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "אסטוניה",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "EU_RASFF"
-      ],
-      "title_he": "המרכיב אינו מורשה באיחוד האירופי ALLULOSE",
-      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי",
-      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
-    },
-    {
-      "id": "EU_RASFF:2026.11607",
-      "source_code": "EU_RASFF",
-      "source_name_he": "האיחוד האירופי",
-      "source_ref": "2026.11607",
-      "date": "2026-12-24",
-      "title_orig": "Salmonella typhimurium in poultry meat from Belgium",
-      "hazard_orig": "information notification for attention | serious",
-      "brand": "מושחר בפורטל האירופי",
-      "manufacturer": "מושחר בפורטל האירופי",
-      "category_orig": "poultry meat and poultry meat products",
-      "reporting_country_he": "בלגיה",
-      "origin_country_he": "בלגיה",
-      "origin_countries_orig": [
-        "Belgium"
-      ],
-      "lot_info": "ראה פרטים במקור הרשמי",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://webgate.ec.europa.eu/rasff-window/screen/notification/895983",
-      "raw_class": "information notification for attention / serious",
-      "hazard_type_he": "ביולוגי",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "בלגיה",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "EU_RASFF"
-      ],
-      "title_he": "סלמונלה טיפימוריום בבשר עופות מבלגיה",
-      "hazard_he": "הודעת מידע לתשומת לב | רְצִינִי",
-      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
       "id": "KR_MFDS:0d1ceaffd076",

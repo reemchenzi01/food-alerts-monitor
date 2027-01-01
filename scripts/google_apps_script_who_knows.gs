@@ -1,7 +1,7 @@
 /**
  * סנכרון משותף חי של לוח "מי יודע" + אימות קוד אישי (PIN) + מעקב אורחים קבועים +
  * סטטוסים מדורגים סגורים + מייל בוקר חכם ואישי + תצוגת על למנהל טכני.
- * Google Apps Script + Google Sheets (גרסה 9 — חינם לחלוטין).
+ * Google Apps Script + Google Sheets (גרסה 10 — חינם לחלוטין).
  *
  * לשונית 1: "מי יודע"        — alert_id | role | status | note | updated_at | confirmed_by | recommendation (legacy) | sub_status
  * לשונית 2: "הרשאות"         — role | name | pin | email | digest_mode | last_seen_at
@@ -480,6 +480,10 @@ function sendDailyDigest(arg) {
   if (eff && eff !== ALLOWED_SENDER_EMAIL) {
     return { ok: false, error: "must_run_as_ayelet", active_email: eff };
   }
+  const ilDay = Utilities.formatDate(new Date(), "Asia/Jerusalem", "EEE"); // Sun..Sat
+  if (!isTest && ilDay === "Sat") {
+    return { ok: true, skipped: "shabbat", sent_to: [] };
+  }
   const fetchRes = UrlFetchApp.fetch(ALERTS_JSON_URL + "?t=" + Date.now(), { muteHttpExceptions: true });
   if (fetchRes.getResponseCode() !== 200) {
     appendLog("system_error", "מנהל טכני", "", "כשל במשיכת alerts.json למייל סיכום (" + fetchRes.getResponseCode() + ")", "ענן");
@@ -524,7 +528,9 @@ function sendDailyDigest(arg) {
     const mode = String(authVals[i][4] || "off").trim().toLowerCase();
     const lastSeenStr = String(authVals[i][5] || "").trim();
     if (!isValidEmail(email)) continue;
-    if (mode !== "daily" && mode !== "focus_only" && mode !== "red_only") continue;
+    if (mode !== "daily" && mode !== "sun_thu" && mode !== "focus_only" && mode !== "red_only") continue;
+    if (isTest && role !== "מנהל טכני") continue;
+    if (!isTest && mode === "sun_thu" && (ilDay === "Fri" || ilDay === "Sat")) continue;
     recipients.push({ isGuest: false, role, name, email, mode, lastSeenStr });
   }
 
@@ -537,7 +543,8 @@ function sendDailyDigest(arg) {
       const lastSeenStr = String(guestVals[i][2] || "").trim();
       const mode = String(guestVals[i][3] || "off").trim().toLowerCase();
       if (!isValidEmail(email)) continue;
-      if (mode !== "daily" && mode !== "focus_only") continue;
+      if (mode !== "daily" && mode !== "sun_thu" && mode !== "focus_only") continue;
+      if (mode === "sun_thu" && (ilDay === "Fri" || ilDay === "Sat")) continue;
       recipients.push({ isGuest: true, role: "אורח קבוע", name, email, mode, lastSeenStr });
     }
   }

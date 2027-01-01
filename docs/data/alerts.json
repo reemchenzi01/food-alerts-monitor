@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated_at_utc": "2027-01-01T08:12:07Z",
-    "generated_at_il": "01/01/2027 10:12",
+    "generated_at_utc": "2027-01-01T13:50:20Z",
+    "generated_at_il": "01/01/2027 15:50",
     "mode": "phase1_deterministic",
     "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
     "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
     "counts": {
-      "total": 186,
-      "severity_1": 13,
-      "severity_2": 117,
-      "severity_3": 56,
+      "total": 187,
+      "severity_1": 12,
+      "severity_2": 118,
+      "severity_3": 57,
       "public_exposure": 3,
       "sensitive_pop": 1
     },
@@ -18,7 +18,7 @@
         "code": "EU_RASFF",
         "name_he": "האיחוד האירופי",
         "status": "ok",
-        "count": 38,
+        "count": 39,
         "is_dorit_core": true
       },
       {
@@ -86,6 +86,68 @@
       }
     ],
     "runs_history": [
+      {
+        "run_at_il": "01/01/2027 15:50",
+        "run_at_utc": "2027-01-01T13:50:20Z",
+        "duration_sec": 17.0,
+        "status": "ok",
+        "total_alerts": 187,
+        "ok_sources": 10,
+        "total_sources": 10,
+        "new_translations": 6,
+        "sources": [
+          {
+            "code": "EU_RASFF",
+            "status": "ok",
+            "count": 39
+          },
+          {
+            "code": "US_FDA_LIVE",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "US_OPENFDA",
+            "status": "ok",
+            "count": 17
+          },
+          {
+            "code": "IE_FSAI",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "HK_CFS",
+            "status": "ok",
+            "count": 14
+          },
+          {
+            "code": "SG_SFA",
+            "status": "ok",
+            "count": 18
+          },
+          {
+            "code": "KR_MFDS",
+            "status": "ok",
+            "count": 10
+          },
+          {
+            "code": "FR_RAPPELCONSO",
+            "status": "ok",
+            "count": 30
+          },
+          {
+            "code": "UK_FSA",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "CA_CFIA",
+            "status": "ok",
+            "count": 3
+          }
+        ]
+      },
       {
         "run_at_il": "01/01/2027 10:12",
         "run_at_utc": "2027-01-01T08:12:07Z",
@@ -2131,88 +2193,6 @@
       "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
     },
     {
-      "id": "EU_RASFF:2026.11603",
-      "source_code": "EU_RASFF",
-      "source_name_he": "האיחוד האירופי",
-      "source_ref": "2026.11603",
-      "date": "2026-12-24",
-      "title_orig": "Ochratoxin A in Turkish dried figs",
-      "hazard_orig": "border rejection notification | serious",
-      "brand": "מושחר בפורטל האירופי",
-      "manufacturer": "מושחר בפורטל האירופי",
-      "category_orig": "fruits and vegetables",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "טורקיה",
-      "origin_countries_orig": [
-        "Türkiye"
-      ],
-      "lot_info": "ראה פרטים במקור הרשמי",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://webgate.ec.europa.eu/rasff-window/screen/notification/895999",
-      "raw_class": "border rejection notification / serious",
-      "hazard_type_he": "כימי",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
-      "priority_group": 3,
-      "priority_group_he": "פירות וירקות טריים",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": true,
-      "growing_region_he": "טורקיה",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "EU_RASFF"
-      ],
-      "title_he": "אוגרטוקסין A בתאנים מיובשות טורקיות",
-      "hazard_he": "הודעת דחיית גבול | רְצִינִי",
-      "recommendation_he": "דחיית גבול באירופה: הגברת ערנות ודיגום יזום בקבוצת המוצר/מדינת המקור במסלולי הייבוא."
-    },
-    {
-      "id": "EU_RASFF:2026.11602",
-      "source_code": "EU_RASFF",
-      "source_name_he": "האיחוד האירופי",
-      "source_ref": "2026.11602",
-      "date": "2026-12-24",
-      "title_orig": "Ochratoxin A in Turkish dried figs",
-      "hazard_orig": "border rejection notification | serious",
-      "brand": "מושחר בפורטל האירופי",
-      "manufacturer": "מושחר בפורטל האירופי",
-      "category_orig": "fruits and vegetables",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "טורקיה",
-      "origin_countries_orig": [
-        "Türkiye"
-      ],
-      "lot_info": "ראה פרטים במקור הרשמי",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://webgate.ec.europa.eu/rasff-window/screen/notification/895998",
-      "raw_class": "border rejection notification / serious",
-      "hazard_type_he": "כימי",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
-      "priority_group": 3,
-      "priority_group_he": "פירות וירקות טריים",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": true,
-      "growing_region_he": "טורקיה",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "EU_RASFF"
-      ],
-      "title_he": "אוגרטוקסין A בתאנים מיובשות טורקיות",
-      "hazard_he": "הודעת דחיית גבול | רְצִינִי",
-      "recommendation_he": "דחיית גבול באירופה: הגברת ערנות ודיגום יזום בקבוצת המוצר/מדינת המקור במסלולי הייבוא."
-    },
-    {
       "id": "US_FDA_LIVE:98b901b220f8",
       "source_code": "US_FDA_LIVE",
       "source_name_he": "FDA — פרסומים שוטפים",
@@ -3403,47 +3383,6 @@
       ],
       "title_he": "Rize of Hope מנפיקה ריקול מזון לשלושה טעמים של חטיפי שוקולד בגלל חלב, חיטה וסויה לא מסומנים",
       "hazard_he": "Rize of Hope מנפיקה ריקול מזון לשלושה טעמים של חטיפי שוקולד בגלל חלב, חיטה וסויה לא מסומנים, מנהל המזון והתרופות האמריקאי (.gov)",
-      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
-    },
-    {
-      "id": "US_FDA_LIVE:e3e0d49616b6",
-      "source_code": "US_FDA_LIVE",
-      "source_name_he": "FDA — פרסומים שוטפים",
-      "source_ref": "e3e0d49616b6",
-      "date": "2026-12-16",
-      "title_orig": "Amy’s Kitchen, LLC Recalls Gluten Free Breakfast Tofu Scramble Wrap Due to Undeclared Milk",
-      "hazard_orig": "Amy’s Kitchen, LLC Recalls Gluten Free Breakfast Tofu Scramble Wrap Due to Undeclared Milk U.S. Food and Drug Administration (.gov)",
-      "brand": "Amy’s Kitchen, LLC",
-      "manufacturer": "Amy’s Kitchen, LLC",
-      "category_orig": "food recall (live)",
-      "reporting_country_he": "ארצות הברית",
-      "origin_country_he": "ארצות הברית",
-      "origin_countries_orig": [
-        "United States"
-      ],
-      "lot_info": "ראה פירוט אצוות בקישור",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOcFlRbkI2MmtMQmx5Tm4zVFd2Q0JyQjdENlFjWHJISlFyZ0JZOVlvc25CcHZ6LVRHTVZnVkNCVk8zUEoyNllEYzRkX2REMXFmTTJueGJtZG9xUGFUMlc3cDhxZGcxODZSSzJuVktDSTNtX0lpS3JMMXNnOHgtdG5aOFFiR2tqTUd2WlZFazQ4d2RULV9EU3ZpajhjMGYwZlNINnYzUzcyOG90N0F0ME9xVV96VnI0Q0stbnEtdnVLZTByQjdGZVIwSENCLTRkNGJQN2w4Q1QtaUswV2QtYVVRc1NyNVBlMUJB?oc=5",
-      "raw_class": "FDA Live (אינדקס שוטף)",
-      "hazard_type_he": "אלרגני",
-      "severity": 2,
-      "severity_he": "כתום — בינוני",
-      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
-      "priority_group": 4,
-      "priority_group_he": "גבינות ומוצרי חלב",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": true,
-      "growing_region_he": "ארצות הברית",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "US_FDA_LIVE"
-      ],
-      "title_he": "Amy's Kitchen, LLC מנפיקה ריקול מזון לארוחת בוקר ללא גלוטן ב-Tofu Scramble Wrap עקב חלב לא מסומן",
-      "hazard_he": "Amy's Kitchen, LLC מנפיקה ריקול מזון לארוחת בוקר ללא גלוטן Tofu Scramble Wrap עקב חלב לא מסומן. מנהל המזון והתרופות האמריקאי (.gov)",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
@@ -4640,6 +4579,170 @@
       ],
       "title_he": "עדכון בר טבעוני 1: נוכחות של בוטנים באצווה נוספת של Healthy Fit Bar חלבון טבעוני נוגט אגוזי לוז",
       "hazard_he": "התראת אלרגנים: עדכון בר טבעוני 1: נוכחות של בוטנים באצווה נוספת של Healthy Fit Bar חלבון טבעוני נוגט אגוזי לוז",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    },
+    {
+      "id": "EU_RASFF:2026.11706",
+      "source_code": "EU_RASFF",
+      "source_name_he": "האיחוד האירופי",
+      "source_ref": "2026.11706",
+      "date": "2026-12-31",
+      "title_orig": "substancje niedozowolone w suplementach diety pochodzących z Polski // prohibited substances in food supplements originating from Poland",
+      "hazard_orig": "information notification for follow-up | potential risk",
+      "brand": "מושחר בפורטל האירופי",
+      "manufacturer": "מושחר בפורטל האירופי",
+      "category_orig": "dietetic foods, food supplements and fortified foods",
+      "reporting_country_he": "פולין",
+      "origin_country_he": "פולין",
+      "origin_countries_orig": [
+        "Poland"
+      ],
+      "lot_info": "ראה פרטים במקור הרשמי",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://webgate.ec.europa.eu/rasff-window/screen/notification/896610",
+      "raw_class": "information notification for follow-up / potential risk",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "פולין",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "EU_RASFF"
+      ],
+      "title_he": "substancje niedozowolone w suplementach dity pochodzących z Polski // חומרים אסורים בתוספי מזון שמקורם בפולין",
+      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי",
+      "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
+    },
+    {
+      "id": "EU_RASFF:2026.11704",
+      "source_code": "EU_RASFF",
+      "source_name_he": "האיחוד האירופי",
+      "source_ref": "2026.11704",
+      "date": "2026-12-31",
+      "title_orig": "Ochratoxine A in rice from India",
+      "hazard_orig": "information notification for attention | serious",
+      "brand": "מושחר בפורטל האירופי",
+      "manufacturer": "מושחר בפורטל האירופי",
+      "category_orig": "cereals and bakery products",
+      "reporting_country_he": "הולנד",
+      "origin_country_he": "הודו",
+      "origin_countries_orig": [
+        "India"
+      ],
+      "lot_info": "ראה פרטים במקור הרשמי",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://webgate.ec.europa.eu/rasff-window/screen/notification/893593",
+      "raw_class": "information notification for attention / serious",
+      "hazard_type_he": "כימי",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "הודו",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "EU_RASFF"
+      ],
+      "title_he": "אוגרטוקסין A באורז מהודו",
+      "hazard_he": "הודעת מידע לתשומת לב | רְצִינִי",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
+    },
+    {
+      "id": "EU_RASFF:2026.11702",
+      "source_code": "EU_RASFF",
+      "source_name_he": "האיחוד האירופי",
+      "source_ref": "2026.11702",
+      "date": "2026-12-31",
+      "title_orig": "Unauthorised food additive titanium dioxide (E171) on gummy candy from China",
+      "hazard_orig": "information notification for follow-up | potential risk",
+      "brand": "מושחר בפורטל האירופי",
+      "manufacturer": "מושחר בפורטל האירופי",
+      "category_orig": "confectionery",
+      "reporting_country_he": "סלובניה",
+      "origin_country_he": "סין",
+      "origin_countries_orig": [
+        "China"
+      ],
+      "lot_info": "ראה פרטים במקור הרשמי",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://webgate.ec.europa.eu/rasff-window/screen/notification/896832",
+      "raw_class": "information notification for follow-up / potential risk",
+      "hazard_type_he": "כימי",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "סין",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "EU_RASFF"
+      ],
+      "title_he": "תוסף מזון לא מורשה טיטניום דו חמצני (E171) על סוכריות גומי מסין",
+      "hazard_he": "הודעת מידע למעקב | סיכון פוטנציאלי",
+      "recommendation_he": "בחינת חריגה כימית/מזהמים מול תדירות הדיגום ודרישות המעבדה הקיימות בש.ה.מ."
+    },
+    {
+      "id": "EU_RASFF:2026.11700",
+      "source_code": "EU_RASFF",
+      "source_name_he": "האיחוד האירופי",
+      "source_ref": "2026.11700",
+      "date": "2026-12-31",
+      "title_orig": "Presence of gluten in 'gluten free' soy protein from Germany",
+      "hazard_orig": "alert notification | potentially serious",
+      "brand": "מושחר בפורטל האירופי",
+      "manufacturer": "מושחר בפורטל האירופי",
+      "category_orig": "cereals and bakery products",
+      "reporting_country_he": "יוון",
+      "origin_country_he": "גרמניה",
+      "origin_countries_orig": [
+        "Germany"
+      ],
+      "lot_info": "ראה פרטים במקור הרשמי",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://webgate.ec.europa.eu/rasff-window/screen/notification/896623",
+      "raw_class": "alert notification / potentially serious",
+      "hazard_type_he": "אלרגני",
+      "severity": 2,
+      "severity_he": "כתום — בינוני",
+      "severity_reason": "אלרגן מקומי / חריגה כימית / דחיית גבול / פתוגן ללא התרעת שוק חמורה",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "גרמניה",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "EU_RASFF"
+      ],
+      "title_he": "נוכחות של גלוטן בחלבון סויה 'ללא גלוטן' מגרמניה",
+      "hazard_he": "הודעת התראה | פוטנציאלי רציני",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
@@ -6325,6 +6428,47 @@
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
     },
     {
+      "id": "US_FDA_LIVE:bd5952269fc6",
+      "source_code": "US_FDA_LIVE",
+      "source_name_he": "FDA — פרסומים שוטפים",
+      "source_ref": "bd5952269fc6",
+      "date": "2026-12-28",
+      "title_orig": "Novacab S.A.P.I. de C.V. Expands Recalls of Multiple Cake Products Because of Possible Health Risk",
+      "hazard_orig": "Novacab S.A.P.I. de C.V. Expands Recalls of Multiple Cake Products Because of Possible Health Risk U.S. Food and Drug Administration (.gov)",
+      "brand": "Novacab S.A.P.I. de C.V. Expands",
+      "manufacturer": "Novacab S.A.P.I. de C.V. Expands",
+      "category_orig": "food recall (live)",
+      "reporting_country_he": "ארצות הברית",
+      "origin_country_he": "ארצות הברית",
+      "origin_countries_orig": [
+        "United States"
+      ],
+      "lot_info": "ראה פירוט אצוות בקישור",
+      "gtin": "",
+      "image_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPdWYxZndvZl96YWw1OHloalpKd1hKZUpxRkxIQk0xcGY1TzI4RzA5aFlFNXZrQ08yZ3VESTdBV0FMYzJWVFZ3RGFXd2l4M0FSMU9JSjcwTUFVNzZzdDFwWF8zdHBYeUtJMlRjNHdlSDNraEhZSWpSM0hvcUVsU3ZySzBROVVfUWg4ZGZxQ1VMY25kT05tRXFMcTEyOXNFMk15WWlXTDZaX01wYXdXanFFR2N1cjlhMUFrcjUtV05pY2kySEZWWGVTcjZsRXQwT0ZZMDBEaThVY1ItMmM0VEJSa19MOTlwbHhNWmc?oc=5",
+      "raw_class": "FDA Live (אינדקס שוטף)",
+      "hazard_type_he": "סימון ואיכות",
+      "severity": 3,
+      "severity_he": "צהוב — אופק",
+      "severity_reason": "תקלת סימון, איכות או מידע למעקב",
+      "priority_group": 7,
+      "priority_group_he": "כל היתר",
+      "is_global_brand": false,
+      "matched_global_brand": "",
+      "is_dorit_focus": false,
+      "growing_region_he": "ארצות הברית",
+      "sensitive_pop": false,
+      "public_exposure": false,
+      "also_reported_by": [],
+      "all_source_codes": [
+        "US_FDA_LIVE"
+      ],
+      "title_he": "Novacab S.A.P.I. de C.V. מרחיב את נושאי החזרת מזון עבור מוצרי עוגה מרובים בגלל סיכון בריאותי אפשרי",
+      "hazard_he": "Novacab S.A.P.I. de C.V. מרחיב את הבעיות של ריקול מזון עבור מוצרי עוגה מרובים בגלל סיכון בריאותי אפשרי מנהל המזון והתרופות האמריקאי (.gov)",
+      "recommendation_he": "מעקב שוטף בלבד — שמירת המידע לבקרת סימון ואיכות ותיעוד בהערכת הסיכונים."
+    },
+    {
       "id": "US_FDA_LIVE:33b3488f01e3",
       "source_code": "US_FDA_LIVE",
       "source_name_he": "FDA — פרסומים שוטפים",
@@ -6897,47 +7041,6 @@
       "title_he": "סלמונלה טיפימוריום בבשר עופות מבלגיה",
       "hazard_he": "הודעת מידע לתשומת לב | רְצִינִי",
       "recommendation_he": "מעקב פעיל ובדיקה ממוקדת האם קיימים אישורים מוקדמים או משלוחים צפויים בקטגוריה."
-    },
-    {
-      "id": "EU_RASFF:2026.11606",
-      "source_code": "EU_RASFF",
-      "source_name_he": "האיחוד האירופי",
-      "source_ref": "2026.11606",
-      "date": "2026-12-24",
-      "title_orig": "Glass fragments in several food products packed in reused glass jars from France",
-      "hazard_orig": "alert notification | serious",
-      "brand": "מושחר בפורטל האירופי",
-      "manufacturer": "מושחר בפורטל האירופי",
-      "category_orig": "cereals and bakery products",
-      "reporting_country_he": "צרפת",
-      "origin_country_he": "צרפת",
-      "origin_countries_orig": [
-        "France"
-      ],
-      "lot_info": "ראה פרטים במקור הרשמי",
-      "gtin": "",
-      "image_url": "",
-      "source_url": "https://webgate.ec.europa.eu/rasff-window/screen/notification/896003",
-      "raw_class": "alert notification / serious",
-      "hazard_type_he": "פיזיקלי",
-      "severity": 1,
-      "severity_he": "אדום — קריטי",
-      "severity_reason": "גוף זר חד (זכוכית/מתכת)",
-      "priority_group": 7,
-      "priority_group_he": "כל היתר",
-      "is_global_brand": false,
-      "matched_global_brand": "",
-      "is_dorit_focus": false,
-      "growing_region_he": "צרפת",
-      "sensitive_pop": false,
-      "public_exposure": false,
-      "also_reported_by": [],
-      "all_source_codes": [
-        "EU_RASFF"
-      ],
-      "title_he": "שברי זכוכית במספר מוצרי מזון ארוזים בצנצנות זכוכית בשימוש חוזר מצרפת",
-      "hazard_he": "הודעת התראה | רְצִינִי",
-      "recommendation_he": "התרעה עם מותג מושחר: פנייה לנקודת קשר בינלאומית (INFOSAN / RASFF) לקבלת פרטים מלאים והשוואה קטגוריאלית בש.ה.מ."
     },
     {
       "id": "KR_MFDS:0d1ceaffd076",

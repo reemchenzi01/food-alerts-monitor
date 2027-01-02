@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_utc": "2027-01-02T00:41:17Z",
-    "generated_at_il": "02/01/2027 02:41",
+    "generated_at_utc": "2027-01-02T07:43:36Z",
+    "generated_at_il": "02/01/2027 09:43",
     "mode": "phase1_deterministic",
     "classification_note": "סיווג אוטומטי מבוסס כללים (שלב 1 — ללא מודל שפה בתשלום)",
     "security_scope": "מידע פומבי בלבד — אפס גישה לש.ה.מ או נתוני יבואנים",
@@ -59,9 +59,10 @@
       {
         "code": "KR_MFDS",
         "name_he": "דרום קוריאה",
-        "status": "ok",
-        "count": 10,
-        "is_dorit_core": false
+        "status": "stale",
+        "count": 8,
+        "is_dorit_core": false,
+        "error": "שמור מריצה קודמת: South Korea MFDS returned 0 alerts"
       },
       {
         "code": "FR_RAPPELCONSO",
@@ -86,6 +87,68 @@
       }
     ],
     "runs_history": [
+      {
+        "run_at_il": "02/01/2027 09:43",
+        "run_at_utc": "2027-01-02T07:43:36Z",
+        "duration_sec": 74.3,
+        "status": "partial",
+        "total_alerts": 187,
+        "ok_sources": 9,
+        "total_sources": 10,
+        "new_translations": 0,
+        "sources": [
+          {
+            "code": "EU_RASFF",
+            "status": "ok",
+            "count": 39
+          },
+          {
+            "code": "US_FDA_LIVE",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "US_OPENFDA",
+            "status": "ok",
+            "count": 17
+          },
+          {
+            "code": "IE_FSAI",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "HK_CFS",
+            "status": "ok",
+            "count": 14
+          },
+          {
+            "code": "SG_SFA",
+            "status": "ok",
+            "count": 18
+          },
+          {
+            "code": "KR_MFDS",
+            "status": "stale",
+            "count": 8
+          },
+          {
+            "code": "FR_RAPPELCONSO",
+            "status": "ok",
+            "count": 30
+          },
+          {
+            "code": "UK_FSA",
+            "status": "ok",
+            "count": 20
+          },
+          {
+            "code": "CA_CFIA",
+            "status": "ok",
+            "count": 3
+          }
+        ]
+      },
       {
         "run_at_il": "02/01/2027 02:41",
         "run_at_utc": "2027-01-02T00:41:17Z",
